@@ -19,91 +19,91 @@
     {
       "id": "how-it-works",
       "title": "From files to ZIP",
-      "body": "The original sample has an unresolved image reference and an element that depends on interaction. Use it to see what you need to resolve before handing off a page of your own.",
+      "body": "Try the print workshop sample first. It has a missing image and a form, so you can see how the report distinguishes a file you can supply from a feature you need to rebuild.",
       "steps": [
         {
-          "title": "Bring the source files together",
-          "body": "Select the HTML, CSS and images together. If you have both an old draft and a newer copy, identify which document you actually want to migrate before reviewing its references."
+          "title": "Select the source folder",
+          "body": "Choose a folder to keep the paths between your page, stylesheets and images. For a page with everything in one directory, select the files together or drop them into the workspace."
         },
         {
-          "title": "Review the asset mapping",
-          "body": "A missing image means the tool did not match its reference to an imported file. A removed item did not pass the import rules. Bring in a missing original; do not expect that to restore a removed feature."
+          "title": "Choose the page",
+          "body": "If the folder contains several HTML documents, pick the one to check. Correct a reference or adjust the CSS in the editors that open when you choose files. To paste HTML instead, open More options before choosing files."
         },
         {
-          "title": "Edit the static layout",
-          "body": "Use the editable layout to keep the information readers still need. For example, if opening an interactive panel was the only way to find essential instructions, give those instructions a visible place in the page."
+          "title": "Check and preview",
+          "body": "Compare the 1024 px desktop view with the 375 px mobile view. Look for a heading that wraps differently, a table that runs off the edge or a caption separated from its image."
         },
         {
-          "title": "Check both widths",
-          "body": "Use the sandboxed preview to inspect the result. Start with the desktop preview, then check the mobile width for long headings, crowded columns and images that no longer fit the available space."
+          "title": "Read the asset report",
+          "body": "Mapped shows where local files went. Missing lists paths the tool couldn’t resolve. Removed identifies content excluded from the copy. Correct the source or change the selection, then run the check again."
         },
         {
-          "title": "Review the export checks",
-          "body": "Inspect the checks before downloading the ZIP of HTML, CSS and local images. Keep the extracted files together so the page can find its stylesheet and images when you open it outside the workspace."
+          "title": "Download the checked ZIP",
+          "body": "The browser reopens the archive and compares the bytes of each expected file with the working copy. This checks the packaging, not whether the page looks right or has every image."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What stays static",
-      "body": "This is a migration from files, not a service that fetches URLs or crawls websites. If you have only a web address, start by getting authorized source files from the person who maintains the site.",
+      "body": "A web address alone isn’t enough. The tool doesn’t visit a URL or crawl a site. Ask the maintainer for a local copy with the page content already present in the HTML.",
       "items": [
         {
           "title": "Rules, not a model",
-          "body": "The HTML sanitizer keeps only allowed markup, CSS and assets. It strips scripts, event handlers, tracking, forms and navigation from the result. See [how the rules are applied](/about/)."
+          "body": "A fixed set of [migration rules](/about/) selects the markup and styles to keep. No model guesses what belongs in a blank space or invents a replacement for a missing file."
         },
         {
-          "title": "No server behavior",
-          "body": "An old product page can still show its description and photos, but it cannot check stock, verify a sign-in or take a payment. Plan to rebuild those functions separately if you need them."
+          "title": "Text without the interaction",
+          "body": "A form’s instructions can remain after its fields and submit action disappear. Scripts, event handlers and navigation targets don’t carry over. Rebuild those features separately before publishing."
         },
         {
-          "title": "A separate preview boundary",
-          "body": "A restrictive [content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) limits what the preview can load in addition to filtering the imported files. The export is checked separately for active behavior and external requests."
+          "title": "Local assets only",
+          "body": "An image hosted elsewhere won’t load in the preview. If you have permission to use it, save a local copy, change the reference in your source and include the image in your selection."
         }
       ]
     },
     {
       "id": "handoff",
       "title": "Check the handoff",
-      "body": "Treat the static HTML export as a new working copy. Keep the source folder unchanged so you can compare the result with the original and recover content you still need.",
+      "body": "Keep the original folder unchanged. Extract the ZIP into a new directory so the page can’t accidentally rely on a file beside the original.",
       "items": [
         {
-          "title": "Look beyond the screenshot",
-          "body": "Check that headings follow a clear order and that image descriptions still make sense if a picture was replaced. A familiar-looking page can be harder to read than the original."
+          "title": "Open index.html",
+          "body": "Leave styles.css and the exported images in place. Compare the extracted page with the original, including the last paragraph and anything that used to appear only after a click."
         },
         {
-          "title": "Test the files independently",
-          "body": "Open the extracted HTML with the network disconnected. If an image disappears after you reorganize the folder, check the relative path before assuming the image was dropped during migration."
+          "title": "Pass on the exceptions",
+          "body": "Tell the next maintainer which images still need permission or replacement. Flag any visible instructions that refer to a missing action, such as a booking form or download link."
         }
       ]
     },
     {
       "id": "plans",
       "title": "Free, Batch and Studio",
-      "body": "Batch is for maintainers moving several related pages and reusing their asset maps. Studio is for larger groups of pages and more saved maps. See [pricing and plan allowances](/pricing/) before choosing."
+      "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed [plan allowances](/pricing/)."
     },
     {
       "id": "next-step",
       "title": "Migrate a page",
-      "body": "Start with the page you want to hand over."
+      "body": "Start with the HTML document you want to hand over."
     }
   ],
   "faq": [
     {
       "question": "Can I work after disconnecting from the internet?",
-      "answer": "Yes. Once the workspace has loaded, offline editing does not require a connection. The browser does the work locally. The [privacy policy](/privacy/) explains how this differs from billing."
+      "answer": "Keep the loaded workspace open. File reading, preview and ZIP creation run in the browser. Don’t refresh the tab while offline, and download your copy before closing it."
     },
     {
       "question": "Does a narrow preview reproduce a specific phone?",
-      "answer": "No. A narrower preview tests the available layout width. [MDN’s guide to media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) explains why styles can also depend on orientation, resolution or user preferences."
+      "answer": "No. It gives the layout a 375 px viewport in your current browser. It doesn’t change the browser engine, install a phone’s fonts or reproduce touch behavior."
     },
     {
       "question": "What if two imported images have the same filename?",
-      "answer": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+      "answer": "Select their parent folder so the paths remain distinct. Check which source path maps to each numbered image in the report, especially if both files are called logo.png."
     },
     {
       "question": "Can I keep editing after I download the files?",
-      "answer": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+      "answer": "Yes. Open the extracted HTML and CSS in a text editor. If you rename an image or move it into another directory, update its references in both files."
     }
   ],
   "schema": {

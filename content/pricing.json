@@ -2,40 +2,12 @@
   "title": "AI Website Cloner Pricing | Free, Batch and Studio",
   "description": "Compare the free local workspace with Batch and Studio plans for larger migrations and reusable asset maps.",
   "h1": "AI Website Cloner Pricing",
-  "heroText": "Start with a local page. Choose a paid plan if you regularly migrate groups of pages or need to reuse asset mappings across jobs.",
+  "heroText": "Migrate one page at a time for free. Batch and Studio are planned for larger projects and are not available to buy yet.",
   "ctas": [
     {
       "label": "Open the free workspace",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Choose Batch monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch"
-    },
-    {
-      "label": "Choose Batch yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-yearly"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly"
     }
   ],
   "sections": [

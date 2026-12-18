@@ -8,17 +8,17 @@
     {
       "id": "method",
       "title": "How migration works",
-      "body": "The browser reads the selected HTML, CSS and images and uses fixed rules to produce an editable static page and a report of unresolved references and removals. This lets you work with files you can access locally without sending them to a remote model."
+      "body": "[AI Website Cloner](/) reads HTML, CSS and images from your device. It applies a fixed set of rules rather than sending source code to an AI model. The preview shows the resulting page, and the report lists the files it matched, references it couldn’t resolve and elements it removed."
     },
     {
       "id": "scope",
       "title": "What we leave out",
-      "body": "The tool does not attempt to impersonate a live site or recreate code that runs on its server. A recovered layout is a starting point rather than a guarantee of matching the original appearance."
+      "body": "A static page can preserve a form’s heading and instructions without keeping the form itself. Scripts, sign-ins and server code don’t come along in the ZIP. Check the layout against your original before you hand it over."
     },
     {
       "id": "operator",
       "title": "Who runs it",
-      "body": "AI Website Cloner is an independent site run by its owner and is not affiliated with the brands it names. [Contact the owner](/contact/) with questions about a migration result."
+      "body": "AI Website Cloner is independent. Its owner runs the site without affiliation to the brands it names. [Contact the owner](/contact/) if you want help interpreting a result."
     }
   ],
   "schema": {

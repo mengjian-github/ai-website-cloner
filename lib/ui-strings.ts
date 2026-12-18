@@ -25,7 +25,7 @@ const primary = {
   ready:'Download checked ZIP',source:'Paste or edit HTML',style:'Edit CSS',options:'More options',entry:'Page to check',
   mapped:'Mapped',missing:'Missing',removed:'Removed',none:'None',preview:'Static preview',report:'Asset report',
   phone:'Mobile · 375 px',desktop:'Desktop · 1024 px',change:'Change files',selected:'files selected',batch:'Check all pages',
-  single:'Free checks one page at a time. Choose a page below.',sampleHeading:'Print workshop',
+  single:'Free checks one page at a time. Choose a page below.',sampleHeading:'Print workshop',sampleCredit:'Original HTML and CSS sample by AI Website Cloner (CC0). Free to adapt and reuse commercially.',
   skip:'Skip to content',menu:'Menu',about:'About',contact:'Contact',faq:'Frequently asked questions',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
@@ -63,4 +63,4 @@ export function formatPrice(amount: number, currency: string, language: string):
 }
 export const chromeText={skip:'Skip to content',menu:'Menu',credit:'Made with ShipSite.ai',faq:'Frequently asked questions'};
 export const supportText={email:'Reply email',message:'Message',send:'Send message',busy:'Sending…',done:'Message saved. We’ll reply by email.',error:'Message not saved. Check your email address and message, then try again.',idle:'',workspace:'Open AI Website Cloner',request:'Contact billing support',index:'On this page'};
-export const priceText={month:'Monthly',year:'Yearly',per:'per month',offline:'Sales unavailable',pick:'Recommended',free:'Start free'};
+export const priceText={month:'Monthly',year:'Yearly',per:'per month',offline:'Coming soon',pick:'Recommended',free:'Start free'};

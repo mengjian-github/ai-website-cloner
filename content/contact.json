@@ -8,22 +8,22 @@
     {
       "id": "migration-help",
       "title": "Migration help",
-      "body": "Describe the browser, file types and step involved, then say what you expected and what you saw. A filename or a short, redacted excerpt is enough to start; do not send a project archive or credentials."
+      "body": "Tell us which browser you used and where you got stuck in [AI Website Cloner](/). If an image disappeared, for example, include the file type and the corresponding line from the report. Remove private paths first. Don’t send project archives or credentials."
     },
     {
       "id": "billing-help",
       "title": "Billing and refunds",
-      "body": "For a charge, cancellation or refund, include the email used at checkout and the receipt reference, not your card number. See the [refund policy](/refund/) for eligibility and timing."
+      "body": "Free exports need no payment. If you have a question about a charge, include the date and receipt reference, never your card details. The [refund policy](/refund/) explains which requests qualify."
     },
     {
       "id": "privacy-help",
       "title": "Privacy requests",
-      "body": "For an access, correction or deletion request, describe the information you want us to review. See the [privacy policy](/privacy/) for what the site handles."
+      "body": "To access, correct or delete information, tell us which record to look for. The [privacy policy](/privacy/) explains how we handle support messages and local files."
     },
     {
       "id": "support-boundary",
       "title": "What support covers",
-      "body": "We can help interpret the migration report. We cannot retrieve a site’s source files for you or determine whether you have permission to reuse them."
+      "body": "We can help you read the report or troubleshoot a ZIP download. We can’t recover source files from a website or decide whether you have permission to use them."
     }
   ],
   "schema": {
