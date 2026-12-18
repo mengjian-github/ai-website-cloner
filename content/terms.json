@@ -1,0 +1,30 @@
+{
+  "title": "AI Website Cloner | Terms of Use",
+  "description": "Terms for importing authorized files and reviewing static exports before publishing.",
+  "h1": "Terms of Use",
+  "heroText": "Use the [local HTML migration workspace](/) only with authorized files. You must own the material or have permission to process and reuse it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "permitted-use",
+      "title": "Permission to migrate",
+      "body": "Permission must cover the markup and assets you intend to reuse. Do not use the tool to impersonate another site or reproduce a sign-in or payment page."
+    },
+    {
+      "id": "review-before-publishing",
+      "title": "Review before publishing",
+      "body": "Check missing assets and script removal before publishing a ZIP export. Use the mobile preview to spot layout problems, and review the exported files again if you edit them outside the workspace."
+    },
+    {
+      "id": "independence",
+      "title": "Site ownership",
+      "body": "AI Website Cloner is an independent site run by its owner and is not affiliated with the brands it names."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://aiwebsitecloner.net/terms/"
+  }
+}

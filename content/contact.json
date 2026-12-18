@@ -1,0 +1,39 @@
+{
+  "title": "Contact AI Website Cloner Support",
+  "description": "Write to the owner of AI Website Cloner about a migration result, subscription, refund or privacy request.",
+  "h1": "Contact AI Website Cloner Support",
+  "heroText": "Use the message form to write to the owner. Include an email address where you can receive a reply.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "migration-help",
+      "title": "Migration help",
+      "body": "Describe the browser, file types and step involved, then say what you expected and what you saw. A filename or a short, redacted excerpt is enough to start; do not send a project archive or credentials."
+    },
+    {
+      "id": "billing-help",
+      "title": "Billing and refunds",
+      "body": "For a charge, cancellation or refund, include the email used at checkout and the receipt reference, not your card number. See the [refund policy](/refund/) for eligibility and timing."
+    },
+    {
+      "id": "privacy-help",
+      "title": "Privacy requests",
+      "body": "For an access, correction or deletion request, describe the information you want us to review. See the [privacy policy](/privacy/) for what the site handles."
+    },
+    {
+      "id": "support-boundary",
+      "title": "What support covers",
+      "body": "We can help interpret the migration report. We cannot retrieve a site’s source files for you or determine whether you have permission to reuse them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Website Cloner Support",
+    "url": "https://aiwebsitecloner.net/contact/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Cloner"
+    }
+  }
+}

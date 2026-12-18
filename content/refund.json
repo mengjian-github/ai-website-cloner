@@ -1,0 +1,25 @@
+{
+  "title": "AI Website Cloner | Refund Policy",
+  "description": "What to include when requesting a refund for undelivered paid features or reporting a billing error.",
+  "h1": "Refund Policy",
+  "heroText": "If you paid for plan features that were not delivered, you can request a refund. This policy does not limit your statutory rights.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Request a refund",
+      "body": "Use the [billing support form](/contact/) and include the order reference, charge date and a brief description of what was not delivered or what appears incorrect. Do not send card details or project files."
+    },
+    {
+      "id": "renewal",
+      "title": "Refunds and renewal",
+      "body": "A refund request is separate from stopping future renewals. If you want to stop renewal as well, say so in your message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://aiwebsitecloner.net/refund/"
+  }
+}

@@ -1,0 +1,962 @@
+{
+  "title": "AI Website Cloner — Local HTML Files Only",
+  "description": "Migrate authorized local HTML files into clean, editable static pages in your browser. Map assets, preview desktop and mobile, and export checked static files.",
+  "brandName": "AI Website Cloner",
+  "domain": "aiwebsitecloner.net",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Website Cloner — Free Local HTML Migration",
+    "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "d0b6dabdee4223efc7d4e439fadb29be180eacff8e1467a5d27c8b596d4fc010",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:5fe6004a03ddcaa598d24315c20b39ab808fb28e91acd3c685ec46fbe8e0fa75",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About AI Website Cloner",
+    "description": "Why AI Website Cloner works from authorized local files and uses fixed rules to produce editable static pages.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9aac14a43617d70c20a9f604b605d350ca8cb5ac00d02fa91468f658d7f5c3fd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5311b96b14b50d06bc92fe4e238a2831c9cf076fd1959f05b1cf316ba90c5a24",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact AI Website Cloner Support",
+    "description": "Write to the owner of AI Website Cloner about a migration result, subscription, refund or privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "31039eaaeb5d10d41772622f51c673250d433eb1309cdf5006502832ad2d0998",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5aa3884696ab6fdf3adf85a3c5aff499f576a839444681197d6af9fb6c1afb79",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "AI Website Cloner Privacy Policy",
+    "description": "How AI Website Cloner handles local project files, saved work, account email, payments and support messages.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e5db03701a0daf00d35eb639303b387fd40d6ff410c134105e76d812140cf323",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "AI Website Cloner | Terms of Use",
+    "description": "Terms for importing authorized files and reviewing static exports before publishing.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:addaf1262065f4bfc6b2238ac43411a7edae167892f105cd9089e8a441f5e5d7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Website Cloner Pricing | Free, Batch and Studio",
+    "description": "Compare the free local workspace with Batch and Studio plans for larger migrations and reusable asset maps.",
+    "index": false,
+    "canonical": "/pricing/",
+    "navLabel": "AI Website Cloner Pricing | Free, Batch and Studio",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "0d3e81059dcb8cdd89349d24cefc43114e82164f6e9aaf154f45cd496af69ec6",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:a767483d2f88b668a562badd31e5c8b0b097298936499b3b42804fd3a1240acd",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "AI Website Cloner | Cookie Policy",
+    "description": "How browser site data differs from local webpage imports, previews and exports.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "AI Website Cloner | Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ff660edbaa25b4257fbaf630c3b72ae5711ee8d221de9feb9a90fbf7f9259dc6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "AI Website Cloner | Refund Policy",
+    "description": "What to include when requesting a refund for undelivered paid features or reporting a billing error.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "AI Website Cloner | Refund Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2c2640c8060674a18db67d36097d10f96410c9d9393e51977315403a03798e7a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-18"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#ff9cba",
+  "surface": "#ffffff",
+  "text": "#301024",
+  "accent": "#8a003e",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One file surface opens into two registered views",
+  "navigationModel": "Brand left, compact links, account right; one mobile menu",
+  "heroComposition": "Single line over the whole intake",
+  "radiusFamily": "20px frame, 12px well, 8px controls",
+  "buttonGeometry": "Kit sizing, 44px minimum targets",
+  "surfaceTreatment": "White copy on saturated pink with blush fields",
+  "backgroundTexture": "None",
+  "dataDisplay": "Status words and paired slopes for actual matches",
+  "iconLanguage": "Twin 30 degree slants and bold open paths",
+  "sectionSequence": [
+    "input",
+    "inspection",
+    "limits",
+    "handoff",
+    "plans",
+    "return"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "Register verified result in 160ms",
+    "2px press"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#ff9cba",
+    "surface": "#ffffff",
+    "text": "#301024",
+    "accent": "#8a003e",
+    "secondary": "#85415f",
+    "gradient": {
+      "angle": 150,
+      "from": "#f189ab",
+      "to": "#dc6d95"
+    },
+    "font": "'Public Sans', sans-serif",
+    "headingFont": "'Barlow Condensed', sans-serif"
+  },
+  "variantDefaults": {
+    "primary": "Primary button .ss-primary dark cherry with white label, hov",
+    "secondary": "Secondary button .ss-secondary plum outline and white field,",
+    "upload": "Upload area dashed plum and Choose file button, solid on dra",
+    "input": "Text input white plum border darkens on hover, focus ring an",
+    "select": "Select dropdown select appearance:none custom plum chevron a",
+    "slider": "Slider dark rail round thumb and output, ink hover, focus ri",
+    "tool": "Draw the open folder with paired slants in code. Keep Choose",
+    "plans": "Use Plans periods month and year with one shared Free card a"
+  },
+  "aestheticDirection": "carbon registration",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1,
+      "section": 1
+    },
+    "headingTracking": "-0.02em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "From files to ZIP",
+    "lede": "Free covers the complete single-page workflow without an account, payment or monthly quota."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero"
+      },
+      {
+        "type": "tool",
+        "variant": "Drop to registered source and verified copy",
+        "capability": "local-migration"
+      },
+      {
+        "type": "prose"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "aside",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "steps",
+            "source": "handoff"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "plans"
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "prose",
+            "source": "next-step"
+          },
+          {
+            "type": "actions",
+            "variant": "Choose local files to #local-files"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "actions",
+          "source": "operator"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "Live platform support form data-shipsite-contact"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "migration-help"
+            },
+            {
+              "type": "prose",
+              "source": "billing-help"
+            },
+            {
+              "type": "prose",
+              "source": "privacy-help"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "support-boundary"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "Drop to registered source and verified copy",
+          "capability": "local-migration"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "source": "how-it-works",
+              "span": 8
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "limits"
+            },
+            {
+              "type": "steps",
+              "source": "handoff"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "plans"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "next-step"
+            },
+            {
+              "type": "actions",
+              "variant": "Choose local files to #local-files"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "local-migration",
+    "title": "Local page migration",
+    "jtbd": "Turn a batch of authorized local HTML, CSS and images into an editable static page with asset mapping and missing and removed items, preview it at desktop and mobile widths, and download checked HTML, CSS and images as a ZIP.",
+    "inputs": [
+      {
+        "id": "files",
+        "kind": "file",
+        "label": "Choose local files",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "document",
+          "profile": "Local HTML 20–200 KB with CSS and several JPEG or PNG files totalling 2–10 MB"
+        }
+      },
+      {
+        "id": "folder",
+        "kind": "file",
+        "label": "Choose folder",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "document",
+          "profile": "Folder containing 1–5 HTML pages, CSS and raster images, 2–10 MB"
+        }
+      },
+      {
+        "id": "page",
+        "kind": "select",
+        "label": "Page",
+        "options": [
+          {
+            "value": "first",
+            "label": "First HTML file"
+          },
+          {
+            "value": "second",
+            "label": "Second HTML file"
+          }
+        ]
+      },
+      {
+        "id": "source",
+        "kind": "text",
+        "label": "Editable HTML",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "Clean HTML of one local page, 20–200 KB, edited after import"
+        }
+      }
+    ],
+    "output": {
+      "label": "Checked ZIP",
+      "description": "Use actual imported filenames in page select, first selected by default, extending to all files. Editable layout, mapped, missing and removed reports, sandboxed desktop and mobile preview and verified"
+    },
+    "acceptance": [
+      {
+        "id": "local-title",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Check and preview"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Park"
+          },
+          {
+            "do": "download",
+            "target": "Download checked ZIP",
+            "type": "zip"
+          }
+        ],
+        "files": {
+          "files": {
+            "name": "park.html",
+            "mimeType": "text/html",
+            "base64": "PGgxPlBhcms8L2gxPg=="
+          }
+        }
+      },
+      {
+        "id": "folder-edit",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "type",
+            "target": "textarea",
+            "text": "<h1>North Park</h1>"
+          },
+          {
+            "do": "click",
+            "target": "Check and preview"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "North Park"
+          },
+          {
+            "do": "download",
+            "target": "Download checked ZIP",
+            "type": "zip"
+          }
+        ],
+        "files": {
+          "folder": {
+            "name": "park.html",
+            "mimeType": "text/html",
+            "base64": "PGgxPlBhcms8L2gxPg=="
+          }
+        }
+      },
+      {
+        "id": "sample-review",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Try a sample"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "click",
+            "target": "Check and preview"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-width='1024']",
+            "attr": "aria-pressed",
+            "equals": "true"
+          },
+          {
+            "do": "click",
+            "target": "Mobile · 375 px"
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-width='375']",
+            "attr": "aria-pressed",
+            "equals": "true"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Missing"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Removed"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "poster.png"
+          },
+          {
+            "do": "download",
+            "target": "Download checked ZIP",
+            "type": "zip"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "All project bytes stay in this browser, including on paid plans. Bundle parsers and archive library locally."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn a batch of authorized local HTML, CSS and images into an editable static page with asset mapping and missing and removed items, preview it at desktop and mobile widths, and download checked HTML, CSS and images as a ZIP."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "3fe371f25111bcbff1500b3a67ccf38f5c702648516337cd0e3997e2cf19578f",
+  "assetPlan": [
+  {
+    "path": "/images/entities/pages-per-batch.svg",
+    "subject": "Pages per batch",
+    "purpose": "",
+    "alt": "Pages per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pages per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-asset-maps.svg",
+    "subject": "Saved asset maps",
+    "purpose": "",
+    "alt": "Saved asset maps",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved asset maps",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#ff9cba;--text:#301024;--surface:#ffffff;--surface-alt:#fff0f5;--accent:#8a003e;--on-accent:#ffffff;--line:#85415f;--radius:12px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}h1,h2,h3,.ss-brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:-.02em}.ss-tool{background:var(--surface);border-radius:20px;overflow-wrap:anywhere}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:12px;text-align:center}.ss-drop:hover,.ss-drop.drag-over{background:#ffdae6;border-color:var(--accent)}.ss-drop.drag-over{border-style:solid}.ss-primary{background:var(--accent);color:white;border-radius:8px}.ss-primary:hover{background:#68002e}.ss-primary:active{background:#490021;transform:translateY(2px)}.ss-secondary,input,textarea,select{background:white;color:var(--text);border:2px solid var(--line);border-radius:8px;box-sizing:border-box}.ss-secondary:hover,input:hover,textarea:hover,select:hover{background:#ffe1eb;border-color:var(--text)}.ss-secondary:active{background:#ffbbd1;transform:translateY(2px)}:focus-visible{outline:3px solid #301024;outline-offset:3px}button:disabled,input:disabled,textarea:disabled,select:disabled,[aria-disabled=true]{background:#ead8df;color:#624556;cursor:not-allowed}.ss-primary[aria-disabled=true]{background:#a04b71;color:white}a{color:inherit;text-underline-offset:.2em}a:hover{color:#68002e;text-decoration:underline}[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px}@keyframes register{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}[data-state=success] [data-tool-output]{animation:register 160ms ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "local-migration"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Workspace",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Website Cloner is an independent site run by its owner."
+}

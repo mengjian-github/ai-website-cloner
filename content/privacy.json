@@ -1,0 +1,49 @@
+{
+  "title": "AI Website Cloner Privacy Policy",
+  "description": "How AI Website Cloner handles local project files, saved work, account email, payments and support messages.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what AI Website Cloner handles when you migrate a page, use a paid plan or contact the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "workspace-data",
+      "title": "Project files and settings",
+      "body": "Your own browser processes the files, text and settings you supply to complete the migration. The workspace does not upload them or retain them after the request unless you save them; a downloaded ZIP is a copy you control."
+    },
+    {
+      "id": "account-data",
+      "title": "Account and payment data",
+      "body": "Account and payment information is used to provide the paid service, process purchases and send related notices.",
+      "items": [
+        {
+          "title": "Account email",
+          "body": "The sign-in provider processes your account email for access, purchases, receipts and notices. It is kept while the account is open and deleted on request after closure."
+        },
+        {
+          "title": "Payments",
+          "body": "Stripe handles payment details in hosted checkout and retains them under its own policies. AI Website Cloner does not store your card details."
+        }
+      ]
+    },
+    {
+      "id": "support-data",
+      "title": "Messages to the owner",
+      "body": "When you use the contact form, the site keeps the reply address and message you provide so the owner can respond. Leave out private project files and payment credentials."
+    },
+    {
+      "id": "privacy-rights",
+      "title": "Your privacy choices",
+      "body": "Use the [contact form](/contact/) to ask about access, correction or deletion of information the site holds about you. See the [cookie policy](/cookies/) for how to clear cookies and what they are used for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://aiwebsitecloner.net/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Cloner"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "title": "AI Website Cloner — Free Local HTML Migration",
+  "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
+  "h1": "AI Website Cloner — Local HTML Files Only",
+  "heroText": "AI Website Cloner works only with local HTML files and assets you own or are authorized to use. Free covers the complete single-page workflow without an account, payment or monthly quota.",
+  "ctas": [
+    {
+      "label": "Choose local files",
+      "href": "/#local-files",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From files to ZIP",
+      "body": "The original sample has an unresolved image reference and an element that depends on interaction. Use it to see what you need to resolve before handing off a page of your own.",
+      "steps": [
+        {
+          "title": "Bring the source files together",
+          "body": "Select the HTML, CSS and images together. If you have both an old draft and a newer copy, identify which document you actually want to migrate before reviewing its references."
+        },
+        {
+          "title": "Review the asset mapping",
+          "body": "A missing image means the tool did not match its reference to an imported file. A removed item did not pass the import rules. Bring in a missing original; do not expect that to restore a removed feature."
+        },
+        {
+          "title": "Edit the static layout",
+          "body": "Use the editable layout to keep the information readers still need. For example, if opening an interactive panel was the only way to find essential instructions, give those instructions a visible place in the page."
+        },
+        {
+          "title": "Check both widths",
+          "body": "Use the sandboxed preview to inspect the result. Start with the desktop preview, then check the mobile width for long headings, crowded columns and images that no longer fit the available space."
+        },
+        {
+          "title": "Review the export checks",
+          "body": "Inspect the checks before downloading the ZIP of HTML, CSS and local images. Keep the extracted files together so the page can find its stylesheet and images when you open it outside the workspace."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What stays static",
+      "body": "This is a migration from files, not a service that fetches URLs or crawls websites. If you have only a web address, start by getting authorized source files from the person who maintains the site.",
+      "items": [
+        {
+          "title": "Rules, not a model",
+          "body": "The HTML sanitizer keeps only allowed markup, CSS and assets. It strips scripts, event handlers, tracking, forms and navigation from the result. See [how the rules are applied](/about/)."
+        },
+        {
+          "title": "No server behavior",
+          "body": "An old product page can still show its description and photos, but it cannot check stock, verify a sign-in or take a payment. Plan to rebuild those functions separately if you need them."
+        },
+        {
+          "title": "A separate preview boundary",
+          "body": "A restrictive [content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) limits what the preview can load in addition to filtering the imported files. The export is checked separately for active behavior and external requests."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Check the handoff",
+      "body": "Treat the static HTML export as a new working copy. Keep the source folder unchanged so you can compare the result with the original and recover content you still need.",
+      "items": [
+        {
+          "title": "Look beyond the screenshot",
+          "body": "Check that headings follow a clear order and that image descriptions still make sense if a picture was replaced. A familiar-looking page can be harder to read than the original."
+        },
+        {
+          "title": "Test the files independently",
+          "body": "Open the extracted HTML with the network disconnected. If an image disappears after you reorganize the folder, check the relative path before assuming the image was dropped during migration."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Free, Batch and Studio",
+      "body": "Batch is for maintainers moving several related pages and reusing their asset maps. Studio is for larger groups of pages and more saved maps. See [pricing and plan allowances](/pricing/) before choosing."
+    },
+    {
+      "id": "next-step",
+      "title": "Migrate a page",
+      "body": "Start with the page you want to hand over."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I work after disconnecting from the internet?",
+      "answer": "Yes. Once the workspace has loaded, offline editing does not require a connection. The browser does the work locally. The [privacy policy](/privacy/) explains how this differs from billing."
+    },
+    {
+      "question": "Does a narrow preview reproduce a specific phone?",
+      "answer": "No. A narrower preview tests the available layout width. [MDN’s guide to media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) explains why styles can also depend on orientation, resolution or user preferences."
+    },
+    {
+      "question": "What if two imported images have the same filename?",
+      "answer": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+    },
+    {
+      "question": "Can I keep editing after I download the files?",
+      "answer": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Website Cloner",
+        "url": "https://aiwebsitecloner.net/",
+        "applicationCategory": "DeveloperApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I work after disconnecting from the internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once the workspace has loaded, offline editing does not require a connection. The browser does the work locally. The privacy policy explains how this differs from billing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a narrow preview reproduce a specific phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A narrower preview tests the available layout width. MDN’s guide to media queries explains why styles can also depend on orientation, resolution or user preferences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if two imported images have the same filename?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep editing after I download the files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

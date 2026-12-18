@@ -1,0 +1,16 @@
+{
+  "name": "AI Website Cloner",
+  "short_name": "AI Website Cloner",
+  "description": "Migrate authorized local HTML files into clean, editable static pages in your browser. Map assets, preview desktop and mobile, and export checked static files.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ff9cba",
+  "theme_color": "#ff9cba",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

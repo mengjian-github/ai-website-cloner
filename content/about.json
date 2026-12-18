@@ -1,0 +1,34 @@
+{
+  "title": "About AI Website Cloner",
+  "description": "Why AI Website Cloner works from authorized local files and uses fixed rules to produce editable static pages.",
+  "h1": "About AI Website Cloner",
+  "heroText": "AI Website Cloner is for maintainers who have inherited a folder of website files and need a static page they can hand over.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How migration works",
+      "body": "The browser reads the selected HTML, CSS and images and uses fixed rules to produce an editable static page and a report of unresolved references and removals. This lets you work with files you can access locally without sending them to a remote model."
+    },
+    {
+      "id": "scope",
+      "title": "What we leave out",
+      "body": "The tool does not attempt to impersonate a live site or recreate code that runs on its server. A recovered layout is a starting point rather than a guarantee of matching the original appearance."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs it",
+      "body": "AI Website Cloner is an independent site run by its owner and is not affiliated with the brands it names. [Contact the owner](/contact/) with questions about a migration result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About AI Website Cloner",
+    "url": "https://aiwebsitecloner.net/about/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Cloner"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "AI Website Cloner | Cookie Policy",
+  "description": "How browser site data differs from local webpage imports, previews and exports.",
+  "h1": "Cookie Policy",
+  "heroText": "Cookies and browser site data belong to the site you visit. They are separate from the project files you select for migration.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "imported-content",
+      "title": "Imported pages",
+      "body": "There is no upload of project files. A restrictive content security policy blocks network requests from imported content in the preview, and project exports do not include tracking code."
+    },
+    {
+      "id": "browser-settings",
+      "title": "Manage site data",
+      "body": "Use your browser settings to inspect or clear site data for this domain. Read the [privacy policy](/privacy/) for how the site handles information outside the preview."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://aiwebsitecloner.net/cookies/"
+  }
+}
