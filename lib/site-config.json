@@ -973,6 +973,7 @@
   ],
   "footerNote": "AI Website Cloner is an independent site run by its owner.",
   "contactEmail": "hello@aiwebsitecloner.net",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -980,7 +981,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-BTX6PKJEBX",
     "clarity": "zuhirg5cbp",

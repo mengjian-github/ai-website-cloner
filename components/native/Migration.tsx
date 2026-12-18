@@ -26,7 +26,7 @@ export function Migration({t}:{t:UiStrings}){
  const [result,show]=useState<(Result&{url:string})|null>(null),[error,warn]=useState(''),[stage,progress]=useState('');
  const [example,setExample]=useState(false);
  const [over,drag]=useState(false),[expanded,expand]=useState(false);
- const ticket=useRef(0),picker=useRef<HTMLInputElement>(null),editor=useRef<HTMLTextAreaElement>(null);
+ const ticket=useRef(0),picker=useRef<HTMLInputElement>(null),folderPicker=useRef<HTMLInputElement>(null),editor=useRef<HTMLTextAreaElement>(null);
  const pages=all.filter(e=>pageFile(e.name)),selected=pages[current],ready=!!selected?.text.trim();
  useEffect(()=>()=>{if(result) URL.revokeObjectURL(result.url)},[result]);
  function clear(){ticket.current++;warn('');progress('');show(null)}
@@ -67,7 +67,8 @@ export function Migration({t}:{t:UiStrings}){
  </Dropzone>
  </div>
  <div className="alternatives">
- <label className="quiet folder">{t.folder}<input id="folder" name="folder" data-tool-input="folder" type="file" multiple {...{webkitdirectory:''}} onChange={e=>{void read(Array.from(e.target.files||[]));e.target.value=''}}/></label>
+ <button type="button" className="ss-secondary folder" onClick={()=>folderPicker.current?.click()}>{t.folder}</button>
+ <input hidden ref={folderPicker} aria-label={t.folder} id="folder" name="folder" data-tool-input="folder" type="file" multiple {...{webkitdirectory:''}} onChange={e=>{void read(Array.from(e.target.files||[]));e.target.value=''}}/>
  {all.length?<button className="quiet" onClick={reset}>{t.reset}</button>:<button className="quiet" id="sample" data-shipsite-example onClick={sample}>{t.sample}</button>}
  <button className="quiet" aria-expanded={expanded} onClick={()=>expand(!expanded)}>{t.options}</button></div>
  {pages.length>1&&<label>{t.entry}<select id="page" data-tool-input="page" value={current} onChange={e=>{clear();page(Number(e.target.value))}}>{pages.map((entry,i)=><option key={i} value={i}>{entry.name}</option>)}</select></label>}
