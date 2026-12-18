@@ -1,0 +1,17 @@
+CREATE TABLE users(id TEXT PRIMARY KEY,google_sub TEXT NOT NULL UNIQUE,email TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,kind TEXT NOT NULL CHECK(kind IN ('oauth','session','buyer')),user_id TEXT REFERENCES users(id) ON DELETE CASCADE,state_json TEXT,expires_at INTEGER NOT NULL);
+CREATE INDEX sessions_expiry ON sessions(expires_at);
+CREATE INDEX sessions_user ON sessions(user_id,kind);
+CREATE TABLE orders(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id) ON DELETE SET NULL,kind TEXT NOT NULL CHECK(kind IN ('checkout','event')),parent_id TEXT REFERENCES orders(id),event_id TEXT UNIQUE,checkout_id TEXT UNIQUE,customer_id TEXT,subscription_id TEXT,tier TEXT,period TEXT,amount_cents INTEGER,currency TEXT,status TEXT NOT NULL,created_at INTEGER NOT NULL,expires_at INTEGER);
+CREATE INDEX orders_user ON orders(user_id,status,created_at);
+CREATE INDEX orders_subscription ON orders(subscription_id);
+CREATE UNIQUE INDEX orders_pending ON orders(user_id,tier,period) WHERE kind='checkout' AND status='pending';
+CREATE TABLE plans(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,customer_id TEXT NOT NULL UNIQUE,subscription_id TEXT NOT NULL UNIQUE,tier TEXT NOT NULL CHECK(tier IN ('batch','studio')),period TEXT NOT NULL CHECK(period IN ('month','year')),status TEXT NOT NULL,valid_until INTEGER NOT NULL,cancel_at_end INTEGER NOT NULL DEFAULT 0,last_event_at INTEGER NOT NULL,last_event_id TEXT NOT NULL);
+CREATE INDEX plans_expiry ON plans(valid_until);
+CREATE TABLE payment_endpoint_config(endpoint_id TEXT PRIMARY KEY,mode TEXT NOT NULL CHECK(mode IN ('test','live')),ciphertext BLOB NOT NULL,nonce BLOB NOT NULL,salt BLOB NOT NULL,created_at INTEGER NOT NULL,expires_at INTEGER);
+CREATE TABLE site_rate_limits(scope TEXT NOT NULL,subject_hash TEXT NOT NULL,window_start INTEGER NOT NULL,count INTEGER NOT NULL,expires_at INTEGER NOT NULL,PRIMARY KEY(scope,subject_hash,window_start));
+CREATE INDEX rate_expiry ON site_rate_limits(expires_at);
+CREATE TABLE shipsite_contact_messages(id TEXT PRIMARY KEY,email TEXT NOT NULL,message TEXT NOT NULL,dedupe_hash TEXT NOT NULL UNIQUE,created_at INTEGER NOT NULL,resolved_at INTEGER);
+CREATE INDEX contact_created ON shipsite_contact_messages(created_at);
+CREATE TABLE IF NOT EXISTS shipsite_events(id TEXT PRIMARY KEY, name TEXT, path TEXT, props TEXT, occurred_at TEXT, sid TEXT);
+CREATE TABLE IF NOT EXISTS rate_windows(bucket TEXT PRIMARY KEY, hits INTEGER, expires_at INTEGER);

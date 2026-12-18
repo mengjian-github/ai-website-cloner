@@ -1,0 +1,98 @@
+import { payments } from './payments.mjs';
+const bytes=s=>new TextEncoder().encode(s);
+export const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
+export const hash=async s=>hex(await crypto.subtle.digest('SHA-256',bytes(s)));
+export const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
+const cookies=(r,k)=>r.headers.get('cookie')?.split(/; */).find(x=>x.startsWith(k+'='))?.slice(k.length+1)||'';
+export function cookie(name,value,age){return `${name}=${value}; Path=/; Max-Age=${age}; SameSite=Lax; Secure${name==='shipsite_session_hint'?'':'; HttpOnly'}`}
+export function go(url,...set){const h=new Headers({Location:url,'Cache-Control':'no-store'});for(const c of set)h.append('Set-Cookie',c);return new Response(null,{status:302,headers:h})}
+export const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
+export const fail=(error,status=400)=>json({error},status);
+export const now=()=>Math.floor(Date.now()/1000);
+const allowed=/^(probe|retry|reason|where|moment|offer|variant|tier|plan|product|period|placement|experiment|format|tool|tool_id|operation|capability|state|error|code|source|utm_(source|medium|campaign|content)|duration_ms|seconds|count|amount_usd|currency|value|step|device|method|limit|elapsed_ms|from|to|offer_id|tier_id|experiment_id)$/;
+export async function record(ctx,name,path,props={},id=random().slice(0,16)){
+ const safe={};for(const [k,v] of Object.entries(props||{}))if(allowed.test(k)&&(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w .:/+-]{1,90}$/.test(v)))safe[k]=v;
+ if(ctx.probe)safe.probe=1;
+ await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,'')",'evt_'+id,name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString()).run();
+}
+export async function newSession(c,uid,returnTo){
+ const token=random(),age=86400*30;
+ await c.sql("INSERT INTO sessions VALUES(?, 'session',?,NULL,?)",await hash(token),uid,now()+age).run();
+ return go(returnTo,cookie('shipsite_session',token,age),cookie('shipsite_session_hint','1',age),cookie('oauth','',0));
+}
+function local(s,origin){try{const u=new URL(s||'/',origin);if(u.origin===origin&&/^\/(?:[a-z-]+\/)?$/.test(u.pathname))return u.href}catch{}return origin+'/'}
+async function google(c){
+ const {env:e,q,origin,sql,r,path}=c;
+ const id=e.GOOGLE_CLIENT_ID,secret=e.GOOGLE_CLIENT_SECRET,redirect_uri=origin+'/api/auth/google/callback';
+ if(path.endsWith('/config'))return json({sign_in_ready:Boolean(id&&secret)});
+ if(path.includes('/google/')&&(!id||!secret))return r.headers.get('accept')?.includes('text/html')||path.endsWith('/callback')?go('/?sign_in=google_auth_not_configured'):fail('google_auth_not_configured',409);
+ if(path.endsWith('/start')){
+ const purchase=['batch','studio'].includes(q.get('tier'))&&['month','year'].includes(q.get('period'))?'/api/pay/checkout?tier='+q.get('tier')+'&period='+q.get('period'):null;
+ const state=random(),nonce=random(),verifier=random(),challenge=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(verifier))))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ await sql("INSERT INTO sessions VALUES(?, 'oauth',NULL,?,?)",await hash(state),JSON.stringify({nonce,verifier,to:purchase||local(q.get('returnTo')||q.get('next'),origin)}),now()+600).run();
+ return go('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:id,redirect_uri,response_type:'code',scope:'openid email',state,nonce,code_challenge:challenge,code_challenge_method:'S256'}),cookie('oauth',nonce,600));
+ }
+ if(path.endsWith('/callback')){
+ const row=await sql("DELETE FROM sessions WHERE token_hash=? AND kind='oauth' AND expires_at>? RETURNING state_json",await hash(q.get('state')||''),now()).first();
+ if(!row)return fail('invalid_state');const data=JSON.parse(row.state_json);
+ if(!q.get('code')||cookies(r,'oauth')!==data.nonce)return fail('invalid_state');
+ const t=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({code:q.get('code'),redirect_uri,grant_type:'authorization_code',client_id:id,client_secret:secret,code_verifier:data.verifier})}).then(x=>x.json());
+ if(!t.access_token||!t.id_token)return fail('oauth_failed',401);
+ const claims=JSON.parse(atob(t.id_token.split('.')[1].replaceAll('-','+').replaceAll('_','/')));
+ if(!['accounts.google.com','https://accounts.google.com'].includes(claims.iss)||claims.aud!==id||!(claims.exp>now())||claims.nonce!==data.nonce)return fail('oauth_failed',401);
+ const u=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+t.access_token}}).then(x=>x.json());
+ if(!u.sub||u.sub!==claims.sub||!u.email||u.email_verified!==true)return fail('unverified',401);
+ const user=await sql('INSERT INTO users VALUES(?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email RETURNING id',random(),u.sub,u.email,now()).first();
+ return newSession(c,user.id,data.to);
+ }
+ if(path.endsWith('/me'))return c.user?json({user:c.user,email:c.user.email,plan:c.plan}):json({user:null});
+ if(path.endsWith('/logout')){
+ await sql('DELETE FROM sessions WHERE token_hash=?',c.token).run();const set=[cookie('shipsite_session','',0),cookie('shipsite_session_hint','',0)];
+ if(r.headers.get('accept')?.includes('text/html'))return go('/',...set);
+ const res=new Response(null,{status:204});set.forEach(v=>res.headers.append('Set-Cookie',v));return res;
+ }
+ return fail('not_found',404)
+}
+async function handle(c){
+ const {path,r,sql,origin}=c,post=['/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/auth/logout'].includes(path);
+ if(r.method!==(post?'POST':'GET'))return fail('method',405);
+ if(post&&!path.endsWith('/webhook')&&(r.headers.get('origin')!==origin&&(!path.endsWith('/events')||r.headers.has('origin'))))return fail('forbidden',403);
+ if(+r.headers.get('content-length')>(path.endsWith('/webhook')?512000:32000))return fail('too_large',413);
+ const time=now();
+ c.over=async (subject,cap,window=600)=>{
+ const bucket=await hash([path,window,Math.floor(time/window),subject].join(':'));
+ const counter=await sql('INSERT INTO rate_windows VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits',bucket,time+window).first();
+ return counter.hits>cap;
+ };
+ const cap={start:10,callback:20,logout:30,checkout:10,return:30,portal:10,contact:5,events:240}[path.split('/').pop()];
+ if(typeof cap==='number'){
+ const ip=r.headers.get('cf-connecting-ip');
+ if(await c.over(ip,cap,path.endsWith('/events')?60:600)||path.endsWith('/contact')&&await c.over(ip,20,86400))return fail('rate_limited',429);
+ if(Math.random()<.03)await c.env.DB.batch([sql('DELETE FROM rate_windows WHERE expires_at<?',time),sql('DELETE FROM sessions WHERE expires_at<?',time)]);
+ }
+ if(path.startsWith('/api/_site/')){
+ const b=await r.json().catch(()=>null);if(!b)return fail('invalid_json');
+ if(path.endsWith('/events')){
+ if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||['checkout_started','purchase','refund'].includes(b.name))return fail('invalid_event');
+ await record(c,b.name,String(b.path||'/').split(/[?#]/)[0],b.props);return json({ok:true});
+ }
+ if(path.endsWith('/contact')){
+ const {email,message}=b;
+ if(!r.headers.get('content-type')?.includes('application/json')||Object.keys(b).some(k=>!['email','message'].includes(k))||typeof email!=='string'||!/^\S+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254||typeof message!=='string'||!message.trim()||message.length>5000)return fail('invalid_request');
+ await sql('INSERT OR IGNORE INTO shipsite_contact_messages(id,email,message,dedupe_hash,created_at) VALUES(?,?,?,?,?)',random(),email.trim(),message.trim(),await hash(JSON.stringify([email.trim(),message.trim(),Math.floor(time/600)])),time).run();return json({ok:true});
+ }
+ }
+ const token=cookies(r,'shipsite_session');c.token=await hash(token);
+ if(token)c.user=await sql("SELECT id,email FROM users JOIN sessions ON users.id=sessions.user_id WHERE sessions.token_hash=? AND kind IN ('session','buyer') AND expires_at>?",c.token,time).first();
+ if(c.user)c.subscription=await sql('SELECT * FROM plans WHERE user_id=?',c.user.id).first();
+ c.plan=c.subscription?.valid_until>time&&['active','trialing'].includes(c.subscription.status)?c.subscription.tier:'free';
+ if(path.startsWith('/api/auth/'))return google(c);
+ if(path.startsWith('/api/pay/'))return payments(c);
+ return fail('not_found',404);
+}
+export async function api(r,env){
+ const u=new URL(r.url),c={origin:u.origin,path:u.pathname,q:u.searchParams,r,env,probe:r.headers.get('x-shipsite-probe')==='1'||r.headers.has('x-shipsite-qa-visit'),sql:(s,...p)=>env.DB.prepare(s).bind(...p)};
+ let res;try{res=await handle(c)}catch{res=fail('service_unavailable',503)}
+ if(res.status>=400&&r.headers.get('accept')?.includes('text/html'))return go(c.path.startsWith('/api/auth/')?'/?signin=unavailable':'/pricing/?checkout=unavailable');
+ return res;
+}
