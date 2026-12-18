@@ -63,6 +63,62 @@
       ]
     },
     {
+      "id": "missing-poster",
+      "title": "Why is the image missing?",
+      "body": "The Print workshop sample links to type.css and asks for poster.png. Only the HTML and CSS are supplied. That’s why you can see the styled heading but not the poster. An AI website copier can’t recover the picture from its filename.",
+      "items": [
+        {
+          "title": "Make a local copy",
+          "body": "Choose Try a sample. Copy the HTML and CSS from the editors into two plain-text files named workshop.html and type.css. Save a small PNG you own as proof.png in the same folder."
+        },
+        {
+          "title": "Run the first check",
+          "body": "Select Start again, then Choose local files. Select all three authorized files together and click Check and preview. The HTML still asks for poster.png, so proof.png doesn’t match."
+        }
+      ]
+    },
+    {
+      "id": "fixed-poster",
+      "title": "Check the same page after fixing the path",
+      "body": "Rename proof.png to poster.png beside workshop.html. Leave the HTML and CSS unchanged. Select Start again, choose all three files together and click Check and preview.",
+      "table": {
+        "caption": "Print workshop before and after the rename",
+        "columns": [
+          "Local image",
+          "Asset report",
+          "Static preview"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "proof.png",
+              "Missing: poster.png",
+              "Styled heading without the poster"
+            ]
+          },
+          {
+            "cells": [
+              "poster.png",
+              "Mapped: poster.png → images/1-poster.png",
+              "Same heading with the poster below it"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "zip-proof",
+      "title": "What the ZIP check proves",
+      "body": "Before offering a download, AI Website Cloner reopens the ZIP and compares each expected file byte for byte with the generated version. Both runs can pass: the first ZIP faithfully stores a page without the missing poster.",
+      "items": [
+        {
+          "title": "Why signup still needs work",
+          "body": "In both runs, look under Removed for the form. The AI website duplicator creates a static HTML export, not a copy of the server that handles /signup. Rebuild the form, connect it to a handler you control and test that an address arrives. The ZIP check tests neither submission nor visual fidelity."
+        }
+      ]
+    },
+    {
       "id": "handoff",
       "title": "Check the handoff",
       "body": "Keep the original folder unchanged. Extract the ZIP into a new directory so the page can’t accidentally rely on a file beside the original.",
