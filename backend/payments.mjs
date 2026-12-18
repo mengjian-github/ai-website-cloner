@@ -1,3 +1,4 @@
+import site from '../lib/site-config.json' with {type:'json'};
 import {go,record} from './api.mjs';
 const prices={batch:800,'batch-year':8000,studio:1600,'studio-year':16000};
 const enc=new TextEncoder();
@@ -18,14 +19,14 @@ async function verify(raw,header,secret){
  for(const p of parts)if(/^v1=[a-f\d]{64}$/i.test(p)&&await crypto.subtle.verify('HMAC',key,new Uint8Array(p.slice(3).match(/../g).map(x=>parseInt(x,16))),enc.encode(t+'.'+raw)))return true;
  return false;
 }
-export async function payments(c){
+export async function payments(c,policy=site){
  const {env,r,path,q,sql,origin}=c;
- const uid=c.user?.id||c.uid;
+ const uid=c.user?.id;
  const live=env.SHIPSITE_ENVIRONMENT==='production',mode=live?'live':'test',project=env.SHIPSITE_PROJECT_ID;
  const key=live?env.PAYMENT_SECRET_KEY:env.PAYMENT_TEST_SECRET_KEY;
  const keysBound=!!key&&new RegExp('^[sr]k_'+mode+'_').test(key);
  const products=JSON.parse((live?env.STRIPE_PRICES:env.STRIPE_TEST_PRICES)||'{}');
- const ready=keysBound&&!!env.GOOGLE_CLIENT_ID&&!!env.GOOGLE_CLIENT_SECRET&&Object.keys(prices).every(id=>products[id]);
+ const ready=policy.publicSalesAllowed===true&&policy.runtimeRequirements.requiresBilling===true&&!policy.freeFirstLaunch&&!!project&&keysBound&&!!env.GOOGLE_CLIENT_ID&&!!env.GOOGLE_CLIENT_SECRET&&Object.keys(prices).every(id=>typeof products[id]==='string'&&/^price_\w+$/.test(products[id]));
  if(path.endsWith('/status'))return json({keysBound,mode:keysBound?mode:'setup',project,products,ready});
  const row=uid?await sql('SELECT * FROM plans WHERE user_id=?',uid).first():null;
  if(path.endsWith('/plan'))return json(plan(row));
@@ -33,13 +34,24 @@ export async function payments(c){
  const response=await fetch('https://api.stripe.com/v1/'+url,{method:form?'POST':'GET',headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20',...(idem?{'Idempotency-Key':idem}:{})},body:form?new URLSearchParams(form):undefined});
  if(!response.ok)throw Error('provider');return response.json();
  }
- async function sync(subId,eventId,created){
+ function matches(session,order){
+ const id=order.tier+(order.period==='year'?'-year':'');
+ return !!project&&session.livemode===live&&session.mode==='subscription'&&
+ session.metadata?.order_id===order.id&&session.metadata.shipsite_project_id===project&&session.metadata.shipsite_tier_id===id&&
+ session.amount_total===order.amount_cents&&order.amount_cents===prices[id]&&session.currency===order.currency&&order.currency==='usd'&&session.total_details?.amount_discount===0;
+ }
+ async function sync(subId,eventId,created,checkout){
  if(!/^sub_\w+$/.test(subId))return false;
  const sub=await stripe('subscriptions/'+subId),m=sub.metadata;
- if(m.shipsite_project_id!==project)return false;
+ if(sub.id!==subId||sub.livemode!==live||m?.shipsite_project_id!==project)return false;
  const order=await sql("SELECT * FROM orders WHERE id=? AND kind='checkout'",m.order_id).first();
  if(!order||!order.user_id)return false;
  const id=order.tier+(order.period==='year'?'-year':'');
+ if(!order.checkout_id||m.shipsite_tier_id!==id||!products[id]||(order.subscription_id&&order.subscription_id!==subId))return false;
+ if(checkout||!order.subscription_id){
+ const session=checkout||await stripe('checkout/sessions/'+order.checkout_id);
+ if(session.id!==order.checkout_id||!matches(session,order)||session.subscription!==subId||!sub.customer||session.customer!==sub.customer||session.status!=='complete'||session.payment_status!=='paid')return false;
+ }
  const item=sub.items.data[0];
  if(sub.items.data.length!==1||item.quantity!==1||item.price.id!==products[id]||item.price.unit_amount!==prices[id]||item.price.currency!=='usd'||item.price.recurring.interval!==order.period)return false;
  await env.DB.batch([sql(`INSERT INTO plans VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET customer_id=excluded.customer_id,subscription_id=excluded.subscription_id,tier=excluded.tier,period=excluded.period,status=excluded.status,valid_until=excluded.valid_until,cancel_at_end=excluded.cancel_at_end,last_event_at=excluded.last_event_at,last_event_id=excluded.last_event_id WHERE plans.last_event_at<=excluded.last_event_at AND (plans.subscription_id=excluded.subscription_id OR excluded.status='active')`,order.user_id,sub.customer,sub.id,order.tier,order.period,sub.status,sub.current_period_end,Number(sub.cancel_at_period_end),created,eventId),sql('UPDATE orders SET customer_id=?,subscription_id=?,status=? WHERE id=?',sub.customer,sub.id,sub.status,order.id)]);
@@ -49,9 +61,9 @@ export async function payments(c){
  if(path.endsWith('/checkout')){
  const requested=q.get('plan'),tier=requested?.replace(/-year$/,'')||q.get('tier'),period=requested?(requested.endsWith('-year')?'year':'month'):q.get('period');
  const id=tier+(period==='year'?'-year':'');
- if(!['batch','studio'].includes(tier)||!['year','month'].includes(period))return bad();
- if(!uid)return go('/api/auth/google/start?tier='+tier+'&period='+period);
+ if((q.has('plan')&&requested!==id)||(q.has('period')&&q.get('period')!==period)||(q.has('tier')&&q.get('tier')!==tier)||(q.has('interval')&&q.get('interval')!==period)||['plan','tier','period','interval'].some(k=>q.getAll(k).length>1)||!['batch','studio'].includes(tier)||!['year','month'].includes(period))return bad();
  if(!ready)return offline();
+ if(!uid)return go('/api/auth/google/start?tier='+tier+'&period='+period);
  if(plan(row).batch_enabled)return go('/api/pay/portal');
  const now=stamp();
  await sql("UPDATE orders SET status='expired' WHERE user_id=? AND status='pending' AND expires_at<=?",uid,now).run();
@@ -60,8 +72,19 @@ export async function payments(c){
  const order=await sql("SELECT * FROM orders WHERE user_id=? AND status='pending' AND tier=? AND period=?",uid,tier,period).first();
  const form={mode:'subscription','line_items[0][price]':products[id],'line_items[0][quantity]':'1',success_url:origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',cancel_url:origin+'/pricing/',...(row?{customer:row.customer_id}:{})};
  for(const block of ['metadata','subscription_data[metadata]'])for(const [k,v] of Object.entries({order_id:order.id,shipsite_tier_id:id,shipsite_project_id:project}))form[`${block}[${k}]`]=v;
- const session=await stripe('checkout/sessions',form,order.id);
- if(!session.url)return go('/pricing/');
+ // A lost POST response may still have created a hosted session.
+ let session;
+ if(order.id!==token){
+ if(order.checkout_id)session=await stripe('checkout/sessions/'+order.checkout_id);
+ else{
+ const page=await stripe('checkout/sessions?limit=100&created[gte]='+order.created_at);
+ session=page.data.find(s=>s.metadata?.order_id===order.id);
+ if(!session&&page.has_more!==false)return offline();
+ }
+ if(session&&(!matches(session,order)||session.status!=='open'||(order.checkout_id&&session.id!==order.checkout_id)))return go('/pricing/');
+ }
+ if(!session)session=await stripe('checkout/sessions',form,order.id);
+ if(!matches(session,order)||!session.url)return go('/pricing/');
  const result=await sql('UPDATE orders SET checkout_id=? WHERE id=? AND checkout_id IS NULL',session.id,order.id).run();
  if(result.meta.changes)await record(c,'checkout_started','/pricing/',{tier:id,product:id});
  return go(session.url);
@@ -75,7 +98,7 @@ export async function payments(c){
  if(!uid||!id||!/^cs_\w+$/.test(id)||!await sql('SELECT id FROM orders WHERE user_id=? AND checkout_id=?',uid,id).first())return go('/pricing/');
  if(!keysBound)return offline();
  const session=await stripe('checkout/sessions/'+id);
- return go(session.payment_status==='paid'&&await sync(session.subscription,id,stamp())?'/':'/pricing/');
+ return go(session.id===id&&await sync(session.subscription,id,stamp(),session)?'/':'/pricing/');
  }
  if(path.endsWith('/webhook')){
  if(!keysBound)return offline();
@@ -89,7 +112,7 @@ export async function payments(c){
  let subId=event.type.startsWith('customer.subscription.')?o.id:o.subscription;
  if(refund&&o.invoice)subId=(await stripe('invoices/'+o.invoice)).subscription;
  if(!subId)return done();
- const order=await sync(subId,event.id,event.created);
+ const order=await sync(subId,event.id,event.created,event.type.startsWith('checkout.session.')?o:null);
  if(!order)return done();
  const amount=refund?o.amount_refunded-(event.data.previous_attributes?.amount_refunded||0):o.amount_paid;
  if((refund||event.type==='invoice.paid')&&amount>0){
