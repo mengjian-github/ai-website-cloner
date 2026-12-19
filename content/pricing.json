@@ -22,7 +22,7 @@
         },
         {
           "title": "Batch",
-          "body": "$8 a month. Group related pages in one job and reuse asset maps. Monthly usage: 60."
+          "body": "$8 a month. Group related pages in one job and reuse asset maps. 60 pages per month."
         },
         {
           "title": "Batch (yearly)",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Studio",
-          "body": "$16 a month. Handle larger page groups and keep more asset maps available for reuse. Monthly usage: 240."
+          "body": "$16 a month. Handle larger page groups and keep more asset maps available for reuse. 240 pages per month."
         },
         {
           "title": "Studio (yearly)",
@@ -44,23 +44,42 @@
       "body": "Each paid plan has the same limits on either billing interval.",
       "table": {
         "columns": [
-          "Limit",
+          "Project",
+          "Free",
           "Batch",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Pages per batch",
+              "Pages per run",
+              "1",
               "5",
               "20"
             ]
           },
           {
             "cells": [
-              "Saved asset maps",
+              "Saved maps",
+              "None",
               "3",
               "15"
+            ]
+          },
+          {
+            "cells": [
+              "3 pages",
+              "3 runs",
+              "1 run",
+              "1 run"
+            ]
+          },
+          {
+            "cells": [
+              "6 pages",
+              "6 runs",
+              "2 runs",
+              "1 run"
             ]
           }
         ]
@@ -74,8 +93,8 @@
   ],
   "faq": [
     {
-      "question": "Does a paid plan renew?",
-      "answer": "Yes. The subscription renews on the billing interval you select unless you cancel."
+      "question": "Will I be charged automatically?",
+      "answer": "Free never renews or incurs charges. Paid plans are not on sale yet. Once available, subscriptions will be billed in advance and renew monthly or yearly until you cancel."
     },
     {
       "question": "How will cancellation work?",
