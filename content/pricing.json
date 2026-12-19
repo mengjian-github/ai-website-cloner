@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose monthly or yearly billing for paid plans.",
+      "body": "Batch and Studio are coming soon. Both offer monthly or yearly billing. Annual billing saves about 17% on either plan.",
       "items": [
         {
           "title": "Free",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Batch (yearly)",
-          "body": "$6.67 a month equivalent, billed $80 yearly. Save about 17% compared with monthly Batch."
+          "body": "$6.67 a month equivalent, billed $80 yearly."
         },
         {
           "title": "Studio",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio (yearly)",
-          "body": "$13.33 a month equivalent, billed $160 yearly. Save about 17% compared with monthly Studio."
+          "body": "$13.33 a month equivalent, billed $160 yearly."
         }
       ]
     },
@@ -78,12 +78,12 @@
       "answer": "Yes. The subscription renews on the billing interval you select unless you cancel."
     },
     {
-      "question": "Who can help with cancellation?",
-      "answer": "Use the [billing support form](/contact/) if you need help stopping renewal."
+      "question": "How will cancellation work?",
+      "answer": "Cancel anytime from your account to stop future charges. Access continues through the paid period. Use the [billing support form](/contact/) if you need help stopping renewal."
     },
     {
-      "question": "What if the paid plan isn't delivered?",
-      "answer": "See the [refund policy](/refund/) for how to request a refund if the paid features are not delivered."
+      "question": "When can I request a refund?",
+      "answer": "Within 14 days of a charge, [contact us](/contact/) for a full refund if the allowance it covers is unused. Used periods or allowances are not refundable unless required by law. If our fault prevents a paid feature from working, ask for a proportional refund. See the [refund policy](/refund/) for details and your consumer rights."
     }
   ],
   "schema": {

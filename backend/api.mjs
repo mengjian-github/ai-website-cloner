@@ -10,10 +10,10 @@ export const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-
 export const fail=(error,status=400)=>json({error},status);
 export const now=()=>Math.floor(Date.now()/1000);
 const allowed=/^(probe|retry|reason|where|moment|offer|variant|tier|plan|product|period|placement|experiment|format|tool|tool_id|operation|capability|state|error|code|source|utm_(source|medium|campaign|content)|duration_ms|seconds|count|amount_usd|currency|value|step|device|method|limit|elapsed_ms|from|to|offer_id|tier_id|experiment_id)$/;
-export async function record(ctx,name,path,props={},id=random().slice(0,16)){
+export async function record(ctx,name,path,props={},id=random().slice(0,16),sid=''){
  const safe={};for(const [k,v] of Object.entries(props||{}))if(allowed.test(k)&&(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w .:/+-]{1,90}$/.test(v)))safe[k]=v;
  if(ctx.probe)safe.probe=1;
- await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,'')",'evt_'+id,name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString()).run();
+ await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)",'evt_'+id,name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString(),/^[0-9a-f]{16}$/.test(sid)?sid:'').run();
 }
 export async function newSession(c,uid,returnTo){
  const token=random(),age=86400*30;
@@ -54,7 +54,14 @@ async function google(c){
  return fail('not_found',404)
 }
 async function handle(c){
- const {path,r,sql,origin}=c,post=['/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/auth/logout'].includes(path);
+ const {path,r,sql,origin}=c,post=['/api/_site/reviews','/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/auth/logout'].includes(path);
+ if(path==='/api/_site/reviews'&&r.method==='GET'){
+ const {results:rows}=await sql("SELECT rating,count(*) AS n FROM shipsite_reviews WHERE status='shown' GROUP BY rating").all();
+ const distribution={1:0,2:0,3:0,4:0,5:0};let count=0,total=0;
+ for(const {rating,n} of rows){distribution[rating]=n;count+=n;total+=rating*n}
+ const {results:recent}=await sql("SELECT rating,comment,created_at AS date FROM shipsite_reviews WHERE status='shown' AND public=1 ORDER BY created_at DESC LIMIT 6").all();
+ return json({count,average:count?Math.round(total/count*10)/10:null,distribution,recent});
+ }
  if(r.method!==(post?'POST':'GET'))return fail('method',405);
  if(post&&!path.endsWith('/webhook')&&(r.headers.get('origin')!==origin&&(!path.endsWith('/events')||r.headers.has('origin'))))return fail('forbidden',403);
  if(+r.headers.get('content-length')>(path.endsWith('/webhook')?512000:32000))return fail('too_large',413);
@@ -74,14 +81,28 @@ async function handle(c){
  const b=await r.json().catch(()=>null);if(!b)return fail('invalid_json');
  if(path.endsWith('/events')){
  if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||['checkout_started','purchase','refund'].includes(b.name))return fail('invalid_event');
- await record(c,b.name,String(b.path||'/').split(/[?#]/)[0],b.props);return json({ok:true});
+ await record(c,b.name,String(b.path||'/').split(/[?#]/)[0],b.props,undefined,typeof b.sid==='string'?b.sid:'');return json({ok:true});
  }
  if(path.endsWith('/contact')){
  const {email,message}=b;
- if(!r.headers.get('content-type')?.includes('application/json')||Object.keys(b).some(k=>!['email','message'].includes(k))||typeof email!=='string'||!/^\S+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254||typeof message!=='string'||!message.trim()||message.length>5000)return fail('invalid_request');
- await sql('INSERT OR IGNORE INTO shipsite_contact_messages(id,email,message,dedupe_hash,created_at) VALUES(?,?,?,?,?)',random(),email.trim(),message.trim(),await hash(JSON.stringify([email.trim(),message.trim(),Math.floor(time/600)])),time).run();return json({ok:true});
+ if(!r.headers.get('content-type')?.includes('application/json')||Object.keys(b).some(k=>!['email','message','path'].includes(k))||typeof email!=='string'||!/^\S+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254||typeof message!=='string'||!message.trim()||message.length>5000)return fail('invalid_request');
+ const page=typeof b.path==='string'&&/^\/[a-z0-9_/-]{0,99}$/.test(b.path)?b.path:'/contact/';
+await sql('INSERT OR IGNORE INTO shipsite_contact_messages(id,email,message,path,payload,dedupe_hash,created_at) VALUES(?,?,?,?,?,?,?)','msg_'+random().slice(0,16),email.trim(),message.trim(),page,JSON.stringify({name:'',email:email.trim(),message:message.trim()}),await hash(JSON.stringify([email.trim(),message.trim(),Math.floor(time/600)])),new Date(time*1000).toISOString()).run();return json({ok:true});
  }
+ if(path.endsWith('/reviews')){
+ if(!r.headers.get('content-type')?.includes('application/json')||Object.keys(b).some(k=>!['rating','comment','public','path'].includes(k)))return fail('invalid_request');
+ const rating=b.rating;
+ if(!Number.isInteger(rating)||rating<1||rating>5)return fail('invalid_request');
+ const comment=typeof b.comment==='string'?b.comment.trim().slice(0,280):'';
+ const page=typeof b.path==='string'&&/^\/[a-z0-9_/-]{0,99}$/.test(b.path)?b.path:'/';
+ const ip=r.headers.get('cf-connecting-ip');
+ if(await c.over(r.headers.get('x-shipsite-qa-visit')||ip,3,86400))return fail('rate_limited',429);
+ const status=comment&&/(https?:|www\.|casino|viagra|crypto)/i.test(comment)?'hidden_spam':'shown';
+ await sql('INSERT INTO shipsite_reviews(id,rating,comment,public,path,version,status,created_at) VALUES(?,?,?,?,?,?,?,?)','rev_'+random().slice(0,16),rating,comment,b.public===true&&comment?1:0,page,c.env.CF_VERSION_METADATA?.id||'',status,new Date(time*1000).toISOString()).run();
+ await record(c,'review_submitted',page,{rating});
+ return json({ok:true});
  }
+}
  const token=cookies(r,'shipsite_session');c.token=await hash(token);
  if(token)c.user=await sql("SELECT id,email FROM users JOIN sessions ON users.id=sessions.user_id WHERE sessions.token_hash=? AND kind IN ('session','buyer') AND expires_at>?",c.token,time).first();
  if(c.user)c.subscription=await sql('SELECT * FROM plans WHERE user_id=?',c.user.id).first();

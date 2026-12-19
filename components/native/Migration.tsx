@@ -3,6 +3,7 @@ import {useRef,useState,useEffect} from 'react';
 import {ToolFrame,Dropzone,PrimaryAction} from '@/components/Layout';
 import type {UiStrings} from '@/lib/ui-strings';
 import {bundle,migrate,load,pageFile,type Entry,type Result} from './migrate';
+import {ReviewInvite} from './ReviewInvite';
 
 function Preview({html,width,title}:{html:string;width:number;title:string}){
  const ref=useRef<HTMLDivElement>(null);
@@ -82,7 +83,7 @@ export function Migration({t}:{t:UiStrings}){
  <div className="proofHead"><h2>{result.label}</h2><a className="download" download="checked-page.zip" href={result.url}>{t.ready}</a>
  <div className="switches">{[1024,375].map(w=><button key={w} data-width={w} aria-pressed={width===w} onClick={()=>resize(w)}>{w===375?t.phone:t.desktop}</button>)}</div></div>
  <Preview title={t.preview} width={width} html={result.preview}/>
- <dl>{(['mapped','missing','removed'] as const).map(key=><div key={key}><dt>{t[key]}</dt><dd>{result.report[key].join(', ')||t.none}</dd></div>)}</dl></div>}
+ <dl>{(['mapped','missing','removed'] as const).map(key=><div key={key}><dt>{t[key]}</dt><dd>{result.report[key].join(', ')||t.none}</dd></div>)}</dl><ReviewInvite/></div>}
  {example&&<small data-shipsite-example-credit>{t.sampleCredit}</small>}
  </ToolFrame></div>
 }

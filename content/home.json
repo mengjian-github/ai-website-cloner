@@ -80,11 +80,11 @@
     {
       "id": "fixed-poster",
       "title": "Check the same page after fixing the path",
-      "body": "Rename proof.png to poster.png beside workshop.html. Leave the HTML and CSS unchanged. Select Start again, choose all three files together and click Check and preview.",
+      "body": "Rename proof.png to poster.png beside workshop.html. Leave the HTML and CSS unchanged. Select Start again and repeat the check with the renamed file.",
       "table": {
         "caption": "Print workshop before and after the rename",
         "columns": [
-          "Local image",
+          "Image",
           "Asset report",
           "Static preview"
         ],

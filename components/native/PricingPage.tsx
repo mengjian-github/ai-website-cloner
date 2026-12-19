@@ -5,7 +5,8 @@ import type {NativeRouteProps} from './registry';
 import {rich} from './rich';
 export default function PricingPage({content,route,config}:NativeRouteProps){
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inner pricing">
- <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p></div>
+ <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p>
+ </div>
  {content.sections.map(s=><Section id={s.id} key={s.id} title={s.title} lead={rich(s.body)}>
  {s.items&&<Plans periods={t}>{s.items.map((item,i)=>{
  const annual=i>0&&i%2===0,monthly=annual?s.items![i-1]:item;

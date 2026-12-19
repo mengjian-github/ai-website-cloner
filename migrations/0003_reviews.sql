@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS shipsite_reviews(id TEXT PRIMARY KEY, rating INTEGER NOT NULL, comment TEXT NOT NULL DEFAULT '', public INTEGER NOT NULL DEFAULT 0, path TEXT NOT NULL DEFAULT '/', version TEXT NOT NULL DEFAULT '', status TEXT NOT NULL CHECK(status IN ('shown','hidden_spam','hidden_abuse')), created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS reviews_created_at ON shipsite_reviews(created_at);
