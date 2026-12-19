@@ -30,7 +30,8 @@ export function Migration({t}:{t:UiStrings}){
  const ticket=useRef(0),picker=useRef<HTMLInputElement>(null),folderPicker=useRef<HTMLInputElement>(null),editor=useRef<HTMLTextAreaElement>(null);
  const pages=all.filter(e=>pageFile(e.name)),selected=pages[current],ready=!!selected?.text.trim();
  useEffect(()=>()=>{if(result) URL.revokeObjectURL(result.url)},[result]);
- function clear(){ticket.current++;warn('');progress('');show(null)}
+ const [downloaded,setDownloaded]=useState(false);
+ function clear(){setDownloaded(false);ticket.current++;warn('');progress('');show(null)}
  function reset(){clear();setExample(false);files([]);page(0);resize(1024);expand(false)}
  function change(entry:Entry|undefined,text:string){clear();files(entry?all.map(item=>item===entry?{...item,text}:item):[...all,{name:'index.html',text}])}
  async function read(list:File[]){
@@ -80,10 +81,10 @@ export function Migration({t}:{t:UiStrings}){
  {stage&&<div className="progress"><progress aria-label={stage} max={3} value={stage===t.reading?1:stage===t.checking?2:2.7}/><button className="quiet" onClick={clear}>{t.cancel}</button></div>}
  {!all.length&&<small>{t.privacy}</small>}
  {result&&<div data-tool-output="checked-zip" data-state="result" className="proof">
- <div className="proofHead"><h2>{result.label}</h2><a className="download" download="checked-page.zip" href={result.url}>{t.ready}</a>
+ <div className="proofHead"><h2>{result.label}</h2><a className="download" download="checked-page.zip" onClick={()=>setDownloaded(true)} href={result.url}>{t.ready}</a>
  <div className="switches">{[1024,375].map(w=><button key={w} data-width={w} aria-pressed={width===w} onClick={()=>resize(w)}>{w===375?t.phone:t.desktop}</button>)}</div></div>
  <Preview title={t.preview} width={width} html={result.preview}/>
- <dl>{(['mapped','missing','removed'] as const).map(key=><div key={key}><dt>{t[key]}</dt><dd>{result.report[key].join(', ')||t.none}</dd></div>)}</dl><ReviewInvite/></div>}
+ <dl>{(['mapped','missing','removed'] as const).map(key=><div key={key}><dt>{t[key]}</dt><dd>{result.report[key].join(', ')||t.none}</dd></div>)}</dl>{downloaded&&<ReviewInvite/>}</div>}
  {example&&<small data-shipsite-example-credit>{t.sampleCredit}</small>}
  </ToolFrame></div>
 }
