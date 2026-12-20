@@ -63,11 +63,11 @@
   {
    "id": "limits",
    "title": "What stays static",
-   "body": "A web address alone isn’t enough. The tool doesn’t visit a URL or crawl a site. Ask the maintainer for a local copy with the page content already present in the HTML.",
+   "body": "A web address alone isn’t enough. The tool doesn’t visit a URL or crawl a site. Ask the maintainer for a local copy with the page content already present in the HTML. For which features carry over, see [what stays static](/about/).",
    "items": [
     {
      "title": "Rules, not a model",
-     "body": "A fixed set of [migration rules](/about/) selects the markup and styles to keep. No model guesses what belongs in a blank space or invents a replacement for a missing file."
+     "body": "A fixed set of migration rules selects the markup and styles to keep. No model guesses what belongs in a blank space or invents a replacement for a missing file."
     },
     {
      "title": "Text without the interaction",
@@ -75,22 +75,18 @@
     },
     {
      "title": "Local assets only",
-     "body": "An image hosted elsewhere won’t load in the preview. If you have permission to use it, save a local copy, change the reference in your source and include the image in your selection."
+     "body": "An image hosted elsewhere won’t load in the preview. If you have permission to use it, save a local copy, change the reference in your source and include the image in your selection. For what to do about a missing image, see [why is the image missing?](#missing-poster)."
     }
    ]
   },
   {
    "id": "missing-poster",
    "title": "Why is the image missing?",
-   "body": "The Print workshop sample links to type.css and asks for poster.png. Only the HTML and CSS are supplied. That’s why you can see the styled heading but not the poster. An AI website copier can’t recover the picture from its filename.",
+   "body": "The Print workshop sample links to type.css and asks for poster.png. Only the HTML and CSS are supplied. That’s why you can see the styled heading but not the poster. An AI website copier can’t recover the picture from its filename. To fix it, save a local copy of the image, name it as the file the page asks for, place it beside the HTML and run the check again. The full sample-to-check path, with the tool’s own Try a sample button, is in [the hands-on verification guide](/verify-no-upload/).",
    "items": [
     {
-     "title": "Make a local copy",
-     "body": "Choose Try a sample. Copy the HTML and CSS from the editors into two plain-text files named workshop.html and type.css. Save a small PNG you own as proof.png in the same folder."
-    },
-    {
-     "title": "Run the first check",
-     "body": "Select Start again, then Choose local files. Select all three authorized files together and click Check and preview. The HTML still asks for poster.png, so proof.png doesn’t match."
+     "title": "Save a local copy",
+     "body": "Save the image you have permission to use as a local file. Keep it with the HTML and CSS so the page can find it when you check it again."
     }
    ]
   },
@@ -127,7 +123,7 @@
   {
    "id": "plans",
    "title": "Free, Batch and Studio",
-   "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed [plan allowances](/pricing/)."
+   "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed plan allowances on [pricing](/pricing/)."
   },
   {
    "id": "next-step",
