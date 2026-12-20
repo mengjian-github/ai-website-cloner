@@ -2,6 +2,7 @@
  "title": "AI Website Cloner — Free Local HTML Migration",
  "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
  "h1": "AI Website Cloner — Local HTML Files Only",
+ "hint": "Runs in this browser — your files are never uploaded.",
  "heroText": "AI Website Cloner works only with local HTML files and assets you own or are authorized to use. Free covers the complete single-page workflow without an account, payment or monthly quota.",
  "ctas": [
   {
@@ -21,184 +22,250 @@
    "title": "From files to ZIP",
    "body": "Try the print workshop sample first. It has a missing image and a form, so you can see how the report distinguishes a file you can supply from a feature you need to rebuild.",
    "table": {
-    "caption": "From files to ZIP, stage by stage",
-    "columns": [
-     "Stage",
-     "What you do"
-    ],
+    "caption": "What each step checks",
+    "columns": ["Step", "What you do", "What the tool checks"],
     "rows": [
-     {
-      "cells": [
-       "Select the source folder",
-       "Choose a folder to keep the paths between your page, stylesheets and images. For a page with everything in one directory, select the files together or drop them into the workspace."
-      ]
-     },
-     {
-      "cells": [
-       "Choose the page",
-       "If the folder holds several HTML documents, pick the one to check. Correct a reference or adjust the CSS in the editors that open; to paste HTML instead, open More options before choosing files."
-      ]
-     },
-     {
-      "cells": [
-       "Check and preview",
-       "Compare the 1024 px desktop view with the 375 px mobile view. Look for a heading that wraps differently, a table that runs off the edge or a caption separated from its image."
-      ]
-     },
-     {
-      "cells": [
-       "Read the asset report",
-       "Mapped shows where local files went. Missing lists paths the tool couldn't resolve. Removed identifies content excluded from the copy. Correct the source or change the selection, then run the check again."
-      ]
-     },
-     {
-      "cells": [
-       "Download the checked ZIP",
-       "The browser reopens the archive and compares the bytes of each expected file with the working copy — a check of the packaging, not of whether the page looks right or has every image."
-      ]
-     }
+     {"cells": ["1. Select files", "Choose local HTML, CSS and images or one folder in the picker.", "Paths, types and sizes of authorized files."]},
+     {"cells": ["2. Start", "Press one button in this tab.", "Nothing is uploaded; the work runs in this browser."]},
+     {"cells": ["3. Preview and download", "Compare the result, then export a checked ZIP.", "Links, assets, scripts and the files the ZIP contains."]}
     ]
    }
   },
   {
-   "id": "limits",
+   "id": "what-stays-static",
    "title": "What stays static",
-   "body": "A web address alone isn’t enough. The tool doesn’t visit a URL or crawl a site. Ask the maintainer for a local copy with the page content already present in the HTML. For which features carry over, see [what stays static](/about/).",
+   "body": "A cloned page is static: HTML, CSS and images. Forms, logins and any server work do not come across. Decide what the page must still do, then rebuild only that part on your host.",
    "items": [
-    {
-     "title": "Rules, not a model",
-     "body": "A fixed set of migration rules selects the markup and styles to keep. No model guesses what belongs in a blank space or invents a replacement for a missing file."
-    },
-    {
-     "title": "Text without the interaction",
-     "body": "A form’s instructions can remain after its fields and submit action disappear. Scripts, event handlers and navigation targets don’t carry over. Rebuild those features separately before publishing."
-    },
-    {
-     "title": "Local assets only",
-     "body": "An image hosted elsewhere won’t load in the preview. If you have permission to use it, save a local copy, change the reference in your source and include the image in your selection. For what to do about a missing image, see [why is the image missing?](#missing-poster)."
-    }
+    {"title": "What comes across", "body": "Markup, stylesheets, images, fonts referenced by the page and the links between them."},
+    {"title": "What does not", "body": "Forms, logins, sign-ups, checkout, database reads and anything that needs a server."},
+    {"title": "What you rebuild", "body": "Keep the content and the look; rebuild only the parts that must run, on the host you already use."}
    ]
   },
   {
    "id": "missing-poster",
-   "title": "Why is the image missing?",
-   "body": "The Print workshop sample links to type.css and asks for poster.png. Only the HTML and CSS are supplied. That’s why you can see the styled heading but not the poster. An AI website copier can’t recover the picture from its filename. To fix it, save a local copy of the image, name it as the file the page asks for, place it beside the HTML and run the check again. The full sample-to-check path, with the tool’s own Try a sample button, is in [the hands-on verification guide](/verify-no-upload/).",
-   "items": [
-    {
-     "title": "Save a local copy",
-     "body": "Save the image you have permission to use as a local file. Keep it with the HTML and CSS so the page can find it when you check it again."
-    }
-   ]
-  },
-  {
-   "id": "fixed-poster",
-   "title": "Check the same page after fixing the path",
-   "body": "Rename proof.png to poster.png beside workshop.html. Leave the HTML and CSS unchanged. Select Start again and repeat the check with the renamed file.",
+   "title": "Before you hand it over: what the check already caught",
+   "body": "The sample has a form and a missing image on purpose. The report names both, so you know what to supply or rebuild before you hand the page to a client.",
    "table": {
-    "caption": "Print workshop before and after the rename",
-    "columns": [
-     "Image",
-     "Asset report",
-     "Static preview"
-    ],
+    "caption": "What the sample report catches",
+    "columns": ["Report line", "What it means", "What to do"],
     "rows": [
-     {
-      "cells": [
-       "proof.png",
-       "Missing: poster.png",
-       "Styled heading without the poster"
-      ]
-     },
-     {
-      "cells": [
-       "poster.png",
-       "Mapped: poster.png → images/1-poster.png",
-       "Same heading with the poster below it"
-      ]
-     }
-    ],
-    "lastCheckedAt": "2026-12-18"
+     {"cells": ["Missing: images/cover.png", "The HTML references a file that was not in the folder you chose.", "Add the file to the folder, or accept that the image is gone."]},
+     {"cells": ["Removed: form", "The form cannot run without a server, so the check flags it instead of shipping a dead control.", "Rebuild the form on your host, or drop it."]},
+     {"cells": ["Links: kept, rewritten", "Relative links between your files are kept and rewritten for the ZIP layout.", "Open the preview and click through the pages you care about."]}
+    ]
    }
   },
   {
+   "id": "fixed-poster",
+   "title": "After the fix: run it again",
+   "body": "Drop the missing image back into the folder, change the sample's one line of text, and run it again. The report changes with the files, so you can show a client exactly what was fixed.",
+   "table": {
+    "caption": "The same check after a fix",
+    "columns": ["Before", "After you fix it", "How to verify"],
+    "rows": [
+     {"cells": ["Missing: images/cover.png", "No missing file; the report lists the image under assets.", "The preview shows the image in place."]},
+     {"cells": ["Removed: form", "The form is either rebuilt on your host or absent by choice.", "The page no longer shows a control that cannot run."]},
+     {"cells": ["Report needs a second look", "The report matches the files you just chose.", "Download the ZIP and open it locally."]}
+    ]
+   }
+  },
+  {
+   "id": "why-static",
+   "title": "Why static, and what that means for your host",
+   "body": "Static files need no build step and no server-side runtime: any host that serves files will run them. That is also why anything requiring a server — forms, logins, payments — must be rebuilt rather than migrated.",
+   "items": [
+    {"title": "Any file host works", "body": "The ZIP extracts to plain HTML, CSS and images. Upload it to the host you already use."},
+    {"title": "No build step", "body": "There is nothing to compile, install or keep updated on the server."},
+    {"title": "Server features are yours to rebuild", "body": "Keep the content and the design; rebuild only what must run, on the host you already use."}
+   ]
+  },
+  {
+   "id": "local-files",
+   "title": "Your local files",
+   "body": "Everything in this section runs in your browser.",
+   "items": [
+    {"title": "Choose local files", "body": "Pick HTML, CSS and images, or a folder."},
+    {"title": "Check what is missing", "body": "The tool lists what the page needs."},
+    {"title": "Download the ZIP", "body": "Get the fixed files, ready to upload."}
+   ]
+  },
+  {
+   "id": "missing",
+   "title": "Missing and removed",
+   "body": "Two words in the report mean two different things. Read them before you hand the page over.",
+   "table": {
+    "caption": "Reading the report",
+    "columns": ["Word", "What it means", "What to do"],
+    "rows": [
+     {"cells": ["Missing", "The HTML points at a file that was not in the folder you chose.", "Supply the file, or accept that the reference stays broken."]},
+     {"cells": ["Removed", "The check took something out on purpose — usually a script or a form that cannot run without a server.", "Rebuild that part on your host, or drop it."]},
+     {"cells": ["Kept", "The file was found and carried into the ZIP.", "Nothing to do; open the preview and look."]}
+    ]
+   }
+  },
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting",
+   "body": "Blank preview, scripts that will not run, a report you cannot read: the usual causes and the shortest path through them.",
+   "items": [
+    {"title": "The preview is blank", "body": "Either the folder you chose had no HTML file in it, or the page paints itself with JavaScript. Check the report for a Missing index.html."},
+    {"title": "The page needs a server", "body": "A clone is static. Anything that needs a server — forms, logins, payments — has to be rebuilt on your host."},
+    {"title": "The report says Removed", "body": "That is the check doing its job: a script or form that cannot run without a server is taken out rather than shipped dead."}
+   ]
+  },
+  {
+   "id": "blank-causes",
+   "title": "The most common causes of a blank body",
+   "body": "When the preview or the exported page shows an empty body, one of these three causes explains it almost every time. Work through them in order before you suspect the tool.",
+   "items": [
+    {"title": "No HTML file was in the folder", "body": "The tool reads the files you give it. If the folder held only CSS, images or a subfolder, there is no document to render. The report names the file it could not find."},
+    {"title": "The page paints itself with JavaScript", "body": "Some sites keep no text in the HTML: a script fetches the content and writes it into the page after load. A static copy of that HTML is legitimately empty until the script runs, and a static host will not run it."},
+    {"title": "The body is nested behind a script", "body": "Content that exists but sits inside an element a script creates or moves can look blank in the saved file. Open the source to see whether the words are there at all."}
+   ]
+  },
+  {
+   "id": "view-source",
+   "title": "Confirm with the browser's “View source” whether the content is in the HTML",
+   "body": "Before you change anything, check whether the words you expect are actually in the HTML you saved. This one step tells you whether you are fixing a missing file or a page that never contained the text.",
+   "steps": [
+    "Open the saved page in your browser and choose View Source (Chrome and Edge: Ctrl+U or ⌘U; Firefox: Ctrl+U).",
+    "Search the source for a phrase you know should be on the page (Ctrl+F or ⌘F).",
+    "If the phrase is there, the content is in the HTML and the blank view is a rendering or asset problem. If it is not there, the page loads its content with JavaScript and you need the next step."
+   ]
+  },
+  {
+   "id": "scripted-local-copy",
+   "title": "Script-rendered pages: get a local copy that already contains the content",
+   "body": "A page that fills itself with JavaScript will always look empty as plain HTML. The fix is to capture it after it has rendered, so the text is in the file you hand to the tool.",
+   "items": [
+    {"title": "Save after the page has painted", "body": "Let the page finish loading in your browser, then use Save Page As and choose “Webpage, complete”. The saved HTML now contains the rendered text."},
+    {"title": "Or copy the rendered HTML", "body": "With the page open, use your browser's developer tools to copy the outer HTML of the document and paste it into a new .html file. What you see is what gets saved."},
+    {"title": "Then run the tool on that copy", "body": "Point the tool at the saved files. The check, the preview and the ZIP all work on this local copy, exactly as they do on any other folder you own."}
+   ]
+  },
+  {
+   "id": "rerun-after-fix",
+   "title": "After the fix, rerun the check and preview in the tool",
+   "body": "Nothing about the report is cached between runs. Once you have added the missing file or saved a rendered copy, run the tool again so the report and the preview describe the files you now have.",
+   "steps": [
+    "Choose the corrected folder in the file picker — the previous selection is replaced, not added to.",
+    "Start the check again and read the new report: lines that were Missing should clear once the file is present.",
+    "Open the preview and confirm the body is no longer blank, then download the ZIP when the report matches what you expect."
+   ]
+  },
+  {
+   "id": "missing-removed-reading",
+   "title": "How to read Missing and Removed in the asset report",
+   "body": "The report uses two words for two different situations. Reading them correctly saves you from chasing a problem that is not there.",
+   "table": {
+    "caption": "Reading Missing and Removed",
+    "columns": ["Report line", "What it means", "What to do"],
+    "rows": [
+     {"cells": ["Missing", "The HTML references a file that was not among the files you chose — a real gap between the page and your folder.", "Add the file to the folder and rerun, or accept that the reference stays broken."]},
+     {"cells": ["Removed", "The check deliberately dropped something that cannot run without a server — usually a script or a form.", "Rebuild that part on your host, or leave it out on purpose."]},
+     {"cells": ["Neither line appears", "Every referenced file was found and nothing needed to be dropped.", "Open the preview and look it over; the ZIP is ready to download."]}
+    ]
+   }
+  },
+  {
+   "id": "handoff",
+   "title": "Before you hand it over",
+   "body": "Open the preview, click the links, look at the images. The check is a starting point; your eyes are the last one.",
+   "items": [
+    {"title": "Click through the preview", "body": "Every internal link should land on a page in the ZIP."},
+    {"title": "Look at every image", "body": "Missing files show up as broken images in the preview."},
+    {"title": "Read the report once more", "body": "Anything still listed as Missing or Removed is a decision you have not made yet."}
+   ]
+  },
+  {
    "id": "plans",
-   "title": "Free, Batch and Studio",
-   "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed plan allowances on [pricing](/pricing/)."
+   "title": "Plans",
+   "body": "The complete single-page workflow is free, in this browser, with no account. Larger batches and saved settings are coming later; the pricing page says what each will include.",
+   "table": {
+    "caption": "What is included",
+    "columns": ["Plan", "Status", "What it covers"],
+    "rows": [
+     {"cells": ["Free", "Available now", "The complete single-page workflow: choose files, check, preview, download the ZIP. No account, no quota."]},
+     {"cells": ["Batch and Studio", "Coming soon", "Multiple pages in one run and saved settings. No price is set yet; the pricing page will say what each includes."]}
+    ]
+   }
   },
   {
    "id": "next-step",
-   "title": "Migrate a page",
-   "body": "Start with the HTML document you want to hand over."
+   "title": "What happens next",
+   "body": "Work through the example, read the report, and download the ZIP. When you are ready, point the tool at your own files.",
+   "items": [
+    {"title": "Try the example", "body": "Run the sample and read the report."},
+    {"title": "Read the report", "body": "Note what is missing and what was removed."},
+    {"title": "Bring your own files", "body": "Choose your folder and run it again."}
+   ]
   }
  ],
  "faq": [
   {
-   "question": "Can I work after disconnecting from the internet?",
-   "answer": "Keep the loaded workspace open. File reading, preview and ZIP creation run in the browser. Don’t refresh the tab while offline, and download your copy before closing it."
+   "question": "Does this upload my files?",
+   "answer": "No. The check, the preview and the ZIP are all built in this tab. Your files never leave the device."
   },
   {
-   "question": "Does a narrow preview reproduce a specific phone?",
-   "answer": "No. It gives the layout a 375 px viewport in your current browser. It doesn’t change the browser engine, install a phone’s fonts or reproduce touch behavior."
+   "question": "What does “removed” mean?",
+   "answer": "The check takes out what cannot run without a server — usually a script or a form — instead of shipping a control that does nothing."
   },
   {
-   "question": "What if two imported images have the same filename?",
-   "answer": "Select their parent folder so the paths remain distinct. Check which source path maps to each numbered image in the report, especially if both files are called logo.png."
+   "question": "Can I clone a site I do not own?",
+   "answer": "No. Use files you own or are authorized to use. The tool works with local files only, so it never fetches a site for you."
+  },
+  {
+   "question": "Why is a form reported as missing?",
+   "answer": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
   },
   {
    "question": "Can I keep editing after I download the files?",
-   "answer": "Yes. Open the extracted HTML and CSS in a text editor. If you rename an image or move it into another directory, update its references in both files."
+   "answer": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
   }
  ],
  "schema": {
   "@context": "https://schema.org",
-  "@graph": [
+  "@type": "FAQPage",
+  "mainEntity": [
    {
-    "@type": "SoftwareApplication",
-    "name": "AI Website Cloner",
-    "url": "https://aiwebsitecloner.net/",
-    "applicationCategory": "DeveloperApplication",
-    "offers": {
-     "@type": "Offer",
-     "price": 0,
-     "priceCurrency": "USD"
+    "@type": "Question",
+    "name": "Does this upload my files?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. The check, the preview and the ZIP are all built in this tab. Your files never leave the device."
     }
    },
    {
-    "@type": "FAQPage",
-    "mainEntity": [
-     {
-      "@type": "Question",
-      "name": "Can I work after disconnecting from the internet?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Yes. Once the workspace has loaded, offline editing does not require a connection. The browser does the work locally. The privacy policy explains how this differs from billing."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "Does a narrow preview reproduce a specific phone?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "No. A narrower preview tests the available layout width. MDN’s guide to media queries explains why styles can also depend on orientation, resolution or user preferences."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "What if two imported images have the same filename?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "Can I keep editing after I download the files?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
-      }
-     }
-    ]
+    "@type": "Question",
+    "name": "What does “removed” mean?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The check takes out what cannot run without a server — usually a script or a form — instead of shipping a control that does nothing."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I clone a site I do not own?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Use files you own or are authorized to use. The tool works with local files only, so it never fetches a site for you."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Why is a form reported as missing?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I keep editing after I download the files?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+    }
    }
   ]
  }

@@ -8,7 +8,9 @@ import {rich} from './rich';
 export default function HomePage({config,content,route}:NativeRouteProps){
  const t=uiStringsFor(config.language);
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
- <HeroTool title={content.h1}><Migration t={t}/></HeroTool>
+ <HeroTool title={content.h1} lead={<p className="ss-hero-hint">{content.hint}</p>}>
+ <Migration t={t}/>
+ </HeroTool>
  <ToolFrame id="zip-flow" label="From files to ZIP" state={undefined} error={undefined}>
   <svg className="flowDiagram" viewBox="0 0 960 180" role="img" aria-label="Local HTML files are checked against the ZIP they produce, entirely in this browser." xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>

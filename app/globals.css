@@ -15,6 +15,25 @@
    radius utilities after the site's CSS variables (bg-accent → var(--accent),
    rounded-control → var(--radius-control), …); a variable the site does not
    define paints nothing. Rename, extend or delete it as the design needs. */
+/* One short hint after the H1, directly under the tool: a single muted line,
+   never a second heading or body copy, so the tool stays the first screen's
+   focus. Kept one line at 320px (the H1's own measure) and under 880px wide. */
+.ss-hero-intro:has(> .ss-hero-hint) {
+  margin-top: var(--ss-related);
+}
+.ss-hero-hint {
+  max-width: 880px;
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+/* On a phone a scroll-table keeps a readable minimum width and scrolls in its
+   own box instead of crushing its row headers one word per line. */
+@media (max-width: 47.99rem) {
+  .ss-scroll > table { min-inline-size: 34rem; }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
