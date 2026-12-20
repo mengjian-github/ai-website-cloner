@@ -18,7 +18,7 @@
 /** Every string the site's code uses, in the primary language. */
 const primary = {
   choose:'Choose local files', drop:'Drop HTML, CSS and images here',folder:'Choose a folder',sample:'Try a sample',
-  run:'Check and preview',wait:'Add an HTML file', privacy:'Only use files you own or have permission to copy. Files stay in this browser.',
+  run:'Check and preview',wait:'Add an HTML file', privacy:'Only use files you own or have permission to copy. Files stay in this browser.',verifyLink:'Verify it yourself in your network panel',
   reading:'Reading files',checking:'Checking page and asset paths',packing:'Verifying ZIP',cancel:'Cancel',reset:'Start again',
   invalid:'Choose a local HTML page with visible content, or paste its source.',noUrl:'Live URLs cannot be imported. Choose a saved HTML file instead.',
   failed:'This project could not be read. Check file permissions or try a smaller folder.',

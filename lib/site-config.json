@@ -237,9 +237,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/verify-no-upload/",
+      "contentKey": "verify-no-upload",
+      "role": "guide",
+      "title": "Local HTML privacy: verify your files are never uploaded",
+      "description": "Want to clone a page without your HTML leaving your device? Open the browser network panel and watch this local tool process files with zero uploads.",
+      "index": true,
+      "navLabel": "No-upload check",
+      "lastModified": "2026-12-20",
+      "canonical": "/verify-no-upload/"
     }
   ],
   "nav": [
+    {
+      "label": "No-upload check",
+      "href": "/verify-no-upload/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -942,6 +957,10 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "No-upload check",
+          "href": "/verify-no-upload/"
         },
         {
           "label": "Contact",

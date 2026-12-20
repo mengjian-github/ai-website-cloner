@@ -79,7 +79,7 @@ export function Migration({t}:{t:UiStrings}){
  {error&&<p role="alert">{error}</p>}
  {!result&&<PrimaryAction aria-disabled={!ready||!!stage} onClick={check}>{stage||(ready?t.run:t.wait)}</PrimaryAction>}
  {stage&&<div className="progress"><progress aria-label={stage} max={3} value={stage===t.reading?1:stage===t.checking?2:2.7}/><button className="quiet" onClick={clear}>{t.cancel}</button></div>}
- {!all.length&&<small>{t.privacy}</small>}
+ {!all.length&&<small>{t.privacy} <a href="/verify-no-upload/">{t.verifyLink}</a></small>}
  {result&&<div data-tool-output="checked-zip" data-state="result" className="proof">
  <div className="proofHead"><h2>{result.label}</h2><a className="download" download="checked-page.zip" onClick={()=>setDownloaded(true)} href={result.url}>{t.ready}</a>
  <div className="switches">{[1024,375].map(w=><button key={w} data-width={w} aria-pressed={width===w} onClick={()=>resize(w)}>{w===375?t.phone:t.desktop}</button>)}</div></div>
