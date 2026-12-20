@@ -9,7 +9,14 @@ export default function VerifyNoUploadPage({content,route,config}:NativeRoutePro
  <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p></div>
  {content.ctas.length>0&&<p className="ctaRow"><a className="download" href={content.ctas[0].href}>{content.ctas[0].label}</a></p>}
  {content.sections.map((s,i)=>(
-  <Section key={s.id} id={s.id} title={s.title} lead={rich(s.body)} band={i===1}>
+  <Section key={s.id} id={s.id} title={s.title} lead={rich(s.body)} band={i===1}
+   aside={s.id==='network-check'?<figure className="netPanel">
+    <figcaption>Browser DevTools — Network panel</figcaption>
+    <div className="netRows" role="img" aria-label="A network request log with no entries: 0 requests, 0 transferred while the tool checks and repacks the page.">
+     <div className="netHead"><span>Name</span><span>Status</span><span>Type</span></div>
+     <div className="netEmpty">0 requests · 0 transferred</div>
+    </div>
+   </figure>:undefined}>
    {s.items&&s.items.length>0&&<Cards>
     {s.items.map(item=><div key={item.title} className="ss-card"><h3>{item.title}</h3><p>{rich(item.body)}</p></div>)}
    </Cards>}
@@ -18,7 +25,7 @@ export default function VerifyNoUploadPage({content,route,config}:NativeRoutePro
  {!!content.faq?.length&&<Section title={chromeText.faq}><Faq items={content.faq.map(f=>({...f,answer:rich(f.answer)}))}/></Section>}
  <Closing title="Where to go next" line="Try the check on the workspace itself: open the tool, run one of your own pages and watch the network panel stay quiet." action={<>
   <a className="download" href="/">Open the workspace</a>
-  <a href="/migration/">How the local check works</a>
+  <a href="/about/#method">How the local check works</a>
   <a href="/privacy/">Privacy policy</a>
  </>}/>
  </main><SiteFooter config={config}/></>

@@ -10,7 +10,26 @@ footer{background:var(--text);color:white}.footLinks,.footLinks>div{display:flex
 .migration .ss-drop:is(:hover,[data-over],:focus-within){background:#ffdeea;border-color:var(--text)}.ss-drop svg{color:var(--accent)}.ss-drop strong{font-size:clamp(18px,2vw,26px)}
 .migration .loaded .ss-drop{min-height:0;flex-direction:row;flex-wrap:wrap;padding:10px;gap:12px}.loaded .ss-drop strong{font-size:16px}
 .migration :is(.ss-file,.ss-primary,.download),.switches button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;border-radius:8px;padding:12px 24px;background:var(--accent);color:white;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .15s,transform .14s}
-.migration .ss-file{position:relative;min-width:min(100%,210px);overflow:hidden}.migration .ss-primary{width:100%}.migration .ss-primary[aria-disabled=true]{background:#f1a9c6;color:#631139}.migration .ss-primary[aria-disabled=true]:hover{background:#ed97b8}
+/* Uniform vertical rhythm: every section's top room comes from one token,
+   never doubled after the hero or a tool frame (QA route-1 A2/A5). */
+.ss-hero + .ss-section, .ss-tool + .ss-section{margin-block-start:0;padding-block-start:0}
+/* Not-ready run button steps back; the dropzone is the available action (QA route-1 A3). */
+.migration .ss-primary[aria-disabled="true"], .migration .ss-primary:disabled{
+  background:transparent;color:var(--accent);border:2px solid var(--accent);opacity:.85}
+/* From files to ZIP — the inline flow diagram on the home page (QA route-1 A1). */
+.flowDiagram{display:block;width:100%;max-width:960px;height:auto;margin:0 auto}
+.flowBox{fill:var(--surface-alt);stroke:var(--accent);stroke-width:2}
+.flowLabel{fill:var(--text);font-size:22px;font-weight:700}
+.flowSub{fill:var(--text);opacity:.72;font-size:15px}
+.flowArrow{stroke:var(--accent);stroke-width:2;fill:none}
+.flowBadge{fill:var(--accent);font-size:16px;font-weight:700}
+/* The hands-on check: a network panel drawn in code, showing 0 requests (QA route-9 A14). */
+.netPanel{border:2px solid var(--accent);border-radius:8px;background:var(--surface);overflow:hidden;max-width:520px}
+.netPanel figcaption{padding:10px 14px;font-weight:700;border-bottom:2px solid var(--accent);color:var(--text)}
+.netRows{padding:10px 14px 14px;font-size:14px}
+.netHead,.netEmpty{display:flex;gap:18px;opacity:.7}
+.netEmpty{margin-top:10px;color:var(--accent);font-weight:700;opacity:1}
+.migration .ss-file{position:relative;min-width:min(100%,210px);overflow:hidden}.migration .ss-primary{width:100%}
 .migration :is(.loaded .ss-file,.switches button:not([aria-pressed=true])){background:white;border:2px solid var(--accent);color:var(--accent)}
 .migration :is(.ss-file,.ss-primary,.download,.switches button):hover{background:#65012d;color:white}.migration :is(.ss-file,.ss-primary,.download,.switches button):active{background:#42031f;color:white;transform:translateY(2px)}
 .migration small,.migration [role=alert]{align-self:center;text-align:center;font-size:15px}.migration [role=alert]{font-weight:bold;color:var(--accent)}

@@ -1,218 +1,250 @@
 {
-  "title": "AI Website Cloner — Free Local HTML Migration",
-  "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
-  "h1": "AI Website Cloner — Local HTML Files Only",
-  "heroText": "AI Website Cloner works only with local HTML files and assets you own or are authorized to use. Free covers the complete single-page workflow without an account, payment or monthly quota.",
-  "ctas": [
-    {
-      "label": "Choose local files",
-      "href": "/#local-files",
-      "primary": true
-    },
-    {
-      "label": "Try a sample",
-      "href": "/#sample",
-      "primary": false
-    }
-  ],
-  "sections": [
-    {
-      "id": "how-it-works",
-      "title": "From files to ZIP",
-      "body": "Try the print workshop sample first. It has a missing image and a form, so you can see how the report distinguishes a file you can supply from a feature you need to rebuild.",
-      "steps": [
-        {
-          "title": "Select the source folder",
-          "body": "Choose a folder to keep the paths between your page, stylesheets and images. For a page with everything in one directory, select the files together or drop them into the workspace."
-        },
-        {
-          "title": "Choose the page",
-          "body": "If the folder contains several HTML documents, pick the one to check. Correct a reference or adjust the CSS in the editors that open when you choose files. To paste HTML instead, open More options before choosing files."
-        },
-        {
-          "title": "Check and preview",
-          "body": "Compare the 1024 px desktop view with the 375 px mobile view. Look for a heading that wraps differently, a table that runs off the edge or a caption separated from its image."
-        },
-        {
-          "title": "Read the asset report",
-          "body": "Mapped shows where local files went. Missing lists paths the tool couldn’t resolve. Removed identifies content excluded from the copy. Correct the source or change the selection, then run the check again."
-        },
-        {
-          "title": "Download the checked ZIP",
-          "body": "The browser reopens the archive and compares the bytes of each expected file with the working copy. This checks the packaging, not whether the page looks right or has every image."
-        }
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "What stays static",
-      "body": "A web address alone isn’t enough. The tool doesn’t visit a URL or crawl a site. Ask the maintainer for a local copy with the page content already present in the HTML.",
-      "items": [
-        {
-          "title": "Rules, not a model",
-          "body": "A fixed set of [migration rules](/about/) selects the markup and styles to keep. No model guesses what belongs in a blank space or invents a replacement for a missing file."
-        },
-        {
-          "title": "Text without the interaction",
-          "body": "A form’s instructions can remain after its fields and submit action disappear. Scripts, event handlers and navigation targets don’t carry over. Rebuild those features separately before publishing."
-        },
-        {
-          "title": "Local assets only",
-          "body": "An image hosted elsewhere won’t load in the preview. If you have permission to use it, save a local copy, change the reference in your source and include the image in your selection."
-        }
-      ]
-    },
-    {
-      "id": "missing-poster",
-      "title": "Why is the image missing?",
-      "body": "The Print workshop sample links to type.css and asks for poster.png. Only the HTML and CSS are supplied. That’s why you can see the styled heading but not the poster. An AI website copier can’t recover the picture from its filename.",
-      "items": [
-        {
-          "title": "Make a local copy",
-          "body": "Choose Try a sample. Copy the HTML and CSS from the editors into two plain-text files named workshop.html and type.css. Save a small PNG you own as proof.png in the same folder."
-        },
-        {
-          "title": "Run the first check",
-          "body": "Select Start again, then Choose local files. Select all three authorized files together and click Check and preview. The HTML still asks for poster.png, so proof.png doesn’t match."
-        }
-      ]
-    },
-    {
-      "id": "fixed-poster",
-      "title": "Check the same page after fixing the path",
-      "body": "Rename proof.png to poster.png beside workshop.html. Leave the HTML and CSS unchanged. Select Start again and repeat the check with the renamed file.",
-      "table": {
-        "caption": "Print workshop before and after the rename",
-        "columns": [
-          "Image",
-          "Asset report",
-          "Static preview"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "proof.png",
-              "Missing: poster.png",
-              "Styled heading without the poster"
-            ]
-          },
-          {
-            "cells": [
-              "poster.png",
-              "Mapped: poster.png → images/1-poster.png",
-              "Same heading with the poster below it"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-18"
-      }
-    },
-    {
-      "id": "zip-proof",
-      "title": "What the ZIP check proves",
-      "body": "Before offering a download, AI Website Cloner reopens the ZIP and compares each expected file byte for byte with the generated version. Both runs can pass: the first ZIP faithfully stores a page without the missing poster.",
-      "items": [
-        {
-          "title": "Why signup still needs work",
-          "body": "In both runs, look under Removed for the form. The AI website duplicator creates a static HTML export, not a copy of the server that handles /signup. Rebuild the form, connect it to a handler you control and test that an address arrives. The ZIP check tests neither submission nor visual fidelity."
-        }
-      ]
-    },
-    {
-      "id": "handoff",
-      "title": "Check the handoff",
-      "body": "Keep the original folder unchanged. Extract the ZIP into a new directory so the page can’t accidentally rely on a file beside the original.",
-      "items": [
-        {
-          "title": "Open index.html",
-          "body": "Leave styles.css and the exported images in place. Compare the extracted page with the original, including the last paragraph and anything that used to appear only after a click."
-        },
-        {
-          "title": "Pass on the exceptions",
-          "body": "Tell the next maintainer which images still need permission or replacement. Flag any visible instructions that refer to a missing action, such as a booking form or download link."
-        }
-      ]
-    },
-    {
-      "id": "plans",
-      "title": "Free, Batch and Studio",
-      "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed [plan allowances](/pricing/)."
-    },
-    {
-      "id": "next-step",
-      "title": "Migrate a page",
-      "body": "Start with the HTML document you want to hand over."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I work after disconnecting from the internet?",
-      "answer": "Keep the loaded workspace open. File reading, preview and ZIP creation run in the browser. Don’t refresh the tab while offline, and download your copy before closing it."
-    },
-    {
-      "question": "Does a narrow preview reproduce a specific phone?",
-      "answer": "No. It gives the layout a 375 px viewport in your current browser. It doesn’t change the browser engine, install a phone’s fonts or reproduce touch behavior."
-    },
-    {
-      "question": "What if two imported images have the same filename?",
-      "answer": "Select their parent folder so the paths remain distinct. Check which source path maps to each numbered image in the report, especially if both files are called logo.png."
-    },
-    {
-      "question": "Can I keep editing after I download the files?",
-      "answer": "Yes. Open the extracted HTML and CSS in a text editor. If you rename an image or move it into another directory, update its references in both files."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "AI Website Cloner",
-        "url": "https://aiwebsitecloner.net/",
-        "applicationCategory": "DeveloperApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": 0,
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I work after disconnecting from the internet?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Once the workspace has loaded, offline editing does not require a connection. The browser does the work locally. The privacy policy explains how this differs from billing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does a narrow preview reproduce a specific phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. A narrower preview tests the available layout width. MDN’s guide to media queries explains why styles can also depend on orientation, resolution or user preferences."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if two imported images have the same filename?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I keep editing after I download the files?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
-            }
-          }
-        ]
-      }
-    ]
+ "title": "AI Website Cloner — Free Local HTML Migration",
+ "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
+ "h1": "AI Website Cloner — Local HTML Files Only",
+ "heroText": "AI Website Cloner works only with local HTML files and assets you own or are authorized to use. Free covers the complete single-page workflow without an account, payment or monthly quota.",
+ "ctas": [
+  {
+   "label": "Choose local files",
+   "href": "/#local-files",
+   "primary": true
+  },
+  {
+   "label": "Try a sample",
+   "href": "/#sample",
+   "primary": false
   }
+ ],
+ "sections": [
+  {
+   "id": "how-it-works",
+   "title": "From files to ZIP",
+   "body": "Try the print workshop sample first. It has a missing image and a form, so you can see how the report distinguishes a file you can supply from a feature you need to rebuild.",
+   "table": {
+    "caption": "From files to ZIP, stage by stage",
+    "columns": [
+     "Stage",
+     "What you do"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Select the source folder",
+       "Choose a folder to keep the paths between your page, stylesheets and images. For a page with everything in one directory, select the files together or drop them into the workspace."
+      ]
+     },
+     {
+      "cells": [
+       "Choose the page",
+       "If the folder holds several HTML documents, pick the one to check. Correct a reference or adjust the CSS in the editors that open; to paste HTML instead, open More options before choosing files."
+      ]
+     },
+     {
+      "cells": [
+       "Check and preview",
+       "Compare the 1024 px desktop view with the 375 px mobile view. Look for a heading that wraps differently, a table that runs off the edge or a caption separated from its image."
+      ]
+     },
+     {
+      "cells": [
+       "Read the asset report",
+       "Mapped shows where local files went. Missing lists paths the tool couldn't resolve. Removed identifies content excluded from the copy. Correct the source or change the selection, then run the check again."
+      ]
+     },
+     {
+      "cells": [
+       "Download the checked ZIP",
+       "The browser reopens the archive and compares the bytes of each expected file with the working copy — a check of the packaging, not of whether the page looks right or has every image."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "limits",
+   "title": "What stays static",
+   "body": "A web address alone isn’t enough. The tool doesn’t visit a URL or crawl a site. Ask the maintainer for a local copy with the page content already present in the HTML.",
+   "items": [
+    {
+     "title": "Rules, not a model",
+     "body": "A fixed set of [migration rules](/about/) selects the markup and styles to keep. No model guesses what belongs in a blank space or invents a replacement for a missing file."
+    },
+    {
+     "title": "Text without the interaction",
+     "body": "A form’s instructions can remain after its fields and submit action disappear. Scripts, event handlers and navigation targets don’t carry over. Rebuild those features separately before publishing."
+    },
+    {
+     "title": "Local assets only",
+     "body": "An image hosted elsewhere won’t load in the preview. If you have permission to use it, save a local copy, change the reference in your source and include the image in your selection."
+    }
+   ]
+  },
+  {
+   "id": "missing-poster",
+   "title": "Why is the image missing?",
+   "body": "The Print workshop sample links to type.css and asks for poster.png. Only the HTML and CSS are supplied. That’s why you can see the styled heading but not the poster. An AI website copier can’t recover the picture from its filename.",
+   "items": [
+    {
+     "title": "Make a local copy",
+     "body": "Choose Try a sample. Copy the HTML and CSS from the editors into two plain-text files named workshop.html and type.css. Save a small PNG you own as proof.png in the same folder."
+    },
+    {
+     "title": "Run the first check",
+     "body": "Select Start again, then Choose local files. Select all three authorized files together and click Check and preview. The HTML still asks for poster.png, so proof.png doesn’t match."
+    }
+   ]
+  },
+  {
+   "id": "fixed-poster",
+   "title": "Check the same page after fixing the path",
+   "body": "Rename proof.png to poster.png beside workshop.html. Leave the HTML and CSS unchanged. Select Start again and repeat the check with the renamed file.",
+   "table": {
+    "caption": "Print workshop before and after the rename",
+    "columns": [
+     "Image",
+     "Asset report",
+     "Static preview"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "proof.png",
+       "Missing: poster.png",
+       "Styled heading without the poster"
+      ]
+     },
+     {
+      "cells": [
+       "poster.png",
+       "Mapped: poster.png → images/1-poster.png",
+       "Same heading with the poster below it"
+      ]
+     }
+    ],
+    "lastCheckedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": "zip-proof",
+   "title": "What the ZIP check proves",
+   "body": "Before offering a download, AI Website Cloner reopens the ZIP and compares each expected file byte for byte with the generated version. Both runs can pass: the first ZIP faithfully stores a page without the missing poster.",
+   "table": {
+    "caption": "What the byte-for-byte check covers",
+    "columns": [
+     "The ZIP check tests",
+     "It does not test"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "The packaging: the ZIP is reopened and each expected file's bytes are compared with the generated version",
+       "Whether the page looks right or has every image"
+      ]
+     },
+     {
+      "cells": [
+       "What was excluded: look under Removed for the form",
+       "Form submission — the export is static HTML, so the server behind /signup isn't copied. Rebuild the form, connect it to a handler you control and test that an address arrives"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "handoff",
+   "title": "Check the handoff",
+   "body": "Keep the original folder unchanged. Extract the ZIP into a new directory so the page can’t accidentally rely on a file beside the original.",
+   "items": [
+    {
+     "title": "Open index.html",
+     "body": "Leave styles.css and the exported images in place. Compare the extracted page with the original, including the last paragraph and anything that used to appear only after a click."
+    },
+    {
+     "title": "Pass on the exceptions",
+     "body": "Tell the next maintainer which images still need permission or replacement. Flag any visible instructions that refer to a missing action, such as a booking form or download link."
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "title": "Free, Batch and Studio",
+   "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed [plan allowances](/pricing/)."
+  },
+  {
+   "id": "next-step",
+   "title": "Migrate a page",
+   "body": "Start with the HTML document you want to hand over."
+  }
+ ],
+ "faq": [
+  {
+   "question": "Can I work after disconnecting from the internet?",
+   "answer": "Keep the loaded workspace open. File reading, preview and ZIP creation run in the browser. Don’t refresh the tab while offline, and download your copy before closing it."
+  },
+  {
+   "question": "Does a narrow preview reproduce a specific phone?",
+   "answer": "No. It gives the layout a 375 px viewport in your current browser. It doesn’t change the browser engine, install a phone’s fonts or reproduce touch behavior."
+  },
+  {
+   "question": "What if two imported images have the same filename?",
+   "answer": "Select their parent folder so the paths remain distinct. Check which source path maps to each numbered image in the report, especially if both files are called logo.png."
+  },
+  {
+   "question": "Can I keep editing after I download the files?",
+   "answer": "Yes. Open the extracted HTML and CSS in a text editor. If you rename an image or move it into another directory, update its references in both files."
+  }
+ ],
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "SoftwareApplication",
+    "name": "AI Website Cloner",
+    "url": "https://aiwebsitecloner.net/",
+    "applicationCategory": "DeveloperApplication",
+    "offers": {
+     "@type": "Offer",
+     "price": 0,
+     "priceCurrency": "USD"
+    }
+   },
+   {
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can I work after disconnecting from the internet?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Once the workspace has loaded, offline editing does not require a connection. The browser does the work locally. The privacy policy explains how this differs from billing."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does a narrow preview reproduce a specific phone?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. A narrower preview tests the available layout width. MDN’s guide to media queries explains why styles can also depend on orientation, resolution or user preferences."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What if two imported images have the same filename?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I keep editing after I download the files?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+      }
+     }
+    ]
+   }
+  ]
+ }
 }
