@@ -15,7 +15,8 @@ footer{background:var(--text);color:white}.footLinks,.footLinks>div{display:flex
 .ss-hero + .ss-section, .ss-tool + .ss-section{margin-block-start:0;padding-block-start:0}
 /* Not-ready run button steps back; the dropzone is the available action (QA route-1 A3). */
 .migration .ss-primary[aria-disabled="true"], .migration .ss-primary:disabled{
-  background:transparent;color:var(--accent);border:2px solid var(--accent);opacity:.85}
+  background:transparent;color:var(--text);border:2px solid color-mix(in srgb,currentColor 35%,transparent);font-weight:600;opacity:.72}
+.migration .ss-drop[data-picked]{min-block-size:0;flex-direction:row}
 /* From files to ZIP — the inline flow diagram on the home page (QA route-1 A1). */
 .flowDiagram{display:block;width:100%;max-width:960px;height:auto;margin:0 auto}
 .flowBox{fill:var(--surface-alt);stroke:var(--accent);stroke-width:2}

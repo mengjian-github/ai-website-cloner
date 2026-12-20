@@ -168,6 +168,16 @@
    }
   },
   {
+   "id": "limits",
+   "title": "Limits",
+   "body": "The tool runs in this browser and works only on the local files you choose — no URL crawling and no server upload. Every page is copied one at a time.",
+   "items": [
+    {"title": "Local files only", "body": "It reads the HTML, CSS and images you already hold; it never visits a web address or crawls a site for you."},
+    {"title": "One page at a time", "body": "The complete single-page workflow runs on one page per run. Larger batches are coming later, as Batch and Studio."},
+    {"title": "Nothing leaves your device", "body": "Runs in this browser — your files are never uploaded. The check, the preview and the ZIP are all built in this tab."}
+   ]
+  },
+  {
    "id": "handoff",
    "title": "Before you hand it over",
    "body": "Open the preview, click the links, look at the images. The check is a starting point; your eyes are the last one.",
