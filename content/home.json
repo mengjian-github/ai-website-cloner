@@ -125,47 +125,6 @@
    }
   },
   {
-   "id": "zip-proof",
-   "title": "What the ZIP check proves",
-   "body": "Before offering a download, AI Website Cloner reopens the ZIP and compares each expected file byte for byte with the generated version. Both runs can pass: the first ZIP faithfully stores a page without the missing poster.",
-   "table": {
-    "caption": "What the byte-for-byte check covers",
-    "columns": [
-     "The ZIP check tests",
-     "It does not test"
-    ],
-    "rows": [
-     {
-      "cells": [
-       "The packaging: the ZIP is reopened and each expected file's bytes are compared with the generated version",
-       "Whether the page looks right or has every image"
-      ]
-     },
-     {
-      "cells": [
-       "What was excluded: look under Removed for the form",
-       "Form submission — the export is static HTML, so the server behind /signup isn't copied. Rebuild the form, connect it to a handler you control and test that an address arrives"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "handoff",
-   "title": "Check the handoff",
-   "body": "Keep the original folder unchanged. Extract the ZIP into a new directory so the page can’t accidentally rely on a file beside the original.",
-   "items": [
-    {
-     "title": "Open index.html",
-     "body": "Leave styles.css and the exported images in place. Compare the extracted page with the original, including the last paragraph and anything that used to appear only after a click."
-    },
-    {
-     "title": "Pass on the exceptions",
-     "body": "Tell the next maintainer which images still need permission or replacement. Flag any visible instructions that refer to a missing action, such as a booking form or download link."
-    }
-   ]
-  },
-  {
    "id": "plans",
    "title": "Free, Batch and Studio",
    "body": "Use Free to check several pages one at a time. Batch and Studio are planned for work across groups of pages and aren’t available to buy. Compare the proposed [plan allowances](/pricing/)."
