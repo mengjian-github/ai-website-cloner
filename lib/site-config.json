@@ -248,9 +248,24 @@
       "navLabel": "No-upload check",
       "lastModified": "2026-12-20",
       "canonical": "/verify-no-upload/"
+    },
+    {
+      "path": "/offline-html-editor/",
+      "contentKey": "offline-html-editor",
+      "role": "tool_adjacent",
+      "title": "Offline HTML Editor for Local Files — Edit, Check, Export",
+      "description": "Open local HTML, CSS and images in a browser-based editor, edit text, re-run the check and export a checked ZIP. No upload, no account, no install.",
+      "index": true,
+      "navLabel": "Offline HTML Editor",
+      "lastModified": "2026-08-16",
+      "canonical": "/offline-html-editor/"
     }
   ],
   "nav": [
+    {
+      "label": "Offline HTML Editor",
+      "href": "/offline-html-editor/"
+    },
     {
       "label": "No-upload check",
       "href": "/verify-no-upload/"
@@ -961,6 +976,10 @@
         {
           "label": "No-upload check",
           "href": "/verify-no-upload/"
+        },
+        {
+          "label": "Offline HTML Editor",
+          "href": "/offline-html-editor/"
         },
         {
           "label": "Contact",

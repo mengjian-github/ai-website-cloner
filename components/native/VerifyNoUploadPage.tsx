@@ -7,6 +7,8 @@ import {rich} from './rich';
 export default function VerifyNoUploadPage({content,route,config}:NativeRouteProps){
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inner">
  <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p></div>
+ <p>Need the same local work without the check first? The <a href="/offline-html-editor/">offline HTML editor</a> opens a file from your computer, edits it in this tab and exports it back — nothing is uploaded while you work.</p>
+ <p className="ctaRow"><a href="/offline-html-editor/">Open the offline HTML editor</a></p>
  {content.ctas.length>0&&<p className="ctaRow"><a className="download" href={content.ctas[0].href}>{content.ctas[0].label}</a></p>}
  {content.sections.map((s,i)=>(
   <Section key={s.id} id={s.id} title={s.title} lead={rich(s.body)} band={i===1}

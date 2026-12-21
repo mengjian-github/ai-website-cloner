@@ -1,77 +1,81 @@
 {
- "title": "Local HTML privacy: verify your files are never uploaded",
- "description": "Want to clone a page without your HTML leaving your device? Open the browser network panel and watch this local tool process files with zero uploads.",
- "h1": "See for yourself that your HTML files stay in your browser",
- "heroText": "Files you give this tool are read, checked and packaged inside your own browser. The documented behavior is no upload, no account and no server-side processing — and you don't have to take that on faith. Open your browser's developer tools and watch it happen.",
- "ctas": [
-  {
-   "label": "Open the workspace",
-   "href": "/",
-   "primary": true
-  }
- ],
- "sections": [
-  {
-   "id": "network-check",
-   "title": "The hands-on check: watch the network panel",
-   "body": "Any browser tool that claims to be local can be checked in about a minute. Browsers record every request a page makes, and you can read that log yourself.",
-   "items": [
+  "title": "Local HTML privacy: verify your files are never uploaded",
+  "description": "Want to clone a page without your HTML leaving your device? Open the browser network panel and watch this local tool process files with zero uploads.",
+  "h1": "See for yourself that your HTML files stay in your browser",
+  "heroText": "Files you give this tool are read, checked and packaged inside your own browser. The documented behavior is no upload, no account and no server-side processing — and you don't have to take that on faith. Open your browser's developer tools and watch it happen.",
+  "ctas": [
     {
-     "title": "Open the Network panel",
-     "body": "In Chrome, Edge or Firefox, press F12 (or choose “Inspect” from the right-click menu) and switch to the Network tab. Keep it open while you work."
+      "label": "Open the workspace",
+      "href": "/",
+      "primary": true
     },
     {
-     "title": "Clear the log",
-     "body": "Press the clear button (the circle-with-a-slash icon) so the log is empty before you touch the tool. Anything that appears from now on is a request you can attribute."
-    },
-    {
-     "title": "Select your files and process a page",
-     "body": "Pick an HTML document with its CSS and images — or load the built-in sample — and let the tool do its pass: matching assets, listing missing ones, building the preview."
-    },
-    {
-     "title": "Download the ZIP",
-     "body": "Download the exported files while watching the panel. What you should see: requests only from loading the tool's own page at the start, and nothing afterwards that carries your file data outward."
+      "label": "Open the offline HTML editor",
+      "href": "/offline-html-editor/"
     }
-   ]
-  },
-  {
-   "id": "offline-proof",
-   "title": "Second proof: run it offline",
-   "body": "If a page can complete its work with the network switched off, it cannot be uploading anything. Once the tool has loaded, cut your connection and run the whole flow again.",
-   "items": [
+  ],
+  "sections": [
     {
-     "title": "How to go offline",
-     "body": "Airplane mode works, or in DevTools use the Network panel's offline mode — both procedures are documented by the browser vendors themselves (see Chrome DevTools' network features guide and Firefox's Network Monitor documentation)."
+      "id": "network-check",
+      "title": "The hands-on check: watch the network panel",
+      "body": "Any browser tool that claims to be local can be checked in about a minute. Browsers record every request a page makes, and you can read that log yourself.",
+      "items": [
+        {
+          "title": "Open the Network panel",
+          "body": "In Chrome, Edge or Firefox, press F12 (or choose “Inspect” from the right-click menu) and switch to the Network tab. Keep it open while you work."
+        },
+        {
+          "title": "Clear the log",
+          "body": "Press the clear button (the circle-with-a-slash icon) so the log is empty before you touch the tool. Anything that appears from now on is a request you can attribute."
+        },
+        {
+          "title": "Select your files and process a page",
+          "body": "Pick an HTML document with its CSS and images — or load the built-in sample — and let the tool do its pass: matching assets, listing missing ones, building the preview."
+        },
+        {
+          "title": "Download the ZIP",
+          "body": "Download the exported files while watching the panel. What you should see: requests only from loading the tool's own page at the start, and nothing afterwards that carries your file data outward."
+        }
+      ]
     },
     {
-     "title": "What a pass looks like",
-     "body": "If every step still completes — select files, process, preview, download — the processing was never leaving your device."
+      "id": "offline-proof",
+      "title": "Second proof: run it offline",
+      "body": "If a page can complete its work with the network switched off, it cannot be uploading anything. Once the tool has loaded, cut your connection and run the whole flow again.",
+      "items": [
+        {
+          "title": "How to go offline",
+          "body": "Airplane mode works, or in DevTools use the Network panel's offline mode — both procedures are documented by the browser vendors themselves (see Chrome DevTools' network features guide and Firefox's Network Monitor documentation)."
+        },
+        {
+          "title": "What a pass looks like",
+          "body": "If every step still completes — select files, process, preview, download — the processing was never leaving your device."
+        }
+      ]
+    },
+    {
+      "id": "url-contrast",
+      "title": "Why this differs from URL-based cloning",
+      "body": "Runs in this browser — your files are never uploaded. Some cloners take a web address and must send it to a server that fetches the page on your behalf — the page's content passes through machines that aren't yours. This tool works the other way: it never visits a URL or crawls a site. Its input is authorized local HTML files you already hold, and it never asks for an address. If all you have is a web address, you'll need the site owner's files — save a permitted local copy first."
+    },
+    {
+      "id": "supported-input",
+      "title": "What the tool accepts, precisely",
+      "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go. The report maps local relative paths to what they resolve to and lists missing assets separately, so you know exactly what to fetch or fix. Remote-hosted resources are not fetched: if a file references something on another host, the tool won't reach out to it — save a permitted local copy and correct the reference instead."
     }
-   ]
-  },
-  {
-   "id": "url-contrast",
-   "title": "Why this differs from URL-based cloning",
-   "body": "Runs in this browser — your files are never uploaded. Some cloners take a web address and must send it to a server that fetches the page on your behalf — the page's content passes through machines that aren't yours. This tool works the other way: it never visits a URL or crawls a site. Its input is authorized local HTML files you already hold, and it never asks for an address. If all you have is a web address, you'll need the site owner's files — save a permitted local copy first."
-  },
-  {
-   "id": "supported-input",
-   "title": "What the tool accepts, precisely",
-   "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go. The report maps local relative paths to what they resolve to and lists missing assets separately, so you know exactly what to fetch or fix. Remote-hosted resources are not fetched: if a file references something on another host, the tool won't reach out to it — save a permitted local copy and correct the reference instead."
-  }
- ],
- "faq": [
-  {
-   "question": "The first page load still shows requests in the network panel. Why?",
-   "answer": "Those requests are the tool's own files — its page, styles and code — arriving before you select anything. The check that matters is what happens after you clear the log: your files should produce no outward requests at all."
-  },
-  {
-   "question": "Do I need an account?",
-   "answer": "No. There is no sign-in, no email and nothing to register — the workspace is available as soon as the page loads."
-  },
-  {
-   "question": "Can the preview run scripts or reach the network?",
-   "answer": "No. Scripts, event handlers and navigation don't carry over into the output, and the preview makes no external requests — it renders a self-contained static page safely."
-  }
- ]
+  ],
+  "faq": [
+    {
+      "question": "The first page load still shows requests in the network panel. Why?",
+      "answer": "Those requests are the tool's own files — its page, styles and code — arriving before you select anything. The check that matters is what happens after you clear the log: your files should produce no outward requests at all."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. There is no sign-in, no email and nothing to register — the workspace is available as soon as the page loads."
+    },
+    {
+      "question": "Can the preview run scripts or reach the network?",
+      "answer": "No. Scripts, event handlers and navigation don't carry over into the output, and the preview makes no external requests — it renders a self-contained static page safely."
+    }
+  ]
 }

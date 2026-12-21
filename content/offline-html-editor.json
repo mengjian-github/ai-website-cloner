@@ -1,0 +1,76 @@
+{
+  "route": "/offline-html-editor/",
+  "title": "Offline HTML Editor for the Files on Your Computer",
+  "description": "Edit a local HTML file on your computer without uploading it: read it, change the source, re-export it and open it offline.",
+  "h1": "Offline HTML Editor for the Files on Your Computer",
+  "hint": "Read the files on your computer, edit them, and export them again — all in this browser. Nothing leaves the tab.",
+  "updatedAt": "2026-08-16",
+  "sections": [
+    {
+      "id": "editor",
+      "title": "Edit the page in this tab",
+      "body": "Choose a saved HTML file from your computer. Its source opens in the editor here, and the preview beside it redraws as you type, so you see what your change does before you export it. Click a line in the preview to jump to the element in the source. The preview runs with the page's scripts blocked, so it stays local and inert — check the result, then export. When you are happy, export writes the changed file back out and the ZIP carries your other local files with it."
+    },
+    {
+      "id": "templates",
+      "title": "Start from a quiet template",
+      "body": "",
+      "hint": "Nothing open yet? These templates give you a starting point to edit — a document outline, a simple page and a two-column layout. Pick one beside the preset and edit it as if it were your own file; export writes it out the same way.",
+      "cards": [
+        { "icon": "document", "title": "Outline", "text": "Headings and paragraphs in order — the shape a content page starts from." },
+        { "icon": "layout", "title": "Simple page", "text": "A heading, a lead and one paragraph — the smallest page worth exporting." },
+        { "icon": "columns", "title": "Two columns", "text": "A side note beside the main text — the layout most pages grow into." }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the editor works",
+      "hint": "Three moves: pick the file, type the change, write it back out.",
+      "steps": [
+        "Choose a saved HTML file from your computer. It opens here — the browser's file picker, never an upload box.",
+        "Edit the source in the text area. The preview redraws after every change, with scripts blocked.",
+        "Export writes the edited file back out, and the ZIP carries your other local files with it."
+      ]
+    },
+    {
+      "id": "features",
+      "title": "What stays on your computer",
+      "items": [
+        { "title": "Nothing is uploaded", "body": "Your file is read by this browser tab and stays there. There is no server step anywhere in the edit." },
+        { "title": "Edits survive a failed export", "body": "If an export cannot finish, your file, your edits and the last preview stay exactly where they are. Fix what the error names and press export again." },
+        { "title": "Preview in two widths", "body": "See the page at 1024 px and at 375 px before you export it, so a change that breaks the phone layout shows up here first." },
+        { "title": "Your other files travel with it", "body": "The exported ZIP carries every local file you opened alongside the page, so the folder you hand over or host is complete." }
+      ]
+    },
+    {
+      "id": "related-pages",
+      "title": "Related pages",
+      "related": [
+        { "href": "/verify-no-upload/", "label": "Verify no upload", "text": "Watch the network yourself and see the check, the preview and the ZIP are built in this tab." },
+        { "href": "/", "label": "Open the workspace", "text": "The same local engine — check, preview and package — with more room for a full site." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the file leave my computer?",
+      "answer": "No. The browser reads it with its file picker, and the editor, the preview and the export all run in this tab. Nothing is sent anywhere."
+    },
+    {
+      "question": "Can it open a live URL instead of a file?",
+      "answer": "No. Choose a saved file from your computer — that is the whole point of an offline editor."
+    },
+    {
+      "question": "Does the preview run the page's scripts?",
+      "answer": "No. The preview is a sandboxed frame with scripts blocked, so a change you make cannot run code while you look at it."
+    },
+    {
+      "question": "What happens to my edits if an export fails?",
+      "answer": "They stay. The file, the text you typed and the last preview are kept, an error names what stopped it, and you can press export again in place."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Everything runs in this browser tab; there is nothing to sign in to."
+    }
+  ]
+}
