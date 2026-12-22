@@ -1,26 +1,105 @@
-import {Section,Faq,Plans,PlanCard} from '@/components/Layout';
-import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
-import {priceText as t,chromeText} from '@/lib/ui-strings';
-import type {NativeRouteProps} from './registry';
-import {rich} from './rich';
-export default function PricingPage({content,route,config}:NativeRouteProps){
- return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inner pricing">
- <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p>
- </div>
- {content.sections.map(s=><Section id={s.id} key={s.id} title={s.title} lead={rich(s.body)}>
- {s.items&&<Plans periods={t}>{s.items.map((item,i)=>{
- const annual=i>0&&i%2===0,monthly=annual?s.items![i-1]:item;
- const batch=i===1||i===2;
- return <PlanCard key={item.title} featured={batch} name={<>{monthly.title}{batch&&<small>{t.pick}</small>}</>} billing={!i?undefined:annual?'year':'month'} price={item.body.split(' ')[0].replace(/\.$/,'')} period={i?t.per:undefined} terms={annual?item.body.slice(item.body.indexOf('billed')):undefined} features={monthly.body.slice(monthly.body.indexOf('. ')+2).split(/(?<=\.) /).filter(f=>!annual||!/^\d+ pages per month\.$/.test(f))} action={!i?<a className="ss-primary" href="/">{t.free}</a>:<p>{t.offline}</p>}/>})}</Plans>}
- {s.table&&<>
- <h3>Print workshop: one page on Free</h3>
- <p>Choose <a href="/#sample">Try a sample</a>, then <strong>Check and preview</strong>. In the asset report, look for <strong>type.css → styles.css</strong> under Mapped and <strong>poster.png</strong> under Missing. The ZIP includes the styles, not the missing poster.</p>
- <h3>How many runs for a workshop site?</h3>
- <p>Add a schedule and a booking page to the sample. Batch would check all three together and reuse the saved stylesheet mapping on the next update.</p>
- <p>For a six-page site, add three instructor profiles. Divide the page count by the plan’s batch size and round up to check the run counts below.</p>
- </>}
- {s.table&&<div className="ss-scroll"><table><thead><tr>{s.table.columns.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{s.table.rows.map(({cells},i)=><tr key={i}>{cells.map((c,j)=>j?<td key={j}>{c}</td>:<th scope="row" key={j}>{c}</th>)}</tr>)}</tbody></table></div>}
- </Section>)}
- {!!content.faq?.length&&<Section title={chromeText.faq}><Faq items={content.faq.map(item=>({...item,answer:rich(item.answer)}))}/></Section>}
- </main><SiteFooter config={config}/></>
+'use client';
+
+import { useState } from 'react';
+import type { NativeRouteProps } from './registry';
+import type { PageContent } from '@/lib/content';
+import { AccountArea } from '@/components/AccountArea';
+import { ShipsitePlanAction } from '@/components/ShipsitePlanAction';
+import { Paywall } from '@/components/Paywall';
+
+const PAY = '/api/pay/checkout?plan=';
+
+function price(id: string, period: 'month' | 'year', plans: Record<string, { price: { month: string; year: string }; firstMonth?: { month?: string; year?: string } }> ) {
+  const p = plans[id];
+  if (!p) return '';
+  return '$' + (period === 'year' ? p.price.year : p.price.month);
 }
+
+/** The pricing page's own copy lives in content/pricing.json; never re-typed here. */
+export function PricingPage({ content }: NativeRouteProps) {
+  const [billing, setBilling] = useState<'month' | 'year'>('month');
+  const pricing = content.pricing ?? ({} as NonNullable<PageContent['pricing']>);
+  const rawPlans = (pricing.plans ?? {}) as NonNullable<NonNullable<PageContent['pricing']>['plans']>;
+  const plans = (rawPlans as unknown as Record<string, unknown>).plans as
+    | Record<string, { price: { month: string; year: string }; firstMonth?: { month?: string; year?: string } }>
+    | undefined;
+  const tiers = (rawPlans as unknown as { tiers?: Array<{ id: string; monthly: number; annual: number; monthly_first?: number; name?: string }> }).tiers;
+  const faq = content.faqs?.pricing ?? [];
+  const annual = billing === 'year';
+
+  // The monthly set and the annual set are both in the page's HTML; the toggle
+  // only switches which set shows.
+  const set = tiers ? (annual
+    ? tiers.map(t => ({ id: `${t.id}-year`, base: t.id, label: t.name || t.id, price: `$${t.annual}`, per: 'per year', intro: '', save: '' }))
+    : tiers.map(t => ({ id: t.id, base: t.id, label: t.name || t.id, price: `$${t.monthly}`, per: 'per month', intro: '', save: '' })))
+    : (annual
+      ? (['batch-year', 'studio-year'] as const).map(id => ({ id, base: id.replace(/-year$/, ''), label: id.replace(/-year$/, ''), price: price(id, 'year', plans || {}), per: 'per year', intro: '', save: '' }))
+      : (['batch', 'studio'] as const).map(id => ({ id, base: id, label: id, price: price(id, 'month', plans || {}), per: 'per month', intro: '', save: '' })));
+
+  return (
+    <section className="ss-pricing">
+      <header className="ss-pricing-head">
+        <p className="ss-eyebrow">{pricing.kicker ?? 'Plans'}</p>
+        <h1 className="ss-page-title">{pricing.title ?? 'Pricing'}</h1>
+        <p className="ss-pricing-lede">{pricing.lede ?? ''}</p>
+        <div className="ss-billing" role="group" aria-label="Billing period">
+          <button type="button" className={!annual ? 'is-on' : ''} aria-pressed={!annual} onClick={() => setBilling('month')}>Monthly</button>
+          <button type="button" className={annual ? 'is-on' : ''} aria-pressed={annual} onClick={() => setBilling('year')}>Annual</button>
+        </div>
+      </header>
+
+      <div className="ss-plans-wrap">
+        <ul className="ss-plans" data-billing={billing}>
+          {set.map((t, i) => (
+            <li className={'ss-plan' + (i === 1 ? ' ss-plan-recommended' : '')} key={t.id} data-product={t.id}>
+              <h2 className="ss-plan-name">{t.label}</h2>
+              <p className="ss-plan-price"><strong className="ss-price">{t.price}</strong> <span className="ss-period">{t.per}</span></p>
+              {t.intro ? <p className="ss-plan-intro">{t.intro}</p> : null}
+              {t.save ? <p className="ss-plan-save">{t.save}</p> : null}
+              <a className="ss-plan-action" href={PAY + t.id} data-shipsite-checkout data-product={t.id}>
+                Get {t.label}
+              </a>
+              <ul className="ss-plan-points">
+                {Array.isArray((rawPlans as unknown as { includes?: Record<string, string[]> }).includes?.[t.base]) &&
+                  (rawPlans as unknown as { includes?: Record<string, string[]> }).includes![t.base].map((line: string) => <li key={line}>{line}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="ss-signin">
+        <h2 className="ss-section-title">Sign in</h2>
+        <p className="ss-section-lede">{content.pricing?.signInLede ?? 'Sign in with Google to keep your plan with your account.'}</p>
+        <AccountArea />
+      </div>
+
+      {Array.isArray(content.comparison) && content.comparison.length > 0 && (
+        <div className="ss-scroll">
+          <table className="ss-table">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Period</th></tr></thead>
+            <tbody>
+              {content.comparison.map((row: { plan?: string; price?: string; period?: string }, i: number) => (
+                <tr key={i}><th scope="row">{row.plan ?? ''}</th><td>{row.price ?? ''}</td><td>{row.period ?? ''}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <section className="ss-faq" id="faq">
+        <h2 className="ss-section-title">Billing FAQ</h2>
+        {faq.map((item: { question: string; answer: string }) => (
+          <details key={item.question}>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </section>
+
+      <Paywall />
+    </section>
+  );
+}
+
+export default PricingPage;

@@ -880,9 +880,9 @@
       "Turn a batch of authorized local HTML, CSS and images into an editable static page with asset mapping and missing and removed items, preview it at desktop and mobile widths, and download checked HTML, CSS and images as a ZIP."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -993,13 +993,6 @@
   "footerNote": "AI Website Cloner is an independent site run by its owner.",
   "contactEmail": "hello@aiwebsitecloner.net",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-BTX6PKJEBX",
     "clarity": "zuhirg5cbp",
