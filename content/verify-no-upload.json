@@ -55,6 +55,67 @@
    "body": "Runs in this browser — your files are never uploaded. Some cloners take a web address and must send it to a server that fetches the page on your behalf — the page's content passes through machines that aren't yours. This tool works the other way: it never visits a URL or crawls a site. Its input is authorized local HTML files you already hold, and it never asks for an address. If all you have is a web address, you'll need the site owner's files — save a permitted local copy first."
   },
   {
+   "id": "worked-example",
+   "title": "A worked example, minute by minute",
+   "body": "Here is a complete pass with a real document so you know what a clean run looks like before you try your own. The sample project is a saved page called article.html with two companions in the same folder: article.css for its styles and chart.png for one inline illustration. Everything below happens in one browser tab; no second window, no terminal.",
+   "items": [
+    {
+     "title": "0:00 — load the tool",
+     "body": "Open the workspace, press F12 and switch to the Network tab. The log fills with a handful of requests — the tool's own page, stylesheet and scripts — and then goes quiet. Count them: they are all this page's own assets, and their names contain nothing about your files."
+    },
+    {
+     "title": "0:20 — clear, then load files",
+     "body": "Click the clear button so the log reads “0 requests”. Drag the folder holding article.html, article.css and chart.png into the drop area, or use the file picker and select all three at once. The log stays at zero: reading files happens through the browser's File API, which works entirely from your disk."
+    },
+    {
+     "title": "0:40 — the report appears",
+     "body": "The tool lists what it found: article.css matched by its relative reference, chart.png resolved to the copy beside the document, and nothing missing. If a file had referenced images/logo.png and no such file was selected, that path would be listed as missing rather than fetched from anywhere — the tool never reaches out to fill a gap."
+    },
+    {
+     "title": "1:10 — preview and download",
+     "body": "Open the preview: a self-contained static page renders in the tab, with scripts stripped and no external requests. Click download and watch the log — a ZIP is assembled in memory and handed to you through the browser's own download mechanism. The log still reads zero outward requests. That is the whole proof."
+    }
+   ]
+  },
+  {
+   "id": "decision-criteria",
+   "title": "How to judge what you see",
+   "body": "A network log can look noisy, so here is how to read the three outcomes you are likely to meet. The rule underneath them all: after you clear the log, nothing should appear that carries your file contents outward.",
+   "items": [
+    {
+     "title": "Pass",
+     "body": "Select files, process, preview and download, and the log stays empty apart from requests that were already there when you cleared. Processing was local. Repeat once offline for a second, stronger confirmation."
+    },
+    {
+     "title": "Suspect",
+     "body": "A few requests appear during processing with long opaque names, or the log shows periodic beacons repeating every few seconds while nothing changes. Open one: if its payload grows with your file's size or its timing follows your clicks, the page is reporting on you. That is a fail for any tool claiming to be local."
+    },
+    {
+     "title": "Not applicable",
+     "body": "Requests you make yourself — navigating to this page, loading a sample link — are navigation, not uploads. Judge only the window between clearing the log and finishing the download."
+    }
+   ]
+  },
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting the check",
+   "body": "Most confusion here comes from three small things, each with a quick fix.",
+   "items": [
+    {
+     "title": "The log refills while you read it",
+     "body": "DevTools keeps recording as long as it is open, and browser extensions can fire their own requests on any page. Test in a private window with extensions off, or right-click a request and note its initiator: your files' processing should never be the initiator of an outbound request."
+    },
+    {
+     "title": "You cannot tell which request did what",
+     "body": "Sort the log by size and by time. Uploads are large requests sent after you act, not small ones sent at page load. The offline test settles any doubt: with the network cut, an upload has nowhere to go and the tool would visibly stall or error if it depended on one."
+    },
+    {
+     "title": "The offline run behaves oddly",
+     "body": "Reload the page first while online so every part of the tool is in the browser's cache, then go offline and run the full flow. If a step still needs the network after that reload, it will fail loudly rather than silently send data — browsers refuse offline requests instead of queueing them."
+    }
+   ]
+  },
+  {
    "id": "supported-input",
    "title": "What the tool accepts, precisely",
    "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go. The report maps local relative paths to what they resolve to and lists missing assets separately, so you know exactly what to fetch or fix. Remote-hosted resources are not fetched: if a file references something on another host, the tool won't reach out to it — save a permitted local copy and correct the reference instead."

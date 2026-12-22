@@ -54,7 +54,7 @@ async function google(c){
  return fail('not_found',404)
 }
 async function handle(c){
- const {path,r,sql,origin}=c,post=['/api/_site/reviews','/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/auth/logout'].includes(path);
+ const {path,r,sql,origin}=c,post=['/api/_site/reviews','/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/pay/relay','/api/auth/logout'].includes(path);
  if(path==='/api/_site/reviews'&&r.method==='GET'){
  const {results:rows}=await sql("SELECT rating,count(*) AS n FROM shipsite_reviews WHERE status='shown' GROUP BY rating").all();
  const distribution={1:0,2:0,3:0,4:0,5:0};let count=0,total=0;
@@ -63,8 +63,8 @@ async function handle(c){
  return json({count,average:count?Math.round(total/count*10)/10:null,distribution,recent});
  }
  if(r.method!==(post?'POST':'GET'))return fail('method',405);
- if(post&&!path.endsWith('/webhook')&&(r.headers.get('origin')!==origin&&(!path.endsWith('/events')||r.headers.has('origin'))))return fail('forbidden',403);
- if(+r.headers.get('content-length')>(path.endsWith('/webhook')?512000:32000))return fail('too_large',413);
+ if(post&&!path.endsWith('/webhook')&&!path.endsWith('/relay')&&(r.headers.get('origin')!==origin&&(!path.endsWith('/events')||r.headers.has('origin'))))return fail('forbidden',403);
+ if(+r.headers.get('content-length')>((path.endsWith('/webhook')||path.endsWith('/relay'))?512000:32000))return fail('too_large',413);
  const time=now();
  c.over=async (subject,cap,window=600)=>{
  const bucket=await hash([path,window,Math.floor(time/window),subject].join(':'));

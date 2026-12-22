@@ -6,6 +6,9 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-
 const bad=()=>json({error:'invalid_request'},400);
 const offline=()=>json({error:'stripe_not_connected'},503);
 const done=()=>new Response(null,{status:204});
+const rdone=()=>new Response(null,{status:204,headers:{'X-Shipsite-Relay-Host':RELAY_HOST}});
+// Relay handshake: the task pins this relay to the project's own production host.
+const RELAY_HOST='aiwebsitecloner.net';
 const stamp=()=>Math.floor(Date.now()/1000);
 function plan(row){
  const active=row?.status==='active'&&row.valid_until>stamp();
@@ -100,20 +103,32 @@ export async function payments(c,policy=site){
  const session=await stripe('checkout/sessions/'+id);
  return go(session.id===id&&await sync(session.subscription,id,stamp(),session)?'/':'/pricing/');
  }
- if(path.endsWith('/webhook')){
- if(!keysBound)return offline();
- const secret=live?env.PAYMENT_WEBHOOK_SECRET:env.PAYMENT_TEST_WEBHOOK_SECRET;
+ if(path.endsWith('/webhook')||path.endsWith('/relay')){
+ const relay=path.endsWith('/relay');
+ const secret=relay?env.OWNER_RELAY_SECRET:(live?env.PAYMENT_WEBHOOK_SECRET:env.PAYMENT_TEST_WEBHOOK_SECRET);
+ // The relay fails closed without its secret and answers only fresh, signed payloads.
+ if(relay&&!secret)return json({error:'relay_not_configured'},403);
+ if(!keysBound&&!relay)return offline();
  const text=await r.text();
- if(!secret||!await verify(text,r.headers.get('stripe-signature')||'',secret))return bad();
- const event=JSON.parse(text),o=event.data.object;
- if(event.livemode!==live)return bad();
- if(await sql('SELECT id FROM orders WHERE event_id=?',event.id).first())return done();
+ if(!secret||!await verify(text,r.headers.get('stripe-signature')||'',secret))return relay?json({error:'invalid_signature'},403):bad();
+ let event;try{event=JSON.parse(text)}catch{return relay?json({error:'invalid_signature'},403):bad()}
+ const o=event.data?.object||{};
+ if(relay&&event.type==='shipsite.relay.probe'){
+  const proj=o.project??o.shipsite_project_id??event.project,host=o.host??event.host;
+ if(proj!==project||host!==RELAY_HOST)return json({error:'relay_rejected'},403);
+ // A probe is a handshake only: no records, no reads, no writes.
+ return new Response(null,{status:204,headers:{'X-Shipsite-Relay-Host':RELAY_HOST}});
+ }
+ // Relay events must be live; fulfillment below re-checks project, order and amounts.
+ if(relay&&event.livemode!==true)return json({error:'relay_rejected'},403);
+ if(event.livemode!==live)return relay?json({error:'relay_rejected'},403):bad();
+ if(await sql('SELECT id FROM orders WHERE event_id=?',event.id).first())return relay?rdone():done();
  const refund=event.type==='charge.refunded';
  let subId=event.type.startsWith('customer.subscription.')?o.id:o.subscription;
  if(refund&&o.invoice)subId=(await stripe('invoices/'+o.invoice)).subscription;
- if(!subId)return done();
+ if(!subId)return relay?rdone():done();
  const order=await sync(subId,event.id,event.created,event.type.startsWith('checkout.session.')?o:null);
- if(!order)return done();
+ if(!order)return relay?rdone():done();
  const amount=refund?o.amount_refunded-(event.data.previous_attributes?.amount_refunded||0):o.amount_paid;
  if((refund||event.type==='invoice.paid')&&amount>0){
  const digest=await crypto.subtle.digest('SHA-256',enc.encode(event.id));
@@ -121,7 +136,7 @@ export async function payments(c,policy=site){
  await record(c,refund?'refund':'purchase','/pricing/',{tier:order.tier+(order.period==='year'?'-year':''),amount_usd:amount/100},unique);
  }
  await sql("INSERT OR IGNORE INTO orders(id,user_id,kind,parent_id,event_id,status,created_at) VALUES(?,?,'event',?,?,?,?)",crypto.randomUUID(),order.user_id,order.id,event.id,event.type,stamp()).run();
- return done();
+ return relay?rdone():done();
  }
  return json({error:'not_found'},404);
  }catch{return offline()}

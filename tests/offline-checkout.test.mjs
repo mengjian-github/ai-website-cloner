@@ -11,7 +11,7 @@ const plans=contract?.plans||[];
 if(plans.length)assert.equal(contract.offlineOnly,true);
 const prices=Object.fromEntries(plans.map(({planId},i)=>[planId,`price_fixture${i}`]));
 const origin='https://local.invalid';
-function fixture(t){
+function fixture(t,prod=false){
  const db=new DatabaseSync(':memory:');t.after(()=>db.close());
  for(const file of readdirSync('migrations').filter(x=>x.endsWith('.sql')).sort())db.exec(readFileSync('migrations/'+file,'utf8'));
  function sql(query,...args){
@@ -19,16 +19,20 @@ function fixture(t){
   return {first:()=>stmt.get(...args),run:()=>({meta:stmt.run(...args)})};
  }
  db.exec("INSERT INTO users VALUES('a','a','a@example.invalid',0),('b','b','b@example.invalid',0)");
- const env={SHIPSITE_ENVIRONMENT:'preview',SHIPSITE_PROJECT_ID:'local',PAYMENT_TEST_SECRET_KEY:'sk_test_'+crypto.randomUUID(),PAYMENT_TEST_WEBHOOK_SECRET:crypto.randomUUID(),STRIPE_TEST_PRICES:JSON.stringify(prices),GOOGLE_CLIENT_ID:'local',GOOGLE_CLIENT_SECRET:'local',DB:{prepare:s=>({bind:(...args)=>sql(s,...args)}),batch:stmts=>stmts.map(s=>s.run())}};
+ const env={SHIPSITE_PROJECT_ID:'local',OWNER_RELAY_SECRET:'whsec_relay_fixture',
+  ...(prod?{SHIPSITE_ENVIRONMENT:'production',PAYMENT_SECRET_KEY:'sk_live_'+crypto.randomUUID(),PAYMENT_WEBHOOK_SECRET:crypto.randomUUID(),STRIPE_PRICES:JSON.stringify(prices)}
+          :{SHIPSITE_ENVIRONMENT:'preview',PAYMENT_TEST_SECRET_KEY:'sk_test_'+crypto.randomUUID(),PAYMENT_TEST_WEBHOOK_SECRET:crypto.randomUUID(),STRIPE_TEST_PRICES:JSON.stringify(prices)}),
+  GOOGLE_CLIENT_ID:'local',GOOGLE_CLIENT_SECRET:'local',DB:{prepare:s=>({bind:(...args)=>sql(s,...args)}),batch:stmts=>stmts.map(s=>s.run())}};
  const calls=[],state={sessions:[],subs:{}};
+ const secret=env.PAYMENT_SECRET_KEY||env.PAYMENT_TEST_SECRET_KEY;
  t.mock.method(globalThis,'fetch',async(url,{method,headers,body})=>{
   const u=new URL(url),path=u.pathname.slice(4);
-  calls.push({method,path,form:Object.fromEntries(body||[]),key:headers['Idempotency-Key'],test:headers.Authorization===`Bearer ${env.PAYMENT_TEST_SECRET_KEY}`});
+  calls.push({method,path,form:Object.fromEntries(body||[]),key:headers['Idempotency-Key'],test:headers.Authorization===`Bearer ${secret}`});
   if(u.origin!=='https://api.stripe.com'||state.down)throw Error('offline');
   if(path==='checkout/sessions'&&method==='POST'){
    const order=sql('SELECT * FROM orders WHERE id=?',headers['Idempotency-Key']).first();
    const metadata=Object.fromEntries(['order_id','shipsite_tier_id','shipsite_project_id'].map(k=>[k,body.get(`metadata[${k}]`)]));
-   const session={metadata,id:'cs_local'+state.sessions.length,mode:'subscription',livemode:false,status:'open',payment_status:'unpaid',amount_total:order.amount_cents,currency:'usd',total_details:{amount_discount:0},url:'https://checkout.invalid/'};
+   const session={metadata,id:'cs_local'+state.sessions.length,mode:'subscription',livemode:prod,status:'open',payment_status:'unpaid',amount_total:order.amount_cents,currency:'usd',total_details:{amount_discount:0},url:'https://checkout.invalid/'};
    state.sessions.push(session);if(state.lost)throw Error('lost');return Response.json(session);
   }
   if(path==='checkout/sessions')return Response.json({data:state.sessions,has_more:false});
@@ -39,16 +43,18 @@ function fixture(t){
   const r=new Request(origin+'/api/pay/'+route,init),u=new URL(r.url);
   return payments({env,sql,r,origin,path:u.pathname,q:u.searchParams,user:uid?{id:uid}:null},{publicSalesAllowed:true,runtimeRequirements:{requiresBilling:true}});
  }
- function webhook(session,valid=true){
-  const created=Math.floor(Date.now()/1000),body=JSON.stringify({created,id:'evt_1',type:'checkout.session.completed',livemode:false,data:{object:session}});
-  const sig=createHmac('sha256',env.PAYMENT_TEST_WEBHOOK_SECRET).update(created+'.'+body).digest('hex');
-  return call('webhook',null,{method:'POST',body,headers:{'stripe-signature':`t=${created},v1=${valid?sig:'0'.repeat(64)}`}});
+ function sign(body,ts,sec){const s=sec??(prod?env.PAYMENT_WEBHOOK_SECRET:env.PAYMENT_TEST_WEBHOOK_SECRET);return createHmac('sha256',s).update(ts+'.'+body).digest('hex')}
+ function webhook(session,valid=true,opts={}){
+  const created=Math.floor(Date.now()/1000),relay=opts.mode==='relay',livemode=relay||prod;
+  const body=JSON.stringify({created,id:opts.id||'evt_'+(relay?'r1':'w1'),type:'checkout.session.completed',livemode,data:{object:session}});
+  const sig=createHmac('sha256',relay?env.OWNER_RELAY_SECRET:(prod?env.PAYMENT_WEBHOOK_SECRET:env.PAYMENT_TEST_WEBHOOK_SECRET)).update(created+'.'+body).digest('hex');
+  return call(relay?'relay':'webhook',null,{method:'POST',body,headers:{'stripe-signature':`t=${created},v1=${valid?sig:'0'.repeat(64)}`,'x-shipsite-relay-host':'aiwebsitecloner.net'}});
  }
- function settle(s){
-  Object.assign(s,{subscription:'sub_local',customer:'cus_local',status:'complete',payment_status:'paid'});
-  state.subs.sub_local={id:s.subscription,customer:s.customer,metadata:{...s.metadata},status:'active',livemode:false,current_period_end:Math.floor(Date.now()/1000)+3600,cancel_at_period_end:false,items:{data:[{quantity:1,price:{id:prices.batch,unit_amount:800,currency:'usd',recurring:{interval:'month'}}}]}};
+ function settle(s,live=prod){
+  Object.assign(s,{subscription:'sub_local',customer:'cus_local',status:'complete',payment_status:'paid',livemode:live});
+  state.subs.sub_local={id:s.subscription,customer:s.customer,metadata:{...s.metadata},status:'active',livemode:live,current_period_end:Math.floor(Date.now()/1000)+3600,cancel_at_period_end:false,items:{data:[{quantity:1,price:{id:prices.batch,unit_amount:800,currency:'usd',recurring:{interval:'month'}}}]}};
  }
- return {call,sql,env,calls,state,webhook,settle};
+ return {call,sql,env,calls,state,webhook,settle,sign};
 }
 test('reject unknown, conflicting and missing prices',async t=>{
  const {env,call,calls}=fixture(t);
@@ -105,5 +111,63 @@ if(plans.length){
    const before={...s};Object.assign(s,patch);await call(route);assert.equal(sql('SELECT * FROM plans').first(),undefined);Object.assign(s,before);
   }
   assert.equal((await call(route)).headers.get('location'),'/');assert.equal(sql('SELECT user_id FROM plans').first().user_id,'a');
+ });
+ test('relay probe: 204, header, mismatches 403, stale signature, fail closed, no mutation',async t=>{
+  const {call,sql,env}=fixture(t);
+  const counts=()=>[sql('SELECT count(*) n FROM plans').first().n,sql('SELECT count(*) n FROM orders').first().n,sql('SELECT count(*) n FROM orders WHERE event_id IS NOT NULL').first().n];
+  const before=counts();
+  const body=(o)=>JSON.stringify({id:'evt_probe',type:'shipsite.relay.probe',data:{object:o}});
+  const post=(b,opts={})=>{
+   const ts=opts.ts??Math.floor(Date.now()/1000);
+   const key=opts.secret??env.OWNER_RELAY_SECRET??'';
+   const sig=createHmac('sha256',key).update(ts+'.'+b).digest('hex');
+   return call('relay',null,{method:'POST',body:b,headers:{'stripe-signature':`t=${ts},v1=${sig}`,'x-shipsite-relay-host':opts.host??'aiwebsitecloner.net'}});
+  };
+  const ok=await post(body({project:'local',host:'aiwebsitecloner.net'}));
+  assert.equal(ok.status,204);assert.equal(ok.headers.get('x-shipsite-relay-host'),'aiwebsitecloner.net');
+  assert.deepEqual(counts(),before);
+  assert.equal((await post(body({project:'foreign',host:'aiwebsitecloner.net'}))).status,403);
+  assert.equal((await post(body({project:'local',host:'other.example'}))).status,403);
+  assert.deepEqual(counts(),before);
+  const stale=body({project:'local',host:'aiwebsitecloner.net'});
+  assert.equal((await post(stale,{ts:Math.floor(Date.now()/1000)-400})).status,403);
+  assert.equal((await post(stale,{secret:'wrong_secret'})).status,403);
+  assert.equal((await post(stale,{ts:Math.floor(Date.now()/1000),secret:'wrong_secret'})).status,403);
+  delete env.OWNER_RELAY_SECRET;
+  assert.equal((await post(stale)).status,403);
+  env.OWNER_RELAY_SECRET='whsec_relay_fixture';
+  assert.deepEqual(counts(),before);
+ });
+ test('relay fulfillment once, live mode required, probe never mutates, replay shared with webhook',async t=>{
+  const {call,sql,state,settle,webhook}=fixture(t,true);
+  assert.equal((await call(start)).status,302);
+  const [s]=state.sessions;settle(s,true);
+  const beforeOrders=sql('SELECT count(*) n FROM orders').first().n;
+  // test-mode relay event must never grant
+  const probe=JSON.stringify({id:'evt_probe2',type:'shipsite.relay.probe',data:{object:{project:'local',host:'aiwebsitecloner.net'}}});
+  const ts=Math.floor(Date.now()/1000);
+  const sig=t=>createHmac('sha256','whsec_relay_fixture').update(t+'.'+probe).digest('hex');
+  const r1=await call('relay',null,{method:'POST',body:probe,headers:{'stripe-signature':`t=${ts},v1=${sig(ts)}`,'x-shipsite-relay-host':'aiwebsitecloner.net'}});
+  assert.equal(r1.status,204);assert.equal(sql('SELECT count(*) n FROM plans').first().n,0);
+  assert.equal(sql('SELECT count(*) n FROM orders').first().n,beforeOrders);
+  // live-mode relay checkout.session.completed grants
+  const r2=await webhook(s,true,{mode:'relay',id:'evt_relay_live'});
+  assert.equal(r2.status,204);assert.equal(r2.headers.get('x-shipsite-relay-host'),'aiwebsitecloner.net');
+  assert.equal((await (await call('plan')).json()).tier,'batch');
+  assert.equal(sql('SELECT count(*) n FROM orders WHERE event_id=?','evt_relay_live').first().n,1);
+  const eventRows=sql('SELECT count(*) n FROM orders WHERE event_id IS NOT NULL').first().n;
+  // replay via relay, then via direct webhook: still one fulfillment
+  const r3=await webhook(s,true,{mode:'relay',id:'evt_relay_live'});
+  assert.equal(r3.status,204);
+  const r4=await webhook(s,true,{mode:'direct',id:'evt_relay_live'});
+  assert.equal(r4.status,204);
+  assert.equal(sql('SELECT count(*) n FROM plans').first().n,1);
+  assert.equal(sql('SELECT count(*) n FROM orders WHERE event_id IS NOT NULL').first().n,eventRows);
+  // livemode:false relay event for a real type is refused
+  const mismatch=JSON.stringify({id:'evt_bad_mode',type:'checkout.session.completed',livemode:false,data:{object:s}});
+  const t2=Math.floor(Date.now()/1000),s2=createHmac('sha256','whsec_relay_fixture').update(t2+'.'+mismatch).digest('hex');
+  const r5=await call('relay',null,{method:'POST',body:mismatch,headers:{'stripe-signature':`t=${t2},v1=${s2}`,'x-shipsite-relay-host':'aiwebsitecloner.net'}});
+  assert.equal(r5.status,403);
+  assert.equal(sql('SELECT count(*) n FROM orders WHERE event_id=?','evt_bad_mode').first().n,0);
  });
 }
