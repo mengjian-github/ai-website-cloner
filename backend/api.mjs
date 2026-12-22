@@ -10,8 +10,20 @@ export const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-
 export const fail=(error,status=400)=>json({error},status);
 export const now=()=>Math.floor(Date.now()/1000);
 const allowed=/^(probe|retry|reason|where|moment|offer|variant|tier|plan|product|period|placement|experiment|format|tool|tool_id|operation|capability|state|error|code|source|utm_(source|medium|campaign|content)|duration_ms|seconds|count|amount_usd|currency|value|step|device|method|limit|elapsed_ms|from|to|offer_id|tier_id|experiment_id)$/;
+// The two props a production visit is counted by (owner-accounts.md "Events"):
+// the entrance marker only on the first external/direct landing, and the build's
+// own version id. Both come from the site's kit with the values pre-validated
+// there (entrance only set on the landing; site_version_id matching ver_[…]).
+// They must survive the same-value filter below or the reader never sees them.
+const validated=['entrance','site_version_id'];
+const isEntrance=v=>v===true||v===1||v==='true';
+const isVersion=v=>typeof v==='string'&&/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(v);
 export async function record(ctx,name,path,props={},id=random().slice(0,16),sid=''){
- const safe={};for(const [k,v] of Object.entries(props||{}))if(allowed.test(k)&&(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w .:/+-]{1,90}$/.test(v)))safe[k]=v;
+ const safe={};for(const [k,v] of Object.entries(props||{}))if((allowed.test(k)||validated.includes(k))&&(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w .:/+-]{1,90}$/.test(v)))safe[k]=v;
+ // Only a real landing keeps entrance:true (a stale or forged true is dropped);
+// the version id must keep its ver_ shape before it is stored.
+ if(safe.entrance!==undefined&&!isEntrance(safe.entrance))delete safe.entrance;
+ if(safe.site_version_id!==undefined&&!isVersion(safe.site_version_id))delete safe.site_version_id;
  if(ctx.probe)safe.probe=1;
  await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)",'evt_'+id,name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString(),/^[0-9a-f]{16}$/.test(sid)?sid:'').run();
 }
@@ -80,8 +92,12 @@ async function handle(c){
  if(path.startsWith('/api/_site/')){
  const b=await r.json().catch(()=>null);if(!b)return fail('invalid_json');
  if(path.endsWith('/events')){
+ // A deployment without its database keeps the sender healthy: the event is
+// acknowledged and counted nowhere, rather than answered 503 on every page.
+ if(!c.env?.DB)return json({ok:true});
  if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||['checkout_started','purchase','refund'].includes(b.name))return fail('invalid_event');
- await record(c,b.name,String(b.path||'/').split(/[?#]/)[0],b.props,undefined,typeof b.sid==='string'?b.sid:'');return json({ok:true});
+ await record(c,b.name,String(b.path||'/').split(/[?#]/)[0],b.props,undefined,typeof b.sid==='string'?b.sid:'');
+ return json({ok:true});
  }
  if(path.endsWith('/contact')){
  const {email,message}=b;
