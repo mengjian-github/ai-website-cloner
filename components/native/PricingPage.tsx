@@ -11,7 +11,8 @@ export default function PricingPage({content,route,config}:NativeRouteProps){
  {s.items&&<Plans periods={t}>{s.items.map((item,i)=>{
  const annual=i>0&&i%2===0,monthly=annual?s.items![i-1]:item;
  const batch=i===1||i===2;
- return <PlanCard key={item.title} featured={batch} name={<>{monthly.title}{batch&&<small>{t.pick}</small>}</>} billing={!i?undefined:annual?'year':'month'} price={item.body.split(' ')[0].replace(/\.$/,'')} period={i?t.per:undefined} terms={annual?item.body.slice(item.body.indexOf('billed')):undefined} features={monthly.body.slice(monthly.body.indexOf('. ')+2).split(/(?<=\.) /).filter(f=>!annual||!/^\d+ pages per month\.$/.test(f))} action={!i?<a className="ss-primary" href="/">{t.free}</a>:<p>{t.offline}</p>}/>})}</Plans>}
+ const tier=i===1?'batch':i===2?'batch-year':i===3?'studio':'studio-year';
+ return <PlanCard key={item.title} featured={batch} name={<>{monthly.title}{batch&&<small>{t.pick}</small>}</>} billing={!i?undefined:annual?'year':'month'} price={item.body.split(' ')[0].replace(/\.$/,'')} period={i?t.per:undefined} terms={annual?item.body.slice(item.body.indexOf('billed')):undefined} features={monthly.body.slice(monthly.body.indexOf('. ')+2).split(/(?<=\.) /).filter(f=>!annual||!/^\d+ pages per month\.$/.test(f))} action={!i?<a className="ss-primary" href="/">{t.free}</a>:<a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}>{t.buy}</a>}/>})}</Plans>}
  {s.table&&<>
  <h3>Print workshop: one page on Free</h3>
  <p>Choose <a href="/#sample">Try a sample</a>, then <strong>Check and preview</strong>. In the asset report, look for <strong>type.css → styles.css</strong> under Mapped and <strong>poster.png</strong> under Missing. The ZIP includes the styles, not the missing poster.</p>
