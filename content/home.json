@@ -109,7 +109,7 @@
    "body": "Blank preview, scripts that will not run, a report you cannot read: the usual causes and the shortest path through them.",
    "items": [
     {"title": "The preview is blank", "body": "Either the folder you chose had no HTML file in it, or the page paints itself with JavaScript. Check the report for a Missing index.html."},
-    {"title": "The page needs a server", "body": "The report names what the check removed, so you know exactly which parts to rebuild on your host — the static trade-off is explained under \"Why static, and what that means for your host\" above."},
+    {"title": "The page needs a server", "body": "Anything that needs a server — forms, logins, payments — has to be rebuilt on your host, not migrated. The report names exactly which parts the check removed."},
     {"title": "The report says Removed", "body": "That is the check doing its job: a script or form that cannot run without a server is taken out rather than shipped dead."}
    ]
   },
