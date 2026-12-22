@@ -108,9 +108,11 @@ export async function payments(c,policy=site){
  const secret=relay?env.OWNER_RELAY_SECRET:(live?env.PAYMENT_WEBHOOK_SECRET:env.PAYMENT_TEST_WEBHOOK_SECRET);
  // The relay fails closed without its secret and answers only fresh, signed payloads.
  if(relay&&!secret)return json({error:'relay_not_configured'},403);
- if(!keysBound&&!relay)return offline();
  const text=await r.text();
+ // Signature first: a wrong or missing signature is a refusal (400, or 403 on the relay), never a 503 the provider would retry.
  if(!secret||!await verify(text,r.headers.get('stripe-signature')||'',secret))return relay?json({error:'invalid_signature'},403):bad();
+ // Only a genuinely signed event reaches key availability.
+ if(!keysBound&&!relay)return offline();
  let event;try{event=JSON.parse(text)}catch{return relay?json({error:'invalid_signature'},403):bad()}
  const o=event.data?.object||{};
  if(relay&&event.type==='shipsite.relay.probe'){
