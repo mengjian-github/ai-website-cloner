@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { track } from "../lib/shipsite-events";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -218,9 +219,12 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // The press is reported the moment it happens, whatever the Worker answers next (this
+  // site's own event reporter, lib/shipsite-events.ts).
+  const press = () => track("cta_click", { where: moment, plan: offer.tierId });
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} rel="nofollow" onClick={press} {...ctaMarks(moment, offer, marks)} data-shipsite-checkout={offer.tierId} data-shipsite-moment={moment} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -311,7 +315,7 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        <a href={offer.href} rel="nofollow" onClick={() => track("cta_click", { where: "wait", plan: offer.tierId })} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
         {offer.terms ? <span>{offer.terms}</span> : null}
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>

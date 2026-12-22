@@ -33,6 +33,31 @@ export async function newSession(c,uid,returnTo){
  return go(returnTo,cookie('shipsite_session',token,age),cookie('shipsite_session_hint','1',age),cookie('oauth','',0));
 }
 function local(s,origin){try{const u=new URL(s||'/',origin);if(u.origin===origin&&/^\/(?:[a-z-]+\/)?$/.test(u.pathname))return u.href}catch{}return origin+'/'}
+// GET /api/pay/plan answers a cookie-free visitor with the free plan and the public
+// allowances only: buyer identity (signed_in/plan/subscription) and private grants come
+// from the verified session alone. The plans catalog carries each tier's limits with its
+// prices so the whole schedule is readable without a session.
+const PLAN_LIMITS={
+ free:{usage_per_month:20,pages_per_batch:1,batch_enabled:false,saved_asset_maps:1,combined_report:false,api_access:false},
+ batch:{usage_per_month:60,pages_per_batch:5,batch_enabled:true,saved_asset_maps:3,combined_report:true,api_access:false},
+ studio:{usage_per_month:240,pages_per_batch:20,batch_enabled:true,saved_asset_maps:8,combined_report:true,api_access:true},
+};
+const PUBLIC_PLANS=[
+ {id:'free',name:'Free',tier:'free',interval:'month',amount_usd:0,limits:PLAN_LIMITS.free},
+ {id:'batch',name:'Batch',tier:'batch',interval:'month',amount_usd:8,limits:PLAN_LIMITS.batch},
+ {id:'batch-year',name:'Batch',tier:'batch',interval:'year',amount_usd:80,limits:PLAN_LIMITS.batch},
+ {id:'studio',name:'Studio',tier:'studio',interval:'month',amount_usd:16,limits:PLAN_LIMITS.studio},
+ {id:'studio-year',name:'Studio',tier:'studio',interval:'year',amount_usd:160,limits:PLAN_LIMITS.studio},
+];
+function planPlan(uid,subscription,session,ready){
+ // Buyer identity and a private grant stay behind the verified session's own row, which the request carries:
+ // a cookie-free visitor sees only the public schedule and the free plan.
+ const free={tier:'free',...PLAN_LIMITS.free};
+ if(session&&typeof session==='object'){const tier=session.plan&&PLAN_LIMITS[session.plan]?session.plan:'free';return {ready:ready===true,signed_in:session.signed_in===true,plan:tier,subscription:session.subscription===true,limits:{tier,...PLAN_LIMITS[tier]},plans:PUBLIC_PLANS};}
+ if(!uid)return {ready,mode,signed_in:false,plan:'free',subscription:false,limits:free,plans:PUBLIC_PLANS};
+ const tier=subscription&&subscription.valid_until>now()&&['active','trialing'].includes(subscription.status)?subscription.tier:'free';
+ return {ready,mode,signed_in:true,plan:tier,subscription:Boolean(subscription&&subscription.valid_until>now()),limits:{tier,...PLAN_LIMITS[tier]},plans:PUBLIC_PLANS};
+}
 async function google(c){
  const {env:e,q,origin,sql,r,path}=c;
  const id=e.GOOGLE_CLIENT_ID,secret=e.GOOGLE_CLIENT_SECRET,redirect_uri=origin+'/api/auth/google/callback';
@@ -66,6 +91,7 @@ async function google(c){
  return fail('not_found',404)
 }
 async function handle(c){
+ const ready=(()=>{try{const live=c.env.SHIPSITE_ENVIRONMENT==='production',mode=live?'live':'test',key=live?c.env.PAYMENT_SECRET_KEY:c.env.PAYMENT_TEST_SECRET_KEY,products=JSON.parse((live?c.env.STRIPE_PRICES:c.env.STRIPE_TEST_PRICES)||'{}');return site.publicSalesAllowed===true&&site.runtimeRequirements.requiresBilling===true&&!site.freeFirstLaunch&&!!c.env.SHIPSITE_PROJECT_ID&&/^[sr]k_(live|test)_/.test(key||'')&&!!c.env.GOOGLE_CLIENT_ID&&!!c.env.GOOGLE_CLIENT_SECRET&&Object.keys(prices).every(id=>typeof products[id]==='string'&&/^price_\w+$/.test(products[id]));}catch{return false;}})();
  const {path,r,sql,origin}=c,post=['/api/_site/reviews','/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/pay/relay','/api/auth/logout'].includes(path);
  if(path==='/api/_site/reviews'&&r.method==='GET'){
  const {results:rows}=await sql("SELECT rating,count(*) AS n FROM shipsite_reviews WHERE status='shown' GROUP BY rating").all();
@@ -124,6 +150,7 @@ await sql('INSERT OR IGNORE INTO shipsite_contact_messages(id,email,message,path
  if(c.user)c.subscription=await sql('SELECT * FROM plans WHERE user_id=?',c.user.id).first();
  c.plan=c.subscription?.valid_until>time&&['active','trialing'].includes(c.subscription.status)?c.subscription.tier:'free';
  if(path.startsWith('/api/auth/'))return google(c);
+ if(path==='/api/pay/plan'){const st=await sql('SELECT COUNT(*) AS n FROM plans').first().catch(()=>({n:0}));return json(planPlan(c.user?.id,c.subscription,c.plan||null,st?.n>0));}
  if(path.startsWith('/api/pay/'))return payments(c);
  return fail('not_found',404);
 }

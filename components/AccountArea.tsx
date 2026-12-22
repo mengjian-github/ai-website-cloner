@@ -23,6 +23,18 @@
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { track } from "../lib/shipsite-events";
+
+/** The button press this account area's sign-in carries back to the Worker: the page the visitor is on,
+ * so a buy pressed on /pricing/ returns to that checkout after the Google redirect. */
+function signInHref(here: string): string {
+  return `/api/auth/google/start?returnTo=${encodeURIComponent(here)}`;
+}
+
+/** Reports the sign-in press at the moment it happens (the site's own event reporter). */
+function reportSignIn(): void {
+  track("cta_click", { where: "sign-in" });
+}
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -194,7 +206,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={signInHref(here)} data-shipsite-google-login="true" onClick={reportSignIn} style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

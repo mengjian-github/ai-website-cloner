@@ -66,7 +66,10 @@ export async function payments(c,policy=site){
  const id=tier+(period==='year'?'-year':'');
  if((q.has('plan')&&requested!==id)||(q.has('period')&&q.get('period')!==period)||(q.has('tier')&&q.get('tier')!==tier)||(q.has('interval')&&q.get('interval')!==period)||['plan','tier','period','interval'].some(k=>q.getAll(k).length>1)||!['batch','studio'].includes(tier)||!['year','month'].includes(period))return bad();
  if(!ready)return offline();
- if(!uid)return go('/api/auth/google/start?tier='+tier+'&period='+period);
+ // A signed-out buyer keeps their checkout across sign-in: the same origin path is carried as the return
+ // address, so once Google's redirect puts the session cookie on, the browser opens the checkout for this
+ // plan. Without it the buyer lands on /pricing/ with no plan selected and has to press buy again.
+ if(!uid)return go(`/api/auth/google/start?tier=${tier}&period=${period}&returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${id}`)}`);
  if(plan(row).batch_enabled)return go('/api/pay/portal');
  const now=stamp();
  await sql("UPDATE orders SET status='expired' WHERE user_id=? AND status='pending' AND expires_at<=?",uid,now).run();
