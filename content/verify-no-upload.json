@@ -52,7 +52,7 @@
   {
    "id": "url-contrast",
    "title": "Why this differs from URL-based cloning",
-   "body": "Runs in this browser — your files are never uploaded. Some cloners take a web address and must send it to a server that fetches the page on your behalf — the page's content passes through machines that aren't yours. This tool works the other way: it never visits a URL or crawls a site. Its input is authorized local HTML files you already hold, and it never asks for an address. If all you have is a web address, you'll need the site owner's files — save a permitted local copy first."
+   "body": "Some cloners take a web address, so those tools send it to a server that fetches the page on your behalf — the page's content passes through machines that aren't yours. This tool works the other way: it never visits a URL or crawls a site. Runs in this browser — your files are never uploaded. Its input is authorized local HTML files you already hold, and it never asks for an address. If all you have is a web address, you'll need the site owner's files — save a permitted local copy first."
   },
   {
    "id": "worked-example",
