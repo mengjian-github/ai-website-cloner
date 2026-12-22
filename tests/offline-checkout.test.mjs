@@ -63,11 +63,18 @@ test('reject unknown, conflicting and missing prices',async t=>{
  for(const uid of ['a',null])assert.equal((await call('checkout?plan=batch',uid)).status,503);
  assert.equal(calls.length,0);
 });
-test('public free-first gate remains closed',async t=>{
- const {env,calls}=fixture(t);
- const get=p=>api(new Request(origin+'/api/pay/'+p),env);
- assert.equal((await (await get('status')).json()).ready,false);
- assert.equal((await get('checkout?plan=batch')).status,503);assert.equal(calls.length,0);
+test('gate stays closed where sales are disabled or first launch is held',async t=>{
+ const {env,sql,calls}=fixture(t);
+ const route=p=>new Request(origin+'/api/pay/'+p.split('?')[0]);
+ const q=p=>new URLSearchParams(p.includes('?')?p.split('?')[1]:'');
+ const hit=(p,policy)=>payments({env,sql,r:route(p),origin,path:'/api/pay/'+p.split('?')[0],q:q(p),user:{id:'a'}},policy);
+ const closed={publicSalesAllowed:false,runtimeRequirements:{requiresBilling:true}};
+ const paused={publicSalesAllowed:true,runtimeRequirements:{requiresBilling:true},freeFirstLaunch:true};
+ assert.equal((await (await hit('status',closed)).json()).ready,false);
+ assert.equal((await hit('checkout?plan=batch',closed)).status,503);
+ assert.equal((await (await hit('status',paused)).json()).ready,false);
+ assert.equal((await hit('checkout?plan=batch',paused)).status,503);
+ assert.equal(calls.length,0);
 });
 if(plans.length){
  assert.deepEqual(plans.map(p=>[p.planId,p.interval,p.amountUsd]),[['batch','month',8],['batch-year','year',80],['studio','month',16],['studio-year','year',160]]);

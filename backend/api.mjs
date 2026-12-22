@@ -3,7 +3,7 @@ const bytes=s=>new TextEncoder().encode(s);
 export const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
 export const hash=async s=>hex(await crypto.subtle.digest('SHA-256',bytes(s)));
 export const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
-const cookies=(r,k)=>r.headers.get('cookie')?.split(/; */).find(x=>x.startsWith(k+'='))?.slice(k.length+1)||'';
+export const cookies=(r,k)=>r.headers.get('cookie')?.split(/; */).find(x=>x.startsWith(k+'='))?.slice(k.length+1)||'';
 export function cookie(name,value,age){return `${name}=${value}; Path=/; Max-Age=${age}; SameSite=Lax; Secure${name==='shipsite_session_hint'?'':'; HttpOnly'}`}
 export function go(url,...set){const h=new Headers({Location:url,'Cache-Control':'no-store'});for(const c of set)h.append('Set-Cookie',c);return new Response(null,{status:302,headers:h})}
 export const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});

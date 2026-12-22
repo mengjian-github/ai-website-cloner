@@ -2,7 +2,7 @@
   "title": "AI Website Cloner Pricing | Free, Batch and Studio",
   "description": "Compare the free local workspace with Batch and Studio plans for larger migrations and reusable asset maps.",
   "h1": "AI Website Cloner Pricing",
-  "heroText": "Migrate one page at a time for free. Batch and Studio are planned for larger projects and are not available to buy yet.",
+  "heroText": "Migrate one page at a time for free. Batch and Studio cover larger projects, with monthly or yearly billing.",
   "ctas": [
     {
       "label": "Open the free workspace",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Batch and Studio are coming soon. Both offer monthly or yearly billing. Annual billing saves about 17% on either plan.",
+      "body": "Batch and Studio are on sale now. Both offer monthly or yearly billing. Annual billing saves about 17% on either plan.",
       "items": [
         {
           "title": "Free",
@@ -88,17 +88,17 @@
     {
       "id": "trust",
       "title": "Local processing",
-      "body": "Project files stay in your browser on every plan."
+      "body": "Project files stay in your browser on every plan. A buyer who cancels from their account can stop renewal themselves: open the [billing portal](/api/pay/portal) to manage or cancel the subscription — it stays there on every pricing view, whether or not the sign-in menu is open."
     }
   ],
   "faq": [
     {
       "question": "Will I be charged automatically?",
-      "answer": "Free never renews or incurs charges. Paid plans are not on sale yet. Once available, subscriptions will be billed in advance and renew monthly or yearly until you cancel."
+      "answer": "Free never renews or incurs charges. Paid subscriptions are billed in advance and renew monthly or yearly until you cancel."
     },
     {
       "question": "How will cancellation work?",
-      "answer": "Cancel anytime from your account to stop future charges. Access continues through the paid period. Use the [billing support form](/contact/) if you need help stopping renewal."
+      "answer": "Open the [billing portal](/api/pay/portal) to cancel or manage the subscription yourself — it is linked from every pricing view and from the account menu. Cancelling stops future charges; access continues through the paid period you already paid for."
     },
     {
       "question": "When can I request a refund?",

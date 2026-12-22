@@ -1,5 +1,5 @@
 import site from '../lib/site-config.json' with {type:'json'};
-import {go,record} from './api.mjs';
+import {go,record,fail} from './api.mjs';
 const prices={batch:800,'batch-year':8000,studio:1600,'studio-year':16000};
 const enc=new TextEncoder();
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
@@ -92,9 +92,35 @@ export async function payments(c,policy=site){
  if(result.meta.changes)await record(c,'checkout_started','/pricing/',{tier:id,product:id});
  return go(session.url);
  }
- if(path.endsWith('/portal')){
- if(!row)return go('/pricing/');if(!keysBound)return offline();
- return go((await stripe('billing_portal/sessions',{customer:row.customer_id,return_url:origin+'/pricing/'})).url);
+ // GET /api/pay/portal: the site's own way to manage or cancel a subscription.
+// Signed-in buyer -> their plan's Stripe customer; a recognized buyer cookie ->
+// that order's customer; otherwise sign in with this route as the return
+// address. Short-lived portal session, no plan mutation (contract).
+ // GET /api/pay/portal: the site's own place to manage or cancel a plan.
+ // Signed-in buyer -> their subscription's customer; a buyer who is not signed
+ // in yet goes to sign-in with this route as the return address. The IP rate
+ // limit and the browser-only guard are set in backend/api.mjs (cap: portal).
+ // Short-lived Stripe portal session, no plan mutation of our own (contract).
+ if(path.endsWith('/portal')&&r.method==='GET'){
+   let customer=row&&row.customer_id?row.customer_id:null;
+   if(!customer){
+     const b=(r.headers.get('cookie')||'').split(/; */).find(x=>x.startsWith('shipsite_buyer='))?.slice('shipsite_buyer='.length)||'';
+     if(/^[0-9a-f-]{36}$/.test(b)){
+       const o=await sql("SELECT customer_id FROM orders WHERE id=? AND kind='checkout'",b).first();
+       if(o&&o.customer_id)customer=o.customer_id;
+     }
+   }
+   if(!customer)return go('/api/auth/google/start?returnTo=%2Fapi%2Fpay%2Fportal');
+  if(!keysBound)return offline();
+   try{
+    const session=await stripe('billing_portal/sessions',{customer,return_url:origin+'/pricing/'});
+    if(session&&session.url)return go(session.url);
+  }catch(e){
+    // Never fail closed on an unexpected provider error: a buyer who cannot
+    // open the portal must still land somewhere they can act from.
+    return go('/pricing/?checkout=unavailable');
+  }
+  return go('/pricing/?checkout=unavailable');
  }
  if(path.endsWith('/return')){
  const id=q.get('session_id');
@@ -108,9 +134,11 @@ export async function payments(c,policy=site){
  const secret=relay?env.OWNER_RELAY_SECRET:(live?env.PAYMENT_WEBHOOK_SECRET:env.PAYMENT_TEST_WEBHOOK_SECRET);
  // The relay fails closed without its secret and answers only fresh, signed payloads.
  if(relay&&!secret)return json({error:'relay_not_configured'},403);
- if(!keysBound&&!relay)return offline();
  const text=await r.text();
+ // Signature first: a wrong or missing signature is a refusal (400, or 403 on the relay), never a 503 the provider would retry.
  if(!secret||!await verify(text,r.headers.get('stripe-signature')||'',secret))return relay?json({error:'invalid_signature'},403):bad();
+ // Only a genuinely signed event reaches key availability.
+ if(!keysBound&&!relay)return offline();
  let event;try{event=JSON.parse(text)}catch{return relay?json({error:'invalid_signature'},403):bad()}
  const o=event.data?.object||{};
  if(relay&&event.type==='shipsite.relay.probe'){

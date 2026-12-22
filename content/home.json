@@ -196,7 +196,8 @@
     "columns": ["Plan", "Status", "What it covers"],
     "rows": [
      {"cells": ["Free", "Available now", "The complete single-page workflow: choose files, check, preview, download the ZIP. No account, no quota."]},
-     {"cells": ["Batch and Studio", "Coming soon", "Multiple pages in one run and saved settings. No price is set yet; the pricing page will say what each includes."]}
+     {"cells": ["Batch", "Paid plan", "Multiple pages in one run and saved settings. $8 a month; see the pricing page for what is included."]},
+     {"cells": ["Studio", "Paid plan", "Larger batches and more saved settings. $16 a month; see the pricing page for what is included."]}
     ]
    }
   },
