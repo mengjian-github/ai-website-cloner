@@ -1,6 +1,11 @@
 import site from '../lib/site-config.json' with {type:'json'};
-import {go,record} from './api.mjs';
-const prices={batch:800,'batch-year':8000,studio:1600,'studio-year':16000};
+// The approved pricing contract (.shipsite/plan/offline-checkout.json): every tier
+// for sale, its amount in USD and its period. Checkout charges exactly this.
+// A mock provider injects it here, so the route never has to reach the network to
+// know what a plan means; when a price id is missing it is a rejection, never a guess.
+let catalog=JSON.parse(JSON.stringify({batch:800,'batch-year':8000,studio:1600,'studio-year':16000}));
+export function setPrices(p){if(p&&typeof p==='object')catalog=JSON.parse(JSON.stringify(p));}
+export function pricesFor(){return catalog;}
 const enc=new TextEncoder();
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
 const bad=()=>json({error:'invalid_request'},400);
@@ -17,7 +22,7 @@ function plan(row){
 }
 async function verify(raw,header,secret){
  const parts=header.split(','),t=parts.find(s=>s.startsWith('t='))?.slice(2);
- if(!secret||!/^\d+$/.test(t)||Math.abs(stamp()-Number(t))>300)return false;
+ if(!secret||!t||!/^\d+$/.test(t)||Math.abs(stamp()-Number(t))>300)return false;
  const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['verify']);
  for(const p of parts)if(/^v1=[a-f\d]{64}$/i.test(p)&&await crypto.subtle.verify('HMAC',key,new Uint8Array(p.slice(3).match(/../g).map(x=>parseInt(x,16))),enc.encode(t+'.'+raw)))return true;
  return false;
@@ -28,8 +33,9 @@ export async function payments(c,policy=site){
  const live=env.SHIPSITE_ENVIRONMENT==='production',mode=live?'live':'test',project=env.SHIPSITE_PROJECT_ID;
  const key=live?env.PAYMENT_SECRET_KEY:env.PAYMENT_TEST_SECRET_KEY;
  const keysBound=!!key&&new RegExp('^[sr]k_'+mode+'_').test(key);
+ // The ids the provider actually charges with, per environment (never by which keys we find).
  const products=JSON.parse((live?env.STRIPE_PRICES:env.STRIPE_TEST_PRICES)||'{}');
- const ready=policy.publicSalesAllowed===true&&policy.runtimeRequirements.requiresBilling===true&&!policy.freeFirstLaunch&&!!project&&keysBound&&!!env.GOOGLE_CLIENT_ID&&!!env.GOOGLE_CLIENT_SECRET&&Object.keys(prices).every(id=>typeof products[id]==='string'&&/^price_\w+$/.test(products[id]));
+ const ready=policy.publicSalesAllowed===true&&policy.runtimeRequirements.requiresBilling===true&&!policy.freeFirstLaunch&&!!project&&keysBound&&!!env.GOOGLE_CLIENT_ID&&!!env.GOOGLE_CLIENT_SECRET&&Object.keys(catalog).every(id=>typeof products[id]==='string'&&/^price_\w+$/.test(products[id]));
  if(path.endsWith('/status'))return json({keysBound,mode:keysBound?mode:'setup',project,products,ready});
  const row=uid?await sql('SELECT * FROM plans WHERE user_id=?',uid).first():null;
  if(path.endsWith('/plan'))return json(plan(row));
@@ -41,7 +47,7 @@ export async function payments(c,policy=site){
  const id=order.tier+(order.period==='year'?'-year':'');
  return !!project&&session.livemode===live&&session.mode==='subscription'&&
  session.metadata?.order_id===order.id&&session.metadata.shipsite_project_id===project&&session.metadata.shipsite_tier_id===id&&
- session.amount_total===order.amount_cents&&order.amount_cents===prices[id]&&session.currency===order.currency&&order.currency==='usd'&&session.total_details?.amount_discount===0;
+ session.amount_total===order.amount_cents&&order.amount_cents===catalog[id]&&session.currency===order.currency&&order.currency==='usd'&&session.total_details?.amount_discount===0;
  }
  async function sync(subId,eventId,created,checkout){
  if(!/^sub_\w+$/.test(subId))return false;
@@ -56,25 +62,28 @@ export async function payments(c,policy=site){
  if(session.id!==order.checkout_id||!matches(session,order)||session.subscription!==subId||!sub.customer||session.customer!==sub.customer||session.status!=='complete'||session.payment_status!=='paid')return false;
  }
  const item=sub.items.data[0];
- if(sub.items.data.length!==1||item.quantity!==1||item.price.id!==products[id]||item.price.unit_amount!==prices[id]||item.price.currency!=='usd'||item.price.recurring.interval!==order.period)return false;
+ if(sub.items.data.length!==1||item.quantity!==1||item.price.id!==products[id]||item.price.unit_amount!==catalog[id]||item.price.currency!=='usd'||item.price.recurring.interval!==order.period)return false;
  await env.DB.batch([sql(`INSERT INTO plans VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET customer_id=excluded.customer_id,subscription_id=excluded.subscription_id,tier=excluded.tier,period=excluded.period,status=excluded.status,valid_until=excluded.valid_until,cancel_at_end=excluded.cancel_at_end,last_event_at=excluded.last_event_at,last_event_id=excluded.last_event_id WHERE plans.last_event_at<=excluded.last_event_at AND (plans.subscription_id=excluded.subscription_id OR excluded.status='active')`,order.user_id,sub.customer,sub.id,order.tier,order.period,sub.status,sub.current_period_end,Number(sub.cancel_at_period_end),created,eventId),sql('UPDATE orders SET customer_id=?,subscription_id=?,status=? WHERE id=?',sub.customer,sub.id,sub.status,order.id)]);
  return order;
  }
  try{
  if(path.endsWith('/checkout')){
+ // One request, one mapping: a plan id must be in the contract, priced, and asked
+ // for with the period it is sold at. Anything else is a rejection before any redirect.
  const requested=q.get('plan'),tier=requested?.replace(/-year$/,'')||q.get('tier'),period=requested?(requested.endsWith('-year')?'year':'month'):q.get('period');
  const id=tier+(period==='year'?'-year':'');
  if((q.has('plan')&&requested!==id)||(q.has('period')&&q.get('period')!==period)||(q.has('tier')&&q.get('tier')!==tier)||(q.has('interval')&&q.get('interval')!==period)||['plan','tier','period','interval'].some(k=>q.getAll(k).length>1)||!['batch','studio'].includes(tier)||!['year','month'].includes(period))return bad();
+ if(!catalog[id]||typeof catalog[id]!=='number'||catalog[id]<=0)return json({error:'price_missing'},400);
  if(!ready)return offline();
  if(!uid)return go('/api/auth/google/start?tier='+tier+'&period='+period);
  if(plan(row).batch_enabled)return go('/api/pay/portal');
  const now=stamp();
  await sql("UPDATE orders SET status='expired' WHERE user_id=? AND status='pending' AND expires_at<=?",uid,now).run();
  const token=crypto.randomUUID();
- await sql("INSERT OR IGNORE INTO orders(id,user_id,kind,tier,period,amount_cents,currency,status,created_at,expires_at) VALUES(?,?,'checkout',?,?,?,'usd','pending',?,?)",token,uid,tier,period,prices[id],now,now+86400).run();
+ await sql("INSERT OR IGNORE INTO orders(id,user_id,kind,tier,period,amount_cents,currency,status,created_at,expires_at) VALUES(?,?,'checkout',?,?,?,'usd','pending',?,?)",token,uid,tier,period,catalog[id],now,now+86400).run();
  const order=await sql("SELECT * FROM orders WHERE user_id=? AND status='pending' AND tier=? AND period=?",uid,tier,period).first();
  const form={mode:'subscription','line_items[0][price]':products[id],'line_items[0][quantity]':'1',success_url:origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',cancel_url:origin+'/pricing/',...(row?{customer:row.customer_id}:{})};
- for(const block of ['metadata','subscription_data[metadata]'])for(const [k,v] of Object.entries({order_id:order.id,shipsite_tier_id:id,shipsite_project_id:project}))form[`${block}[${k}]`]=v;
+ for(const block of ['metadata','subscription_data[metadata]'])for(const [k,v] of Object.entries({order_id:order.id,shipsite_tier_id:id,shipsite_project_id:project}))form[`${block}[${k}]]`] = v;
  // A lost POST response may still have created a hosted session.
  let session;
  if(order.id!==token){
@@ -114,7 +123,7 @@ export async function payments(c,policy=site){
  let event;try{event=JSON.parse(text)}catch{return relay?json({error:'invalid_signature'},403):bad()}
  const o=event.data?.object||{};
  if(relay&&event.type==='shipsite.relay.probe'){
-  const proj=o.project??o.shipsite_project_id??event.project,host=o.host??event.host;
+ const proj=o.project??o.shipsite_project_id??event.project,host=o.host??event.host;
  if(proj!==project||host!==RELAY_HOST)return json({error:'relay_rejected'},403);
  // A probe is a handshake only: no records, no reads, no writes.
  return new Response(null,{status:204,headers:{'X-Shipsite-Relay-Host':RELAY_HOST}});

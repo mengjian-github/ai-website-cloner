@@ -61,7 +61,7 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
-export const chromeText={skip:'Skip to content',menu:'Menu',credit:'Made with ShipSite.ai',faq:'Frequently asked questions'};
+export const chromeText={skip:'Skip to content',menu:'Menu',credit:'Made with ShipSite.ai',faq:'Frequently asked questions',signInGoogle:'Sign in with Google'};
 export const supportText={email:'Reply email',message:'Message',send:'Send message',busy:'Sending…',done:'Message saved. We’ll reply by email.',error:'Message not saved. Check your email address and message, then try again.',idle:'',workspace:'Open AI Website Cloner',request:'Contact billing support',index:'On this page'};
-export const priceText={month:'Monthly',year:'Yearly',per:'per month',offline:'Coming soon',pick:'Recommended',free:'Start free'};
+export const priceText={month:'Monthly',year:'Yearly',per:'per month',offline:'Coming soon',pick:'Recommended',free:'Start free',freeCta:'Open the free workspace'};
 export const reviewText={ask:'How did the check go?',rating:'Rating from 1 to 5 stars',comment:'Optional comment',show:'Show my comment on this site',send:'Send rating',busy:'Sending…',skip:'Skip',thanks:'Thanks — your rating helps us make the cloner better.'};
