@@ -72,7 +72,7 @@
   {
    "id": "why-static",
    "title": "Why static, and what that means for your host",
-   "body": "Static files need no build step and no server-side runtime: any host that serves files will run them. That is also why anything requiring a server — forms, logins, payments — must be rebuilt rather than migrated.",
+   "body": "Static files need no build step and no server-side runtime: any host that serves files will run them.",
    "items": [
     {"title": "Any file host works", "body": "The ZIP extracts to plain HTML, CSS and images. Upload it to the host you already use."},
     {"title": "No build step", "body": "There is nothing to compile, install or keep updated on the server."},
