@@ -49,25 +49,32 @@ const PUBLIC_PLANS=[
  {id:'studio',name:'Studio',tier:'studio',interval:'month',amount_usd:16,limits:PLAN_LIMITS.studio},
  {id:'studio-year',name:'Studio',tier:'studio',interval:'year',amount_usd:160,limits:PLAN_LIMITS.studio},
 ];
-function planPlan(uid,subscription,session,ready){
+function planPlan(uid,subscription,session,ready,mode){
  // Buyer identity and a private grant stay behind the verified session's own row, which the request carries:
  // a cookie-free visitor sees only the public schedule and the free plan.
  const free={tier:'free',...PLAN_LIMITS.free};
- if(session&&typeof session==='object'){const tier=session.plan&&PLAN_LIMITS[session.plan]?session.plan:'free';return {ready:ready===true,signed_in:session.signed_in===true,plan:tier,subscription:session.subscription===true,limits:{tier,...PLAN_LIMITS[tier]},plans:PUBLIC_PLANS};}
+ if(session&&typeof session==='object'){const tier=session.plan&&PLAN_LIMITS[session.plan]?session.plan:'free';return {ready:ready===true,mode,signed_in:session.signed_in===true,plan:tier,subscription:session.subscription===true,limits:{tier,...PLAN_LIMITS[tier]},plans:PUBLIC_PLANS};}
  if(!uid)return {ready,mode,signed_in:false,plan:'free',subscription:false,limits:free,plans:PUBLIC_PLANS};
  const tier=subscription&&subscription.valid_until>now()&&['active','trialing'].includes(subscription.status)?subscription.tier:'free';
  return {ready,mode,signed_in:true,plan:tier,subscription:Boolean(subscription&&subscription.valid_until>now()),limits:{tier,...PLAN_LIMITS[tier]},plans:PUBLIC_PLANS};
 }
 async function google(c){
  const {env:e,q,origin,sql,r,path}=c;
- const id=e.GOOGLE_CLIENT_ID,secret=e.GOOGLE_CLIENT_SECRET,redirect_uri=origin+'/api/auth/google/callback';
+ const id=e.GOOGLE_CLIENT_ID,secret=e.GOOGLE_CLIENT_SECRET;
+ // One registered callback address. On production it is the site's own domain (NEXT_PUBLIC_SITE_URL), so the apex,
+ // its www twin and the workers.dev address all sign in through the same redirect URI. A start on another host is
+ // sent to that address first, which keeps the nonce cookie and the callback on the same site.
+ let base=origin;
+ if(e.SHIPSITE_ENVIRONMENT==='production'){try{const s=new URL(e.NEXT_PUBLIC_SITE_URL);if(s.protocol==='https:'&&!s.port&&s.pathname==='/'&&s.hostname.includes('.')&&!/(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(s.hostname))base=s.origin;}catch{}}
+ if(base!==origin&&path.endsWith('/start')){const u=new URL(r.url),rt=q.get('returnTo')||q.get('next');if(rt&&(rt===origin||rt.startsWith(origin+'/')))u.searchParams.set('returnTo',base+rt.slice(origin.length));u.protocol='https:';u.host=new URL(base).host;return Response.redirect(u.href,308);}
+ const redirect_uri=base+'/api/auth/google/callback';
  if(path.endsWith('/config'))return json({sign_in_ready:Boolean(id&&secret)});
  if(path.includes('/google/')&&(!id||!secret))return r.headers.get('accept')?.includes('text/html')||path.endsWith('/callback')?go('/?sign_in=google_auth_not_configured'):fail('google_auth_not_configured',409);
  if(path.endsWith('/start')){
  const purchase=['batch','studio'].includes(q.get('tier'))&&['month','year'].includes(q.get('period'))?'/api/pay/checkout?tier='+q.get('tier')+'&period='+q.get('period'):null;
  const state=random(),nonce=random(),verifier=random(),challenge=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(verifier))))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
- await sql("INSERT INTO sessions VALUES(?, 'oauth',NULL,?,?)",await hash(state),JSON.stringify({nonce,verifier,to:purchase||local(q.get('returnTo')||q.get('next'),origin)}),now()+600).run();
- return go('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:id,redirect_uri,response_type:'code',scope:'openid email',state,nonce,code_challenge:challenge,code_challenge_method:'S256'}),cookie('oauth',nonce,600));
+ await sql("INSERT INTO sessions VALUES(?, 'oauth',NULL,?,?)",await hash(state),JSON.stringify({nonce,verifier,to:purchase||local(q.get('returnTo')||q.get('next'),base)}),now()+600).run();
+ return go('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:id,redirect_uri,response_type:'code',scope:'openid email profile',state,nonce,code_challenge:challenge,code_challenge_method:'S256'}),cookie('oauth',nonce,600));
  }
  if(path.endsWith('/callback')){
  const row=await sql("DELETE FROM sessions WHERE token_hash=? AND kind='oauth' AND expires_at>? RETURNING state_json",await hash(q.get('state')||''),now()).first();
@@ -91,7 +98,9 @@ async function google(c){
  return fail('not_found',404)
 }
 async function handle(c){
- const ready=(()=>{try{const live=c.env.SHIPSITE_ENVIRONMENT==='production',mode=live?'live':'test',key=live?c.env.PAYMENT_SECRET_KEY:c.env.PAYMENT_TEST_SECRET_KEY,products=JSON.parse((live?c.env.STRIPE_PRICES:c.env.STRIPE_TEST_PRICES)||'{}');return site.publicSalesAllowed===true&&site.runtimeRequirements.requiresBilling===true&&!site.freeFirstLaunch&&!!c.env.SHIPSITE_PROJECT_ID&&/^[sr]k_(live|test)_/.test(key||'')&&!!c.env.GOOGLE_CLIENT_ID&&!!c.env.GOOGLE_CLIENT_SECRET&&Object.keys(prices).every(id=>typeof products[id]==='string'&&/^price_\w+$/.test(products[id]));}catch{return false;}})();
+ // The environment picks the keys, never the keys the Worker happens to hold.
+ const live=c.env.SHIPSITE_ENVIRONMENT==='production',mode=live?'live':'test';
+ const ready=(()=>{try{const key=live?c.env.PAYMENT_SECRET_KEY:c.env.PAYMENT_TEST_SECRET_KEY,products=JSON.parse((live?c.env.STRIPE_PRICES:c.env.STRIPE_TEST_PRICES)||'{}');return site.publicSalesAllowed===true&&site.runtimeRequirements.requiresBilling===true&&!site.freeFirstLaunch&&!!c.env.SHIPSITE_PROJECT_ID&&/^[sr]k_(live|test)_/.test(key||'')&&!!c.env.GOOGLE_CLIENT_ID&&!!c.env.GOOGLE_CLIENT_SECRET&&Object.keys(prices).every(id=>typeof products[id]==='string'&&/^price_\w+$/.test(products[id]));}catch{return false;}})();
  const {path,r,sql,origin}=c,post=['/api/_site/reviews','/api/_site/events','/api/_site/contact','/api/pay/webhook','/api/pay/relay','/api/auth/logout'].includes(path);
  if(path==='/api/_site/reviews'&&r.method==='GET'){
  const {results:rows}=await sql("SELECT rating,count(*) AS n FROM shipsite_reviews WHERE status='shown' GROUP BY rating").all();
@@ -150,7 +159,7 @@ await sql('INSERT OR IGNORE INTO shipsite_contact_messages(id,email,message,path
  if(c.user)c.subscription=await sql('SELECT * FROM plans WHERE user_id=?',c.user.id).first();
  c.plan=c.subscription?.valid_until>time&&['active','trialing'].includes(c.subscription.status)?c.subscription.tier:'free';
  if(path.startsWith('/api/auth/'))return google(c);
- if(path==='/api/pay/plan'){const st=await sql('SELECT COUNT(*) AS n FROM plans').first().catch(()=>({n:0}));return json(planPlan(c.user?.id,c.subscription,c.plan||null,st?.n>0));}
+ if(path==='/api/pay/plan'){const st=await sql('SELECT COUNT(*) AS n FROM plans').first().catch(()=>({n:0}));return json(planPlan(c.user?.id,c.subscription,null,st?.n>0,mode));}
  if(path.startsWith('/api/pay/'))return payments(c);
  return fail('not_found',404);
 }
