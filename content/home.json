@@ -174,7 +174,7 @@
    "items": [
     {"title": "Local files only", "body": "It reads the HTML, CSS and images you already hold; it never visits a web address or crawls a site for you."},
     {"title": "One page at a time", "body": "The complete single-page workflow runs on one page per run. Larger batches are coming later, as Batch and Studio."},
-    {"title": "Nothing leaves your device", "body": "Runs in this browser — your files are never uploaded. The check, the preview and the ZIP are all built in this tab."}
+    {"title": "Nothing leaves your device", "body": "The whole run happens in one pass over the files you chose: nothing is queued on a server, and closing the tab leaves no copy behind."}
    ]
   },
   {
@@ -243,7 +243,7 @@
     "name": "Does this upload my files?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "No. The check, the preview and the ZIP are all built in this tab. Your files never leave the device."
+     "text": "No. Everything runs in this browser tab, so files never leave the device."
     }
    },
    {
