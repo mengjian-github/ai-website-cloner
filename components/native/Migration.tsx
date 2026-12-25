@@ -44,15 +44,17 @@ export function Migration({t}:{t:UiStrings}){
    if(!valid)warn(t.invalid);
   }catch{if(id===ticket.current)warn(t.failed)}finally{if(id===ticket.current)progress('')}
  }
- function sample(){reset();setExample(true);files([{name:'workshop.html',text:`<!doctype html><link rel="stylesheet" href="type.css"><main><h1>${t.sampleHeading}</h1><img src="poster.png"><form action="/signup"><input name="address"></form></main>`},{name:'type.css',text:'body{background:#083e38;color:#ffeb75;font-family:sans-serif}main{padding:4vw}h1{font-size:10vw;margin:0;letter-spacing:-.05em}'}]);expand(true)}
- async function check(){
+ function sample(){reset();setExample(true);const list:Entry[]=[{name:'workshop.html',text:`<!doctype html><link rel="stylesheet" href="type.css"><main><h1>${t.sampleHeading}</h1><img src="poster.png"><form action="/signup"><input name="address"></form></main>`},{name:'type.css',text:'body{background:#083e38;color:#ffeb75;font-family:sans-serif}main{padding:4vw}h1{font-size:10vw;margin:0;letter-spacing:-.05em}'}];files(list);void check(list)}
+ async function check(entries?:Entry[]){
   if(stage)return;
   clear();const id=ticket.current;
-  if(!ready){warn(t.invalid);if(expanded)editor.current?.focus();else picker.current?.focus();return}
+  const items=entries??all;
+  const entry=entries?items.find(e=>pageFile(e.name)):selected;
+  if(!entry?.text.trim()){warn(t.invalid);if(expanded)editor.current?.focus();else picker.current?.focus();return}
   expand(false);progress(t.checking);await yieldFrame();if(ticket.current!==id)return;
   try{
-   if(/^\s*https?:\/\//i.test(selected.text)){warn(t.noUrl);expand(true);return}
-   const data=migrate(all,selected);
+   if(/^\s*https?:\/\//i.test(entry.text)){warn(t.noUrl);expand(true);return}
+   const data=migrate(items,entry);
    if(!data.hasContent){warn(t.invalid);expand(true);return}
    progress(t.packing);await yieldFrame();if(ticket.current!==id)return;
    const archive=bundle(data.files);
@@ -77,7 +79,7 @@ export function Migration({t}:{t:UiStrings}){
  {expanded&&<div className="editors"><label>{t.source}<textarea ref={editor} id="source" name="source" data-tool-input="source" rows={3} value={selected?.text||''} spellCheck={false} onChange={e=>change(selected,e.target.value)}/></label>
  {all.filter(e=>/\.css$/i.test(e.name)).map((entry,i)=><label key={i}>{t.style}: {entry.name}<textarea rows={3} spellCheck={false} value={entry.text} onChange={e=>change(entry,e.target.value)}/></label>)}</div>}
  {error&&<p role="alert">{error}</p>}
- {!result&&<PrimaryAction aria-disabled={!ready||!!stage} onClick={check}>{stage||(ready?t.run:t.wait)}</PrimaryAction>}
+ {!result&&<PrimaryAction aria-disabled={!ready||!!stage} onClick={()=>void check()}>{stage||(ready?t.run:t.wait)}</PrimaryAction>}
  {stage&&<div className="progress"><progress aria-label={stage} max={3} value={stage===t.reading?1:stage===t.checking?2:2.7}/><button className="quiet" onClick={clear}>{t.cancel}</button></div>}
  {!all.length&&<small>{t.privacy} <a href="/verify-no-upload/">{t.verifyLink}</a></small>}
  {result&&<div data-tool-output="checked-zip" data-state="result" className="proof">
