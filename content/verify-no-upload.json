@@ -153,6 +153,52 @@
      "body": "Open two tabs, one with this workspace and one with any address-based cloner you want to compare. Clear both network logs, process the same files in each, and note which tab produced outbound requests with your data in them. Two minutes, no terminal, and the result is your own measurement rather than either tool's marketing."
     }
    ]
+  },
+  {
+   "id": "common-scenarios",
+   "title": "Three situations where local checks save you",
+   "body": "The network panel is not only for skeptics. It is a practical habit that protects you in ordinary freelance and team work, whenever a file in your hands is not yours to publish yet. These four situations are the ones where a quick local check has quietly saved people from an awkward conversation, a broken handoff or a client noticing something they were never meant to see.",
+   "items": [
+    {
+     "title": "Checking a client's confidential dashboard mockup before sharing a preview ZIP",
+     "body": "You have been given a private dashboard design — unreleased numbers, internal project names, a customer list visible in the mockup — and you need to package it so the client's team can review it. Before you send the archive, open the network panel, clear the log, run the files through the tool and watch. If nothing leaves the tab, you can say with evidence that the review copy was assembled on your machine. If a request does appear, you have caught a leak before it happened rather than after the client's security team asks how a draft reached a third party."
+    },
+    {
+     "title": "Verifying a downloaded template bundle with relative images and fonts before reusing markup",
+     "body": "A purchased or downloaded template usually arrives as a folder: an HTML file, a stylesheet, a handful of images, sometimes a local font file. When you reuse that markup for a new page, you want to know that every relative reference resolves to a file you actually hold, and that nothing quietly points back to the original author's server. Feed the folder to the tool and read the report. Each matched asset confirms a real local file; each missing one tells you exactly what to fix before you copy the markup anywhere else."
+    },
+    {
+     "title": "Confirming a static export contains no tracking beacons or external font calls by reading request domains in DevTools",
+     "body": "After exporting a site, it is worth one pass through the DevTools Network list looking at the Domain column rather than the filenames. A clean static export should show requests only for the page's own assets. Any host you do not recognise — an analytics endpoint, a font provider, a tag manager — means the export still carries a third-party dependency. Filtering the list by domain makes this a ten-second read: if the only host present is the one you loaded the page from, nothing else is being contacted when the export renders."
+    },
+    {
+     "title": "Comparing behavior in a normal window versus an offline private window",
+     "body": "Run the same flow twice: once in your ordinary browsing window with extensions active, once in a private or incognito window with the network cut after the page loads. A tool that genuinely processes locally behaves the same way in both. Differences are informative. If the offline private run stalls or errors where the normal run succeeded, some part of the flow was reaching out. If the normal run shows extra requests that the private window does not, those requests came from an extension rather than the tool — which tells you what to disable before drawing conclusions."
+    }
+   ]
+  },
+  {
+   "id": "reading-devtools-columns",
+   "title": "Reading the DevTools columns without guesswork",
+   "body": "The Network panel packs a lot of information into a narrow table, and the column headers are easy to skim past. Each one answers a different question about a request, and knowing which column answers which question removes most of the guesswork from the check. The four columns below are the ones worth learning properly; everything else in the table is detail you can ignore on a first pass.",
+   "items": [
+    {
+     "title": "Method: GET versus POST",
+     "body": "The Method column shows the HTTP verb a request used. GET means the browser asked to retrieve something — a page, a stylesheet, an image — and carries no file data with it. POST means the browser sent data along with the request, which is what an upload looks like. When you are checking that a file never leaves the device, a POST appearing after you select files is the signal to investigate. Sort or filter by method to see at a glance whether anything in the window sent data outward rather than fetching it."
+    },
+    {
+     "title": "Initiator column: trace who triggered a request",
+     "body": "The Initiator column names the script or resource that caused a request to be made. Hover over it and DevTools shows the stack, so you can see which file decided to call out. This matters because a request triggered by the tool's own processing script is a different story from one triggered by an extension or a third-party tag on the page. If the initiator points at a script you did not expect, open it and see what it does — that single column often answers the whole question of where a suspicious request came from."
+    },
+    {
+     "title": "Size versus Transferred: why a ZIP blob never shows up as an upload",
+     "body": "Size shows how many bytes the response carried; Transferred shows how many bytes actually crossed the network, including compression. For a locally generated ZIP you will see the file appear in your downloads folder while the network log records no corresponding transfer — because the archive was assembled in memory and written straight to disk, not sent anywhere. A large Transferred value on a request you did not initiate is the number to question; a large Size with a matching small Transferred usually just means the response was compressed."
+    },
+    {
+     "title": "Domain column: confirm zero third-party hosts after clearing the log",
+     "body": "The Domain column lists the host each request went to. After you clear the log, the useful discipline is simple: every domain that appears should be one you loaded the page from yourself. If a second host shows up during processing, that is a third-party call — an analytics beacon, a font service, a remote script — and it is worth opening the request to see what it carried. Filtering by domain turns the whole check into a list to read rather than a stream to interpret, and an empty list after a run is the clearest result you can get."
+    }
+   ]
   }
  ],
  "faq": [
