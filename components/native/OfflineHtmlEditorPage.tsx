@@ -24,7 +24,7 @@ export default function OfflineHtmlEditorPage({content,route,config}:NativeRoute
  ))}
  {!!content.faq?.length&&<Section title={chromeText.faq}><Faq items={content.faq.map(f=>({...f,answer:rich(f.answer)}))}/></Section>}
  <Closing title="Where to go next" line="Prefer to watch the network panel while a page runs? The self-verification guide walks the same workspace with the browser's own checks." action={<>
-  <a className="download" href="#workspace">Open the editor</a>
+  <a className="download" href="#workspace">Choose local files</a>
   <a href="/verify-no-upload/">Verify nothing is uploaded</a>
   <a href="/">Main workspace</a>
  </>}/>

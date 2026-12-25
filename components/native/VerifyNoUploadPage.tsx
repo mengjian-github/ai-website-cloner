@@ -4,6 +4,9 @@ import {chromeText} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
 import {rich} from './rich';
 
+// Frozen anchors for sections visitors jump to: offline pass, URL-based cloner contrast, supported input files.
+const anchors:Record<string,string>={'network-check':'offline-proof','reading-requests':'url-contrast','bottom-line':'supported-input'};
+
 export default function VerifyNoUploadPage({content,route,config}:NativeRouteProps){
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inner">
  <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p></div>
@@ -17,6 +20,7 @@ export default function VerifyNoUploadPage({content,route,config}:NativeRoutePro
      <div className="netEmpty">0 requests · 0 transferred</div>
     </div>
    </figure>:undefined}>
+   {anchors[s.id]&&<span id={anchors[s.id]} aria-hidden="true"/>}
    {s.items&&s.items.length>0&&<Cards>
     {s.items.map(item=><div key={item.title} className="ss-card"><h3>{item.title}</h3><p>{rich(item.body)}</p></div>)}
    </Cards>}
