@@ -32,6 +32,7 @@
    own box instead of crushing its row headers one word per line. */
 @media (max-width: 47.99rem) {
   .ss-scroll > table { min-inline-size: 34rem; }
+  .ss-scroll > table th[scope="row"] { min-inline-size: 11rem; }
 }
 
 @theme inline {

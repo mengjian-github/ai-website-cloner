@@ -29,7 +29,7 @@ export default function HomePage({config,content,route}:NativeRouteProps){
     <text className="flowBadge" x="480" y="14" textAnchor="middle">nothing is uploaded</text>
   </svg>
  </ToolFrame>
- {content.sections.map((s,i)=><Section id={s.id} key={s.id} title={s.title} lead={rich(s.body)} band={i===1}>
+ {content.sections.map((s)=><Section id={s.id} key={s.id} title={s.title} lead={rich(s.body)}>
  {(s.steps||s.items)&&<Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(item=>typeof item==='string'?{text:rich(item)}:{title:item.title,text:rich(item.body)})}/>}
  {s.table && <div className="ss-scroll"><table>
  <caption>{s.table.caption}{s.table.lastCheckedAt && <> · Last updated <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time></>}</caption>
