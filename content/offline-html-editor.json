@@ -137,7 +137,7 @@
       "items": [
         {
           "title": "Run the editor",
-          "body": "[Run the offline editor](#workspace)"
+          "body": "[Choose local files in the workspace above](#workspace)"
         }
       ]
     }
