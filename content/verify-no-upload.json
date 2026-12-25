@@ -119,6 +119,40 @@
    "id": "supported-input",
    "title": "What the tool accepts, precisely",
    "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go. The report maps local relative paths to what they resolve to and lists missing assets separately, so you know exactly what to fetch or fix. Remote-hosted resources are not fetched: if a file references something on another host, the tool won't reach out to it — save a permitted local copy and correct the reference instead."
+  },
+  {
+   "id": "how-local-works",
+   "title": "How the processing stays on your machine",
+   "body": "The claim is not magic; it rests on three browser interfaces you can look up yourself. Knowing which one does what tells you what each stage of the network log should and should not show.",
+   "items": [
+    {
+     "title": "Reading files: the File API",
+     "body": "When you pick or drop files, the browser hands the page a reference to each one on your disk. The tool reads their bytes with FileReader and the File interface, both documented in the HTML standard. These calls never involve a server: there is no address to send a file to in the first place, so nothing can leave unless the page deliberately opens a connection of its own — which is exactly what the network check watches for."
+    },
+    {
+     "title": "Processing: ordinary JavaScript in your tab",
+     "body": "Matching asset references, listing missing files, stripping scripts and assembling the preview all run as plain JavaScript inside the page you loaded. CPU work on your device needs no network at all. That is why the offline run is a fair test: none of this stage can fail for lack of a connection, and if it ever does, that stage had a server dependency the tool does not advertise."
+    },
+    {
+     "title": "The ZIP: built in memory, saved by the browser",
+     "body": "The archive is constructed in the page's memory and handed to you through the browser's download mechanism (the same one any webpage's download link uses). Your browser writes the file to your disk; the tool never uploads it anywhere first. Watch the network panel during a download and you will see no request carrying the archive outward — the bytes go from memory to disk directly."
+    }
+   ]
+  },
+  {
+   "id": "compare-tools",
+   "title": "Running the same check on other tools",
+   "body": "The procedure on this page is not special to this tool — it is a general way to audit any browser tool that claims to run locally. Applying the same three steps to a URL-based cloner makes the difference concrete.",
+   "items": [
+    {
+     "title": "What the log shows for a server-backed tool",
+     "body": "Give a server-backed cloner the same document and watch the panel: as soon as processing starts, you will see POST requests whose payload size tracks your files' combined size, sent to a domain you did not load anything from. That is your page's content travelling outward. Some services are upfront about it; the check turns a claim into an observation either way."
+    },
+    {
+     "title": "A quick side-by-side you can run today",
+     "body": "Open two tabs, one with this workspace and one with any address-based cloner you want to compare. Clear both network logs, process the same files in each, and note which tab produced outbound requests with your data in them. Two minutes, no terminal, and the result is your own measurement rather than either tool's marketing."
+    }
+   ]
   }
  ],
  "faq": [

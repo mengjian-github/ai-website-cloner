@@ -81,7 +81,7 @@ if(plans.length){
  for(const {planId,interval,amountUsd} of plans)test('offline mapping '+planId,async t=>{
   const {call,calls,sql,env}=fixture(t);
   const route=`checkout?plan=${planId}&period=${interval}`;
-  assert.equal((await call(route,null)).headers.get('location'),`/api/auth/google/start?tier=${planId.split('-')[0]}&period=${interval}`);
+  assert.equal((await call(route,null)).headers.get('location'),`/api/auth/google/start?tier=${planId.split('-')[0]}&period=${interval}&returnTo=%2Fapi%2Fpay%2Fcheckout%3Fplan%3D${planId}`);
   assert.equal(calls.length,0);
   assert.equal((await call(route)).status,302);
   const [{form,key,test}]=calls;

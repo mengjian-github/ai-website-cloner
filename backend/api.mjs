@@ -30,6 +30,9 @@ export async function record(ctx,name,path,props={},id=random().slice(0,16),sid=
 export async function newSession(c,uid,returnTo){
  const token=random(),age=86400*30;
  await c.sql("INSERT INTO sessions VALUES(?, 'session',?,NULL,?)",await hash(token),uid,now()+age).run();
+ // Mirror into shipsite_sessions (id, token_hash, user_sub, user_email, expires_at ISO)
+ // so the platform auth mount keeps direct sessions valid if the broker binds later.
+ await c.sql("INSERT OR IGNORE INTO shipsite_sessions VALUES(?,?,?,?,?)",uid+'-'+(await hash(token)).slice(0,16),await hash(token),uid,c.user?.email||null,new Date(now()*1000+age*1000).toISOString()).run().catch(()=>{});
  return go(returnTo,cookie('shipsite_session',token,age),cookie('shipsite_session_hint','1',age),cookie('oauth','',0));
 }
 function local(s,origin){try{const u=new URL(s||'/',origin);if(u.origin===origin&&/^\/(?:[a-z-]+\/)?$/.test(u.pathname))return u.href}catch{}return origin+'/'}

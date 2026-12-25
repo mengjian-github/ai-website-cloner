@@ -22,6 +22,64 @@ async function verify(raw,header,secret){
  for(const p of parts)if(/^v1=[a-f\d]{64}$/i.test(p)&&await crypto.subtle.verify('HMAC',key,new Uint8Array(p.slice(3).match(/../g).map(x=>parseInt(x,16))),enc.encode(t+'.'+raw)))return true;
  return false;
 }
+// Shared fulfillment for an ALREADY VERIFIED Stripe event: called by the site's
+// own /api/pay/webhook (after STRIPE_WEBHOOK_SECRET verification) and by the
+// mounted relay (lib/shipsite-relay.mjs, after OWNER_RELAY_SECRET verification).
+// It carries no signature check of its own, dedupes by Stripe event id in the
+// orders table across both entry paths, and returns true once every DB write
+// has committed; it throws on failure so the caller can answer 503 (retry).
+export async function fulfillStripeEvent(event,env){
+ const live=env.SHIPSITE_ENVIRONMENT==='production',project=env.SHIPSITE_PROJECT_ID;
+ const products=JSON.parse((live?env.STRIPE_PRICES:env.STRIPE_TEST_PRICES)||'{}');
+ const key=live?env.PAYMENT_SECRET_KEY:env.PAYMENT_TEST_SECRET_KEY;
+ const sql=(query,...args)=>{const stmt=env.DB.prepare(query).bind(...args);return {first:()=>stmt.first(),run:()=>stmt.run()};};
+ async function stripe(url,form,idem){
+ const response=await fetch('https://api.stripe.com/v1/'+url,{method:form?'POST':'GET',headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20',...(idem?{'Idempotency-Key':idem}:{})},body:form?new URLSearchParams(form):undefined});
+ if(!response.ok)throw Error('provider');return response.json();
+ }
+ function matches(session,order){
+ const id=order.tier+(order.period==='year'?'-year':'');
+ return !!project&&session.livemode===live&&session.mode==='subscription'&&
+ session.metadata?.order_id===order.id&&session.metadata.shipsite_project_id===project&&session.metadata.shipsite_tier_id===id&&
+ session.amount_total===order.amount_cents&&order.amount_cents===prices[id]&&session.currency===order.currency&&order.currency==='usd'&&session.total_details?.amount_discount===0;
+ }
+ async function sync(subId,eventId,created,checkout){
+ if(!/^sub_\w+$/.test(subId))return false;
+ const sub=await stripe('subscriptions/'+subId),m=sub.metadata;
+ if(sub.id!==subId||sub.livemode!==live||m?.shipsite_project_id!==project)return false;
+ const order=await sql("SELECT * FROM orders WHERE id=? AND kind='checkout'",m.order_id).first();
+ if(!order||!order.user_id)return false;
+ const id=order.tier+(order.period==='year'?'-year':'');
+ if(!order.checkout_id||m.shipsite_tier_id!==id||!products[id]||(order.subscription_id&&order.subscription_id!==subId))return false;
+ if(checkout||!order.subscription_id){
+ const session=checkout||await stripe('checkout/sessions/'+order.checkout_id);
+ if(session.id!==order.checkout_id||!matches(session,order)||session.subscription!==subId||!sub.customer||session.customer!==sub.customer||session.status!=='complete'||session.payment_status!=='paid')return false;
+ }
+ const item=sub.items.data[0];
+ if(sub.items.data.length!==1||item.quantity!==1||item.price.id!==products[id]||item.price.unit_amount!==prices[id]||item.price.currency!=='usd'||item.price.recurring.interval!==order.period)return false;
+ await env.DB.batch([sql(`INSERT INTO plans VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET customer_id=excluded.customer_id,subscription_id=excluded.subscription_id,tier=excluded.tier,period=excluded.period,status=excluded.status,valid_until=excluded.valid_until,cancel_at_end=excluded.cancel_at_end,last_event_at=excluded.last_event_at,last_event_id=excluded.last_event_id WHERE plans.last_event_at<=excluded.last_event_at AND (plans.subscription_id=excluded.subscription_id OR excluded.status='active')`,order.user_id,sub.customer,sub.id,order.tier,order.period,sub.status,sub.current_period_end,Number(sub.cancel_at_period_end),created,eventId),sql('UPDATE orders SET customer_id=?,subscription_id=?,status=? WHERE id=?',sub.customer,sub.id,sub.status,order.id)]);
+ return order;
+ }
+ // Dedupe first: the same Stripe event id is granted at most once across the
+ // direct webhook and the relay, keyed on the orders table's event_id column.
+ if(await sql('SELECT id FROM orders WHERE event_id=?',event.id).first())return true;
+ const o=event.data?.object||{};
+ const refund=event.type==='charge.refunded';
+ let subId=event.type.startsWith('customer.subscription.')?o.id:o.subscription;
+ if(refund&&o.invoice)subId=(await stripe('invoices/'+o.invoice)).subscription;
+ // Nothing this site can act on is acknowledged without side effects.
+ if(!subId)return true;
+ const order=await sync(subId,event.id,event.created,event.type.startsWith('checkout.session.')?o:null);
+ if(!order)return true;
+ const amount=refund?o.amount_refunded-(event.data.previous_attributes?.amount_refunded||0):o.amount_paid;
+ if((refund||event.type==='invoice.paid')&&amount>0){
+ const digest=await crypto.subtle.digest('SHA-256',enc.encode(event.id));
+ const unique=Array.from(new Uint8Array(digest).slice(0,8),n=>n.toString(16).padStart(2,'0')).join('');
+ await record({sql},refund?'refund':'purchase','/pricing/',{tier:order.tier+(order.period==='year'?'-year':''),amount_usd:amount/100},unique);
+ }
+ await sql("INSERT OR IGNORE INTO orders(id,user_id,kind,parent_id,event_id,status,created_at) VALUES(?,?,'event',?,?,?,?)",crypto.randomUUID(),order.user_id,order.id,event.id,event.type,stamp()).run();
+ return true;
+}
 export async function payments(c,policy=site){
  const {env,r,path,q,sql,origin}=c;
  const uid=c.user?.id;
@@ -150,23 +208,12 @@ export async function payments(c,policy=site){
  // A probe is a handshake only: no records, no reads, no writes.
  return new Response(null,{status:204,headers:{'X-Shipsite-Relay-Host':RELAY_HOST}});
  }
- // Relay events must be live; fulfillment below re-checks project, order and amounts.
+ // Relay events must be live; the shared fulfillment re-checks project, order and amounts.
  if(relay&&event.livemode!==true)return json({error:'relay_rejected'},403);
  if(event.livemode!==live)return relay?json({error:'relay_rejected'},403):bad();
- if(await sql('SELECT id FROM orders WHERE event_id=?',event.id).first())return relay?rdone():done();
- const refund=event.type==='charge.refunded';
- let subId=event.type.startsWith('customer.subscription.')?o.id:o.subscription;
- if(refund&&o.invoice)subId=(await stripe('invoices/'+o.invoice)).subscription;
- if(!subId)return relay?rdone():done();
- const order=await sync(subId,event.id,event.created,event.type.startsWith('checkout.session.')?o:null);
- if(!order)return relay?rdone():done();
- const amount=refund?o.amount_refunded-(event.data.previous_attributes?.amount_refunded||0):o.amount_paid;
- if((refund||event.type==='invoice.paid')&&amount>0){
- const digest=await crypto.subtle.digest('SHA-256',enc.encode(event.id));
- const unique=Array.from(new Uint8Array(digest).slice(0,8),n=>n.toString(16).padStart(2,'0')).join('');
- await record(c,refund?'refund':'purchase','/pricing/',{tier:order.tier+(order.period==='year'?'-year':''),amount_usd:amount/100},unique);
- }
- await sql("INSERT OR IGNORE INTO orders(id,user_id,kind,parent_id,event_id,status,created_at) VALUES(?,?,'event',?,?,?,?)",crypto.randomUUID(),order.user_id,order.id,event.id,event.type,stamp()).run();
+ // The event is verified: the shared fulfillment carries the grant, the refund,
+ // the dedupe (by Stripe event id, shared with the mounted relay) and analytics.
+ await fulfillStripeEvent(event,env);
  return relay?rdone():done();
  }
  return json({error:'not_found'},404);
