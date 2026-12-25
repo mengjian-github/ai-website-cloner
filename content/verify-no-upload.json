@@ -118,7 +118,7 @@
   {
    "id": "supported-input",
    "title": "What the tool accepts, precisely",
-   "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go. The report maps local relative paths to what they resolve to and lists missing assets separately, so you know exactly what to fetch or fix. Remote-hosted resources are not fetched: if a file references something on another host, the tool won't reach out to it — save a permitted local copy and correct the reference instead."
+   "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go. The report maps local relative paths to what they resolve to and lists missing assets separately, so you know exactly what to fetch or fix. Remote-hosted resources are not fetched: if a file references something on another host, the tool won't reach out to it — save a permitted local copy and correct the reference instead. When you are ready to change the files rather than only check them, the [offline HTML editor](/offline-html-editor/) runs the same local workflow with editing and preview added."
   },
   {
    "id": "how-local-works",
