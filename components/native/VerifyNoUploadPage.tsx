@@ -25,6 +25,7 @@ export default function VerifyNoUploadPage({content,route,config}:NativeRoutePro
  {!!content.faq?.length&&<Section title={chromeText.faq}><Faq items={content.faq.map(f=>({...f,answer:rich(f.answer)}))}/></Section>}
  <Closing title="Where to go next" line="Try the check on the workspace itself: open the tool, run one of your own pages and watch the network panel stay quiet." action={<>
   <a className="download" href="/">Open the workspace</a>
+  <a href="/offline-html-editor/">Edit local files offline</a>
   <a href="/about/#method">How the local check works</a>
   <a href="/privacy/">Privacy policy</a>
  </>}/>

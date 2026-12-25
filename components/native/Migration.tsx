@@ -44,7 +44,7 @@ export function Migration({t}:{t:UiStrings}){
    if(!valid)warn(t.invalid);
   }catch{if(id===ticket.current)warn(t.failed)}finally{if(id===ticket.current)progress('')}
  }
- function sample(){reset();setExample(true);const list:Entry[]=[{name:'workshop.html',text:`<!doctype html><link rel="stylesheet" href="type.css"><main><h1>${t.sampleHeading}</h1><img src="poster.png"><form action="/signup"><input name="address"></form></main>`},{name:'type.css',text:'body{background:#083e38;color:#ffeb75;font-family:sans-serif}main{padding:4vw}h1{font-size:10vw;margin:0;letter-spacing:-.05em}'}];files(list);void check(list)}
+ function sample(){reset();setExample(true);const list:Entry[]=[{name:'workshop.html',text:`<!doctype html><link rel="stylesheet" href="type.css"><main><h1>${t.sampleHeading}</h1><img src="poster.png"><form action="/signup"><input name="address"></form></main>`},{name:'type.css',text:'body{background:#083e38;color:#ffeb75;font-family:sans-serif}main{padding:4vw}h1{font-size:10vw;margin:0;letter-spacing:-.05em}'}];files(list)}
  async function check(entries?:Entry[]){
   if(stage)return;
   clear();const id=ticket.current;

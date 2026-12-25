@@ -1,0 +1,167 @@
+{
+  "title": "Offline HTML Editor — No Upload | AI Website Cloner",
+  "description": "Edit local HTML offline in your browser, no upload: change text, map assets, spot missing files, preview desktop and mobile, export sanitized static HTML/CSS.",
+  "h1": "Offline HTML editor: edit local files without uploading them",
+  "heroText": "This offline HTML editor is a browser workspace that loads once, then edits your own or authorized local HTML, CSS and image files entirely on your device. There is no upload, no install and no URL input: select files, change static content, check local asset references, preview the sanitized result at desktop and mobile widths, and export static HTML and CSS. Load the working print workshop sample below to see a real report before choosing your own files.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "workspace",
+      "title": "The offline editor workspace",
+      "body": "Use the workspace on this page with an HTML document and its accompanying CSS and image files. Select the files together so their local relative paths can be compared with the references inside the HTML. The tool reports what matched, what is missing, what conflicts and what it removed; you can then edit the remaining static content, run the pass again, inspect both preview widths and request the checked export. It is deliberately narrower than a general code editor. Scripts, forms and navigation are removed rather than edited, and a URL cannot be entered as a substitute for local files. For the cleanest first run, load the print workshop sample provided beside the empty file picker. Its files are original sample material, so you can inspect the report and repeat each change freely. When you are ready for a project of your own, choose only files you own or are authorized to use.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "One local HTML page, with CSS and image files selected from your device. References are resolved from local relative paths, not fetched from the web."
+        },
+        {
+          "title": "Working area",
+          "body": "Editable static text and the retained layout stay available between runs. Each run rebuilds the report and sanitized preview from the current input and edits."
+        },
+        {
+          "title": "Output",
+          "body": "A desktop and mobile preview plus a static HTML/CSS ZIP download that is checked on the actual files being packaged before download is allowed."
+        }
+      ]
+    },
+    {
+      "id": "approaches",
+      "title": "Three honest ways to edit HTML offline",
+      "body": "“Offline HTML editing” can mean several different jobs, and the right approach depends on whether you mainly need to write code, visually compose a page, or hand over one cleaned static page with evidence about what happened to its files. A desktop code editor such as the editor you already use is the broadest choice. It suits developers who are comfortable reading markup and CSS, managing a project folder and starting a local preview themselves. It also suits people making extensive structural changes or working across many files. Its strength is direct control: every source file remains visible and almost nothing is imposed on your workflow. The trade-off is that path checking, removal review and delivery verification remain your responsibility unless you add separate tools or write your own checks. An installable visual editor is a better fit when page construction is visual and you want a desktop application for ongoing design work. Tools of this kind suit designers and maintainers who repeatedly lay out pages, manipulate components and prefer panels and inspectors to raw source. Installation is part of that choice, as is learning the application's model for projects and assets. Export behavior depends on the application and settings, so it is still worth opening the exported result independently. This no-install browser workspace is for a narrower handoff: you already hold authorized local files for one page and want to make a focused content or layout edit, understand which local resources resolved, see what was removed, preview at two widths and take away a sanitized static package. It claims no capability that is inherently unique to it. A desktop editor can check paths, and other tools can package files. The particular fit here is that asset checking and the check on the files in the download sit in the same local workflow, with no installation and no uploading step. Choose a desktop code editor for unrestricted source work, an installable visual editor for repeated visual design, or this workspace when the delivery report and checked static download matter as much as the text edit. None of these approaches turns a local page into a working server application, and none is the right answer if all you possess is a web address or screenshot.",
+      "items": [
+        {
+          "title": "Desktop code editor",
+          "body": "Best for unrestricted source editing, complex changes and maintainers who already have a preferred local workflow. You bring your own preview and verification process."
+        },
+        {
+          "title": "Installable visual editor",
+          "body": "Best for ongoing visual construction and component-based design. It suits people willing to install and learn a fuller application."
+        },
+        {
+          "title": "No-install browser workspace",
+          "body": "Best for one authorized page when missing-asset reporting, explicit removal lists, two-width preview and a checked static download belong in one pass."
+        }
+      ]
+    },
+    {
+      "id": "workshop-sample",
+      "title": "Start with the print workshop sample",
+      "body": "Open the worked print workshop example in or directly below the workspace and run it unchanged. It contains a missing image and a form on purpose. That is not a broken demo: it lets you see a real report before touching your own files. Read the missing-resource entry first, then look at the removal list for the form. The preview shows the sanitized page rather than pretending those features still work. This gives you two different kinds of result in one run. One is a resource diagnosis: something referenced by the page is not available among the selected local files. The other is a processing decision: interactive markup is intentionally absent from the static output. Keep those categories distinct while you work. A missing image is something you may be able to supply from the authorized source folder. A removed form is not a missing file, and adding another HTML file will not bring form submission back.",
+      "items": [
+        {
+          "title": "Run before editing",
+          "body": "Leave the sample text unchanged for the first pass. Note the missing image entry, the form in the removal list, the matched assets and the current preview."
+        },
+        {
+          "title": "Read the report as actions",
+          "body": "Treat a missing relative path as a prompt to find or correct a local file. Treat a removal entry as documentation of what the static export deliberately excludes."
+        }
+      ]
+    },
+    {
+      "id": "verified-edit",
+      "title": "Make one edit and run it again",
+      "body": "In the worked example, change the sample's one line of editable text and run the workspace again. Do not judge the change from memory or from the previous preview. The new report and preview are generated with the current files and edit, so the revised wording appears in the rendered page and the downloadable content is rebuilt from that state. Keep structural expectations to the documented behavior: static content and the retained layout stay editable. Scripts, forms and navigation are removed rather than edited. If you were hoping to rename a navigation link, wire up a button, or repair a form's fields, this is the wrong step for that job. You can change eligible text in the static content, but you cannot use the editor to preserve interactive behavior that the sanitizer removes. This boundary is why a second run is more informative than simply editing HTML by hand and assuming the preview kept everything. Your edit is one part of the input; sanitizing, asset resolution, preview generation and packaging are the rest. Running again verifies their combined result. If your change did not appear, confirm that you edited the active sample line and ran the pass again, rather than looking at a stale browser view.",
+      "items": [
+        {
+          "title": "What you can verify",
+          "body": "The changed line appears in the updated preview and belongs to the content from which the next export is built. Retained static layout remains available for editing."
+        },
+        {
+          "title": "What not to expect",
+          "body": "Do not expect an edited script, a working form or retained navigation. Their absence from the output is intentional, and the removal report documents that boundary."
+        }
+      ]
+    },
+    {
+      "id": "asset-mapping",
+      "title": "Map assets by local relative path",
+      "body": "The asset report resolves references using local relative paths. Matched, missing, conflicting and removed resources are listed separately so that different problems do not blur together. A matched resource resolved to a selected local file. A missing resource points to a path for which the selected input supplied no match. A conflict means the path information does not identify one unambiguous resource. A removed resource belongs to content excluded by the sanitizing rules. Same-named files are never guessed: if two files share a name, the tool does not pick one because it looks convenient. Now perform the recovery step in the sample. Supply the missing image from the sample materials, making sure its local relative location corresponds to the reference, then drop it back into the folder with the rest of the sample and select the folder again or re-run with the corrected file set. Watch the report change. The former missing entry should be resolved into the appropriate result category, while unrelated entries do not need to move. If the report instead shows a conflict, check which files you selected and where each sits relative to the HTML document. If it remains missing, compare the spelling and relative path in the reference with the actual location of the image. Do not respond by downloading a lookalike from the web or choosing a same-named file from another folder; the report is useful precisely because it refuses that guess. This is also the recovery procedure to use on an authorized project: change the file set or path layout, reselect, and run again rather than editing the report's conclusion by hand.",
+      "items": [
+        {
+          "title": "Matched",
+          "body": "The relative reference resolved to a selected local resource. It is eligible to be carried into the static result under the tool's processing rules."
+        },
+        {
+          "title": "Missing",
+          "body": "The page refers to a local relative path that your selected files did not provide. Supply the authorized original at the referenced location or correct the local reference, then run again."
+        },
+        {
+          "title": "Conflicting",
+          "body": "The selection does not provide an unambiguous resolution. Check duplicate names, folder placement and the exact relative reference instead of choosing arbitrarily."
+        },
+        {
+          "title": "Removed",
+          "body": "A resource associated with excluded content is documented separately from ordinary missing files. Adding files will not restore removed behavior."
+        }
+      ]
+    },
+    {
+      "id": "preview-export",
+      "title": "Preview both widths and check the actual download",
+      "body": "After the report looks right, inspect the sanitized result at desktop and mobile widths. Use the desktop view to check the retained composition, image placement and line lengths, and the mobile view to see whether the same static content remains readable and ordered sensibly in a narrow layout. These previews are views of the sanitized result, not proof by themselves that the files on your disk match what you saw. The export is a static HTML/CSS ZIP, including the local image resources that belong to the result. Before download, the actual files being packaged are checked. That distinction matters: a preview can look acceptable while a packaging problem or a newly introduced reference still needs attention. If the check does not pass, download is not released; return to the report, correct the input or edit, and run the process again. Any new edit invalidates the previous check. Changing text after a pass therefore requires another run and another check before you export. Once downloaded, unzip the package into a fresh folder and open the HTML independently to confirm that it works as a static page with its packaged relative resources. This final habit checks the artifact you will hand to a colleague, not merely the state of the workspace.",
+      "items": [
+        {
+          "title": "Preview check",
+          "body": "Compare desktop and mobile widths for retained content and layout, while remembering that scripts, forms, navigation and external behavior are not part of the result."
+        },
+        {
+          "title": "Download check",
+          "body": "The ZIP's actual files are checked before download is allowed. Re-run after every new edit, then unpack and open the exported HTML independently."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits of the offline editor",
+      "body": "The preview runs in a no-script sandbox under a restrictive content security policy. Scripts, external requests, navigation and remote URL fetching are blocked. Nothing is uploaded: the files you select are processed on your device, and the workspace does not fetch missing resources from remote hosts to make the preview look complete. Server features such as forms and logins do not come across. Their submission targets, sessions, databases and server-side validation are not present in a static export, so retaining their appearance would be misleading. The same boundary applies to checkout controls, tracking code, dynamic embeds and behavior that depends on a remote service. This is also not a general source-code editor, a whole-site migration tool, or a way to rebuild a page from a URL or screenshot. Complex layouts may need attention after sanitizing, and a mobile preview does not replace testing with the recipient's browser. Use the workspace for one authorized static page when a clear resource report and a clean downloadable result are more valuable than preserving interactive behavior. If the job depends on those features, keep them in their proper server environment rather than trying to force them through a static export.",
+      "items": [
+        {
+          "title": "Troubleshooting: the report does not change",
+          "body": "Confirm that you reselected the corrected folder or file set and ran the pass again. Editing a disk file outside the browser does not automatically replace the files already selected in the workspace."
+        },
+        {
+          "title": "Troubleshooting: the export is unavailable",
+          "body": "Treat it as a blocked delivery check, not a browser download fault. Read the current report, resolve the cause, and run again after your changes so fresh actual files can be checked."
+        },
+        {
+          "title": "Troubleshooting: an image is missing in the independent open",
+          "body": "Keep the exported folder structure intact. Check that you opened the HTML inside the unpacked package and that the referenced image was present and matched in the run you exported."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Run the tool with the result you want to verify",
+      "body": "Use the same sequence on a real page only after the sample makes sense: select the authorized local files, read the asset and removal report, make one static edit, supply or correct missing resources by local relative path, run again, inspect desktop and mobile, and export only after the current files pass the download check. For the steps that let you confirm locally in the browser's own network tools and offline mode, use the [self-verification steps](/verify-no-upload/). The main file-based workspace also remains available on the [home page](/), but you do not need to leave this page to run the editor described above.",
+      "items": [
+        {
+          "title": "Run the editor",
+          "body": "[Run the offline editor](#workspace)"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this offline HTML editor work offline?",
+      "answer": "Yes. Once the page and workspace have loaded, processing, editing, previewing and packaging run locally, so you can disconnect and repeat the flow. If the page has not loaded its own resources yet, reconnect and load it fully first. You can verify this yourself with the [browser checks on the verification page](/verify-no-upload/)."
+    },
+    {
+      "question": "Are my HTML, CSS or image files uploaded?",
+      "answer": "No. They are read and processed in your browser on your device. The [self-verification steps](/verify-no-upload/) show how to watch network requests and run with the connection off rather than relying on this statement."
+    },
+    {
+      "question": "What does not come across into the exported page?",
+      "answer": "Scripts, forms, navigation and behavior that depends on external requests or a server are not preserved. Remote resources are not fetched to fill gaps. The removal list documents what was taken out, and the preview and ZIP represent that static result."
+    },
+    {
+      "question": "Can I edit HTML from a web address or screenshot?",
+      "answer": "No. The input is local HTML plus its local CSS and image files, and only material you own or are authorized to use. Save a permitted local copy first; this tool never accepts a URL or fetches a site."
+    },
+    {
+      "question": "Where can I run the main tool instead of the sample workflow here?",
+      "answer": "The site's main local workspace is on the [home page](/). On this page, the embedded editor above performs the offline editing and checking task directly."
+    }
+  ]
+}

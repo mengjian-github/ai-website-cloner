@@ -248,12 +248,27 @@
       "navLabel": "No-upload check",
       "lastModified": "2026-12-20",
       "canonical": "/verify-no-upload/"
+    },
+    {
+      "path": "/offline-html-editor/",
+      "contentKey": "offline-html-editor",
+      "role": "tool_adjacent",
+      "title": "Offline HTML Editor — No Upload | AI Website Cloner",
+      "description": "Edit local HTML offline in your browser, no upload: change text, map assets, spot missing files, preview desktop and mobile, export sanitized static HTML/CSS.",
+      "index": true,
+      "navLabel": "Offline HTML editor",
+      "lastModified": "2026-12-25",
+      "canonical": "/offline-html-editor/"
     }
   ],
   "nav": [
     {
       "label": "No-upload check",
       "href": "/verify-no-upload/"
+    },
+    {
+      "label": "Offline HTML editor",
+      "href": "/offline-html-editor/"
     },
     {
       "label": "Pricing",
