@@ -222,20 +222,37 @@
       "id": "troubleshooting",
       "title": "Troubleshooting",
       "body": "Blank preview, scripts that will not run, a report you cannot read: the usual causes and the shortest path through them.",
-      "items": [
-        {
-          "title": "The preview is blank",
-          "body": "Either the folder you chose had no HTML file in it, or the page paints itself with JavaScript. Check the report for a Missing index.html."
-        },
-        {
-          "title": "The page needs a server",
-          "body": "Anything that needs a server — forms, logins, payments — has to be rebuilt on your host, not migrated. The report names exactly which parts the check removed."
-        },
-        {
-          "title": "The report says Removed",
-          "body": "That is the check doing its job: a script or form that cannot run without a server is taken out rather than shipped dead."
-        }
-      ]
+      "table": {
+        "caption": "Symptom, likely cause, shortest fix",
+        "columns": [
+          "Symptom",
+          "Likely cause",
+          "Shortest fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The preview is blank",
+              "The folder had no HTML file in it, or the page paints itself with JavaScript",
+              "Check the report for a Missing index.html; if the page needs a script, save a rendered copy (below)"
+            ]
+          },
+          {
+            "cells": [
+              "Parts of the page will not work",
+              "Forms, logins and payments need a server and cannot be migrated",
+              "Rebuild them on your host; the report names exactly which parts the check removed"
+            ]
+          },
+          {
+            "cells": [
+              "The report says Removed",
+              "A script or form that cannot run without a server was taken out rather than shipped dead",
+              "Nothing to fix — the check doing its job"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "blank-causes",
@@ -260,11 +277,6 @@
       "id": "view-source",
       "title": "Confirm with the browser's “View source” whether the content is in the HTML",
       "body": "Before you change anything, check whether the words you expect are actually in the HTML you saved. This one step tells you whether you are fixing a missing file or a page that never contained the text.",
-      "steps": [
-        "Open the saved page in your browser and choose View Source (Chrome and Edge: Ctrl+U or ⌘U; Firefox: Ctrl+U).",
-        "Search the source for a phrase you know should be on the page (Ctrl+F or ⌘F).",
-        "If the phrase is there, the content is in the HTML and the blank view is a rendering or asset problem. If it is not there, the page loads its content with JavaScript and you need the next step."
-      ],
       "items": [
         {
           "title": "Step 1",
@@ -303,11 +315,6 @@
       "id": "rerun-after-fix",
       "title": "After the fix, rerun the check and preview in the tool",
       "body": "Nothing about the report is cached between runs. Once you have added the missing file or saved a rendered copy, run the tool again so the report and the preview describe the files you now have.",
-      "steps": [
-        "Choose the corrected folder in the file picker — the previous selection is replaced, not added to.",
-        "Start the check again and read the new report: lines that were Missing should clear once the file is present.",
-        "Open the preview and confirm the body is no longer blank, then download the ZIP when the report matches what you expect."
-      ],
       "items": [
         {
           "title": "Step 1",
@@ -607,11 +614,26 @@
       "title": "A reproducible example: a local folder with two interlinked pages and one shared image",
       "body": "The built-in sample is deliberately small so you can check every claim the AI website copier makes against files you can hold in your head: two pages that link to each other, one shared stylesheet, and one image the HTML asks for but the folder does not contain. Run it, then read the report against the list below — the same three lines should appear every time, which is what makes the example reproducible.",
       "steps": [
-        "Press Try a sample. The workspace loads two interlinked pages, type.css and a reference to poster.png that is not there.",
-        "Start the check. The report lists the stylesheet and the pages as mapped, poster.png as Missing, and the form on the contact page as Removed.",
-        "Open the preview and click the link from the first page to the second. It lands on the other sample page — the rewrite worked.",
-        "Rename poster.png out of the sample’s assets folder by hand, reload it, and confirm the report names exactly that file as Missing — then you have seen both the intact and the broken sample before touching your own files.",
-        "Change a line of text in the source editor and run it again: the report and the preview change with the files, nothing else does."
+        {
+          "title": "Load the sample",
+          "body": "Press Try a sample. The workspace loads two interlinked pages, type.css and a reference to poster.png that is not there."
+        },
+        {
+          "title": "Run the check",
+          "body": "Start the check. The report lists the stylesheet and the pages as mapped, poster.png as Missing, and the form on the contact page as Removed."
+        },
+        {
+          "title": "Follow the preview link",
+          "body": "Open the preview and click the link from the first page to the second. It lands on the other sample page — the rewrite worked."
+        },
+        {
+          "title": "Break one file, reload",
+          "body": "Rename poster.png out of the sample’s assets folder by hand, reload it, and confirm the report names exactly that file as Missing — then you have seen both the intact and the broken sample before touching your own files."
+        },
+        {
+          "title": "Edit a line, run again",
+          "body": "Change a line of text in the source editor and run it again: the report and the preview change with the files, nothing else does."
+        }
       ],
       "items": [
         {
@@ -762,29 +784,6 @@
           }
         ]
       },
-      "steps": [
-        "Load your folder with Choose folder, then pick the entry page in the page selector.",
-        "Run the check and read all three lists top to bottom before opening the preview.",
-        "Work through the preview's links in the same order as the report, so every line has been seen working once.",
-        "Check the anchors first: a link like services.html#pricing should land with the pricing heading in view. If the id was on a section the folder did not include, the report already flagged the page it points into.",
-        "Compare href forms side by side in the report: ./about.html, ../pages/about.html and about.html resolve through different folders, and each rewritten line shows which file it now points at.",
-        "Confirm the untouched lines are right to leave alone: mailto:, tel:, https:// addresses to other sites and empty hrefs are copied through verbatim, and the report says so instead of rewriting them.",
-        "Watch the near-misses the report catches: About.html with a capital A, about.html with a trailing space, a backslash separator from a Windows export — all look fine to the eye and break on a case-sensitive host.",
-        "When the report lists a page as unmapped, open it in the preview anyway: some unmapped pages are legal, like a 404 page or a legal page your host serves from a template, and only you can tell which.",
-        "Sort the report by path, not by type, when the folder is large: every file inside assets/ should resolve as a group, so a cluster of failures in one directory usually means the folder was uploaded one level too deep.",
-        "Check that mailto: and tel: links appear in neither the rewritten nor the missing list — they are contact actions, not files, and a rewrite engine that touches them has gone too far.",
-        "Work through your own folder the same way: [the tool above]( /#local-files) shows the same three lists for any files you choose.",
-        "The title, description, canonical, Open Graph tags, favicon links and JSON-LD blocks are copied through untouched, including any og:image reference, which is rewritten like any other asset. After migration, search consoles and social preview cards keep working without you editing the head by hand. Re-run any of this on your own folder via [the working tool](/#local-files).",
-        "Both a media=\"print\" and a media=\"screen\" stylesheet are copied and rewritten. A page that prints cleanly from the cloned folder prints the same from the server, because the print sheet follows the same relative-path rewrite as the screen one. Re-run any of this on your own folder via [the working tool](/#local-files).",
-        "Start from the entry page and follow every internal link in order, so you visit each cloned page at least once before you trust the rewrites. A path rewrite is only proven when the browser lands on the target and the address bar shows the local file you expected, not a 404 from the packaged server or a stray absolute URL that escaped the rewrite pass.",
-        "Hover each link before you click it and read the destination in the status corner: a rewritten link names a relative file inside your folder, while an unrewritten one still carries the original domain, a protocol like `https://` at the front, or a root-absolute path that only works when a web server maps it.",
-        "Check anchor fragments separately from page paths. `about.html#team` needs both halves to survive: the file rename on the left of the hash and the element id on the right. Rename a file and forget to update the fragment family, and the browser opens the right page at the top instead of the section the original author pointed at.",
-        "Open the browser console while you click through. A missing rewritten target logs a failed navigation or an `ERR_FILE_NOT_FOUND` entry with the exact path the link tried, which tells you whether the rewrite produced a name the folder does not contain or the folder lost a file the page counts on.",
-        "Test the back and forward buttons after a few hops. A folder that rewrites links but leaves redirect logic in inline script can bounce history entries, so the back button skips a page or replays a scroll jump; the exported ZIP keeps whatever behavior you see here, because the packager copies markup and scripts verbatim.",
-        "Compare link counts before and after with the report: the original page's anchor count should equal the number of rewritten anchors plus the ones the report deliberately left external, such as payment processors, comment widgets or legal documents the plan says stay hosted. Any gap means a link vanished during cloning.",
-        "Repeat the pass after every re-run. Editing a page, renaming a file or dropping an image changes the rewrite table, and yesterday's verified links say nothing about today's package; the report regenerates from the actual bytes each time, so re-read it instead of trusting memory. Open [the working tool](/#local-files) and try the step on your own folder.",
-        "Keep a short checklist beside you while you click: entry page loads, every internal link lands, fragments hold, console stays clean, history behaves, counts reconcile, report re-read. Seven lines cover the failure modes visitors actually meet after a multi-page folder ships to a static host. Open [the working tool](/#local-files) and try the step on your own folder."
-      ],
       "items": [
         {
           "title": "Step 1",
@@ -1222,27 +1221,6 @@
       "id": "zip-widths",
       "title": "After downloading the ZIP, click through links at desktop and phone widths",
       "body": "The preview inside the tool has desktop and phone switches, but the real test is the ZIP on your own machine. Extract it, open index.html in a browser, and click through the links twice: once in a full desktop window, once in a narrow one.",
-      "steps": [
-        "Extract the ZIP into an empty folder and open index.html directly — no server needed.",
-        "Click every internal link at desktop width. Each should land on its page with styles and images in place.",
-        "Narrow the window to phone width (or open the folder's pages on a phone) and click through again.",
-        "Watch for navigation that wraps badly, images that overflow, and text that becomes unreadable — those are stylesheet questions to fix before you upload.",
-        "Finally upload to your host and click through once more there; some hosts rewrite paths, and it is cheaper to catch that now than from a complaint.",
-        "Test the two widths for different failures: desktop catches broken paths and missing images, phone width catches layout problems — a fixed 960px wrapper, a wide table, a menu that pushes content off screen.",
-        "Check landscape phone too, not just portrait: a page that survives 390px portrait can still break at 844px landscape if the stylesheet assumed only two widths.",
-        "Look at tap targets while you are on the phone view: menu items and buttons closer together than about 44px are hard to hit, and this is the moment to add spacing rather than after upload.",
-        "If a page looks right at both widths but images are soft on the phone, the folder may only contain the large srcset variant; the report notes which image files were actually packaged, so you can compare.",
-        "Rotate a phone to landscape once during the click-through: a fixed-width table or a wide code block that fits portrait can overflow landscape, and the two media query ranges are not the same.",
-        "Compare the ZIP against the in-tool preview at the end; if they differ, you are looking at an older extraction, and the fix is to re-extract rather than to hunt a phantom difference.",
-        "Before you extract anything, click through the same links in the in-tool preview: [the tool above]( /#local-files) renders your checked pages at both widths.",
-        "Set the browser window to a true 320-pixel width rather than shrinking a wide window with zoom, because zoom keeps the layout engine's viewport wide and hides the exact overflow a phone meets. The tool's own preview switches between desktop and phone widths without touching zoom, so what you see there is what the packaged files render.",
-        "Watch three signals when you flip to phone width: does any element extend past the right edge and force sideways scrolling, does the navigation collapse to something a thumb can operate, and does the primary text keep a comfortable measure instead of stretching full width or squeezing under a fixed column.",
-        "Fixed pixel widths are the usual culprit. A cloned stylesheet with `width: 960px` on a container, a table that never wraps, or an image with hard dimensions in the markup will break the phone view even when the rest of the CSS adapts; the report flags inline dimensions so you can move them into a responsive rule.",
-        "Tap targets need size as well as position. Links packed into a paragraph, menu items under 44 pixels square and buttons that only respond to hover behave differently under a thumb than under a mouse; click through the phone-width preview and note every control you have to aim at twice.",
-        "Check the two widths against different content, not just the entry page. A long article page, a form-heavy contact page and a gallery grid stress different parts of the stylesheet; a template that survives the home page can still split apart on a data table three links deep in the same folder.",
-        "After the ZIP is on your desktop, open it from a second browser or a private window so cached stylesheets and service workers from the original site cannot flatter the result. The package should render identically cold, because a visitor's first load has none of your cache either. Open [the working tool](/#local-files) and try the step on your own folder.",
-        "Keep the desktop and phone checks in one habit: load, click through, resize, click through again. Two passes per package take about a minute and catch the layout regressions that file-level checks never see. Open [the working tool](/#local-files) and try the step on your own folder."
-      ],
       "items": [
         {
           "title": "Step 1",
@@ -1556,20 +1534,33 @@
       "id": "next-step",
       "title": "What happens next",
       "body": "Work through the example, read the report, and download the ZIP. When you are ready, point the tool at your own files.",
-      "items": [
-        {
-          "title": "Try the example",
-          "body": "Run the sample and read the report."
-        },
-        {
-          "title": "Read the report",
-          "body": "Note what is missing and what was removed."
-        },
-        {
-          "title": "Bring your own files",
-          "body": "Choose your folder and run it again."
-        }
-      ]
+      "table": {
+        "caption": "From the sample to your own files",
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Try the example",
+              "Run the sample and read the report"
+            ]
+          },
+          {
+            "cells": [
+              "Read the report",
+              "Note what is missing and what was removed"
+            ]
+          },
+          {
+            "cells": [
+              "Bring your own files",
+              "Choose your folder and run it again"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

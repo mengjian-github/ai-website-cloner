@@ -10,9 +10,15 @@ footer{background:var(--text);color:white}.footLinks,.footLinks>div{display:flex
 .migration .ss-drop:is(:hover,[data-over],:focus-within){background:#ffdeea;border-color:var(--text)}.ss-drop svg{color:var(--accent)}.ss-drop strong{font-size:clamp(18px,2vw,26px)}
 .migration .loaded .ss-drop{min-height:0;flex-direction:row;flex-wrap:wrap;padding:10px;gap:12px}.loaded .ss-drop strong{font-size:16px}
 .migration :is(.ss-file,.ss-primary,.download),.switches button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;border-radius:8px;padding:12px 24px;background:var(--accent);color:white;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .15s,transform .14s}
-/* Uniform vertical rhythm: every section's top room comes from one token,
-   never doubled after the hero or a tool frame (QA route-1 A2/A5). */
-.ss-hero + .ss-section, .ss-tool + .ss-section{margin-block-start:0;padding-block-start:0}
+/* One vertical rhythm: every section opens with the same room above its
+   heading — after the hero or the tool as much as after another section —
+   so no heading sits flush against a background change (QA route-1 A6/A7). */
+.ss-hero + .ss-section, .ss-tool + .ss-section{margin-block-start:0}
+main .ss-section{padding-block-start:var(--ss-section)}
+/* One measure for reading text and one for headings across the page:
+   points bodies and section heads join the same 80ch column as prose. */
+main .ss-section .ss-head{max-inline-size:var(--ss-measure)}
+main .ss-section .ss-point > p{max-inline-size:var(--ss-measure)}
 /* Not-ready run button steps back; the dropzone is the available action (QA route-1 A3). */
 .migration .ss-primary[aria-disabled="true"], .migration .ss-primary:disabled{
   background:none;border:none;box-shadow:none;color:var(--text);font-weight:600;opacity:.62;
