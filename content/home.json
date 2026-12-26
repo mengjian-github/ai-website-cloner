@@ -1,283 +1,1643 @@
 {
- "title": "AI Website Cloner — Free Local HTML Migration",
- "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
- "h1": "AI Website Cloner — Local HTML Files Only",
- "hint": "Runs in this browser — your files are never uploaded.",
- "heroText": "AI Website Cloner works only with local HTML files and assets you own or are authorized to use. Free covers the complete single-page workflow without an account, payment or monthly quota.",
- "ctas": [
-  {
-   "label": "Choose local files",
-   "href": "/#local-files",
-   "primary": true
-  },
-  {
-   "label": "Try a sample",
-   "href": "/#sample",
-   "primary": false
+  "title": "AI Website Cloner — Free Local HTML Migration",
+  "description": "AI Website Cloner reorganizes authorized local HTML, CSS and images. Preview the static result and download a checked ZIP free, without an account.",
+  "h1": "AI Website Cloner — Local HTML Files Only",
+  "hint": "Runs in this browser — your files are never uploaded.",
+  "heroText": "AI Website Cloner works only with local HTML files and assets you own or are authorized to use. Free covers the complete single-page workflow without an account, payment or monthly quota.",
+  "ctas": [
+    {
+      "label": "Choose local files",
+      "href": "/#local-files",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From files to ZIP",
+      "body": "Try the print workshop sample first. It has a missing image and a form, so you can see how the report distinguishes a file you can supply from a feature you need to rebuild.",
+      "table": {
+        "caption": "What each step checks",
+        "columns": [
+          "Step",
+          "What you do",
+          "What the tool checks"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1. Select files",
+              "Choose local HTML, CSS and images or one folder in the picker.",
+              "Paths, types and sizes of authorized files."
+            ]
+          },
+          {
+            "cells": [
+              "2. Start",
+              "Press one button in this tab.",
+              "Nothing is uploaded; the work runs in this browser."
+            ]
+          },
+          {
+            "cells": [
+              "3. Preview and download",
+              "Compare the result, then export a checked ZIP.",
+              "Links, assets, scripts and the files the ZIP contains."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-stays-static",
+      "title": "What stays static",
+      "body": "A cloned page is static: HTML, CSS and images. Forms, logins and any server work do not come across. Decide what the page must still do, then rebuild only that part on your host.",
+      "items": [
+        {
+          "title": "What comes across",
+          "body": "Markup, stylesheets, images, fonts referenced by the page and the links between them."
+        },
+        {
+          "title": "What does not",
+          "body": "Forms, logins, sign-ups, checkout, database reads and anything that needs a server."
+        },
+        {
+          "title": "What you rebuild",
+          "body": "Keep the content and the look; rebuild only the parts that must run, on the host you already use."
+        }
+      ]
+    },
+    {
+      "id": "missing-poster",
+      "title": "Before you hand it over: what the check already caught",
+      "body": "The sample has a form and a missing image on purpose. The report names both, so you know what to supply or rebuild before you hand the page to a client.",
+      "table": {
+        "caption": "What the sample report catches",
+        "columns": [
+          "Report line",
+          "What it means",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Missing: images/cover.png",
+              "The HTML references a file that was not in the folder you chose.",
+              "Add the file to the folder, or accept that the image is gone."
+            ]
+          },
+          {
+            "cells": [
+              "Removed: form",
+              "The form cannot run without a server, so the check flags it instead of shipping a dead control.",
+              "Rebuild the form on your host, or drop it."
+            ]
+          },
+          {
+            "cells": [
+              "Links: kept, rewritten",
+              "Relative links between your files are kept and rewritten for the ZIP layout.",
+              "Open the preview and click through the pages you care about."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixed-poster",
+      "title": "After the fix: run it again",
+      "body": "Drop the missing image back into the folder, change the sample's one line of text, and run it again. The report changes with the files, so you can show a client exactly what was fixed.",
+      "table": {
+        "caption": "The same check after a fix",
+        "columns": [
+          "Before",
+          "After you fix it",
+          "How to verify"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Missing: images/cover.png",
+              "No missing file; the report lists the image under assets.",
+              "The preview shows the image in place."
+            ]
+          },
+          {
+            "cells": [
+              "Removed: form",
+              "The form is either rebuilt on your host or absent by choice.",
+              "The page no longer shows a control that cannot run."
+            ]
+          },
+          {
+            "cells": [
+              "Report needs a second look",
+              "The report matches the files you just chose.",
+              "Download the ZIP and open it locally."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-static",
+      "title": "Why static, and what that means for your host",
+      "body": "Static files need no build step and no server-side runtime: any host that serves files will run them.",
+      "items": [
+        {
+          "title": "Any file host works",
+          "body": "The ZIP extracts to plain HTML, CSS and images. Upload it to the host you already use."
+        },
+        {
+          "title": "No build step",
+          "body": "There is nothing to compile, install or keep updated on the server."
+        },
+        {
+          "title": "Server features are yours to rebuild",
+          "body": "Keep the content and the design; rebuild only what must run, on the host you already use."
+        }
+      ]
+    },
+    {
+      "id": "your-local-files",
+      "title": "Your local files",
+      "body": "Everything in this section runs in your browser.",
+      "items": [
+        {
+          "title": "Choose local files",
+          "body": "Pick HTML, CSS and images, or a folder."
+        },
+        {
+          "title": "Check what is missing",
+          "body": "The tool lists what the page needs."
+        },
+        {
+          "title": "Download the ZIP",
+          "body": "Get the fixed files, ready to upload."
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "title": "Missing and removed",
+      "body": "Two words in the report mean two different things. Read them before you hand the page over.",
+      "table": {
+        "caption": "Reading the report",
+        "columns": [
+          "Word",
+          "What it means",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Missing",
+              "The HTML points at a file that was not in the folder you chose.",
+              "Supply the file, or accept that the reference stays broken."
+            ]
+          },
+          {
+            "cells": [
+              "Removed",
+              "The check took something out on purpose — usually a script or a form that cannot run without a server.",
+              "Rebuild that part on your host, or drop it."
+            ]
+          },
+          {
+            "cells": [
+              "Kept",
+              "The file was found and carried into the ZIP.",
+              "Nothing to do; open the preview and look."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "body": "Blank preview, scripts that will not run, a report you cannot read: the usual causes and the shortest path through them.",
+      "items": [
+        {
+          "title": "The preview is blank",
+          "body": "Either the folder you chose had no HTML file in it, or the page paints itself with JavaScript. Check the report for a Missing index.html."
+        },
+        {
+          "title": "The page needs a server",
+          "body": "Anything that needs a server — forms, logins, payments — has to be rebuilt on your host, not migrated. The report names exactly which parts the check removed."
+        },
+        {
+          "title": "The report says Removed",
+          "body": "That is the check doing its job: a script or form that cannot run without a server is taken out rather than shipped dead."
+        }
+      ]
+    },
+    {
+      "id": "blank-causes",
+      "title": "The most common causes of a blank body",
+      "body": "When the preview or the exported page shows an empty body, one of these three causes explains it almost every time. Work through them in order before you suspect the tool.",
+      "items": [
+        {
+          "title": "No HTML file was in the folder",
+          "body": "The tool reads the files you give it. If the folder held only CSS, images or a subfolder, there is no document to render. The report names the file it could not find."
+        },
+        {
+          "title": "The page paints itself with JavaScript",
+          "body": "Some sites keep no text in the HTML: a script fetches the content and writes it into the page after load. A static copy of that HTML is legitimately empty until the script runs, and a static host will not run it."
+        },
+        {
+          "title": "The body is nested behind a script",
+          "body": "Content that exists but sits inside an element a script creates or moves can look blank in the saved file. Open the source to see whether the words are there at all."
+        }
+      ]
+    },
+    {
+      "id": "view-source",
+      "title": "Confirm with the browser's “View source” whether the content is in the HTML",
+      "body": "Before you change anything, check whether the words you expect are actually in the HTML you saved. This one step tells you whether you are fixing a missing file or a page that never contained the text.",
+      "steps": [
+        "Open the saved page in your browser and choose View Source (Chrome and Edge: Ctrl+U or ⌘U; Firefox: Ctrl+U).",
+        "Search the source for a phrase you know should be on the page (Ctrl+F or ⌘F).",
+        "If the phrase is there, the content is in the HTML and the blank view is a rendering or asset problem. If it is not there, the page loads its content with JavaScript and you need the next step."
+      ],
+      "items": [
+        {
+          "title": "Step 1",
+          "body": "Open the saved page in your browser and choose View Source (Chrome and Edge: Ctrl+U or ⌘U; Firefox: Ctrl+U)."
+        },
+        {
+          "title": "Step 2",
+          "body": "Search the source for a phrase you know should be on the page (Ctrl+F or ⌘F)."
+        },
+        {
+          "title": "Step 3",
+          "body": "If the phrase is there, the content is in the HTML and the blank view is a rendering or asset problem. If it is not there, the page loads its content with JavaScript and you need the next step."
+        }
+      ]
+    },
+    {
+      "id": "scripted-local-copy",
+      "title": "Script-rendered pages: get a local copy that already contains the content",
+      "body": "A page that fills itself with JavaScript will always look empty as plain HTML. The fix is to capture it after it has rendered, so the text is in the file you hand to the tool.",
+      "items": [
+        {
+          "title": "Save after the page has painted",
+          "body": "Let the page finish loading in your browser, then use Save Page As and choose “Webpage, complete”. The saved HTML now contains the rendered text."
+        },
+        {
+          "title": "Or copy the rendered HTML",
+          "body": "With the page open, use your browser's developer tools to copy the outer HTML of the document and paste it into a new .html file. What you see is what gets saved."
+        },
+        {
+          "title": "Then run the tool on that copy",
+          "body": "Point the tool at the saved files. The check, the preview and the ZIP all work on this local copy, exactly as they do on any other folder you own."
+        }
+      ]
+    },
+    {
+      "id": "rerun-after-fix",
+      "title": "After the fix, rerun the check and preview in the tool",
+      "body": "Nothing about the report is cached between runs. Once you have added the missing file or saved a rendered copy, run the tool again so the report and the preview describe the files you now have.",
+      "steps": [
+        "Choose the corrected folder in the file picker — the previous selection is replaced, not added to.",
+        "Start the check again and read the new report: lines that were Missing should clear once the file is present.",
+        "Open the preview and confirm the body is no longer blank, then download the ZIP when the report matches what you expect."
+      ],
+      "items": [
+        {
+          "title": "Step 1",
+          "body": "Choose the corrected folder in the file picker — the previous selection is replaced, not added to."
+        },
+        {
+          "title": "Start the check again and read the new report",
+          "body": "lines that were Missing should clear once the file is present."
+        },
+        {
+          "title": "Step 3",
+          "body": "Open the preview and confirm the body is no longer blank, then download the ZIP when the report matches what you expect."
+        }
+      ]
+    },
+    {
+      "id": "missing-removed-reading",
+      "title": "How to read Missing and Removed in the asset report",
+      "body": "The report uses two words for two different situations. Reading them correctly saves you from chasing a problem that is not there.",
+      "table": {
+        "caption": "Reading Missing and Removed",
+        "columns": [
+          "Report line",
+          "What it means",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Missing",
+              "The HTML references a file that was not among the files you chose — a real gap between the page and your folder.",
+              "Add the file to the folder and rerun, or accept that the reference stays broken."
+            ]
+          },
+          {
+            "cells": [
+              "Removed",
+              "The check deliberately dropped something that cannot run without a server — usually a script or a form.",
+              "Rebuild that part on your host, or leave it out on purpose."
+            ]
+          },
+          {
+            "cells": [
+              "Neither line appears",
+              "Every referenced file was found and nothing needed to be dropped.",
+              "Open the preview and look it over; the ZIP is ready to download."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "limits",
+      "title": "Limits",
+      "body": "The tool runs in this browser and works only on the local files you choose — no URL crawling and no server upload. Every page is copied one at a time.",
+      "items": [
+        {
+          "title": "Local files only",
+          "body": "It reads the HTML, CSS and images you already hold; it never visits a web address or crawls a site for you."
+        },
+        {
+          "title": "One page at a time",
+          "body": "The complete single-page workflow runs on one page per run. Larger batches are coming later, as Batch and Studio."
+        },
+        {
+          "title": "Nothing leaves your device",
+          "body": "The whole run happens in one pass over the files you chose: nothing is queued on a server, and closing the tab leaves no copy behind."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Before you hand it over",
+      "body": "Open the preview, click the links, look at the images. The check is a starting point; your eyes are the last one.",
+      "items": [
+        {
+          "title": "Click through the preview",
+          "body": "Every internal link should land on a page in the ZIP."
+        },
+        {
+          "title": "Look at every image",
+          "body": "Missing files show up as broken images in the preview."
+        },
+        {
+          "title": "Read the report once more",
+          "body": "Anything still listed as Missing or Removed is a decision you have not made yet."
+        }
+      ]
+    },
+    {
+      "id": "multi-page-folder",
+      "title": "First see the result: what a multi-page folder takes with it and what it cannot",
+      "body": "Point the AI website cloner at a small folder — say index.html, about.html, one shared stylesheet and two images — and the result shows the split every migration lives with. The pages, the links between them and the shared assets come across; anything that needed a server does not. Nothing is uploaded while you look at it: the whole check runs in this tab, so you can judge the result before you commit to it.",
+      "table": {
+        "caption": "What a multi-page folder takes with it",
+        "columns": [
+          "Part of the folder",
+          "In the ZIP",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The HTML pages",
+              "Carried, one entry per page in the tool",
+              "The markup and the words are the point of the copy."
+            ]
+          },
+          {
+            "cells": [
+              "Relative links between the pages",
+              "Kept and rewritten to the ZIP layout",
+              "about.html must still open from index.html after extraction."
+            ]
+          },
+          {
+            "cells": [
+              "Shared stylesheet and images",
+              "Carried and listed in the report",
+              "One stylesheet keeps every page in the same look."
+            ]
+          },
+          {
+            "cells": [
+              "Forms, logins and scripts that call a server",
+              "Removed and named in the report",
+              "A static host cannot answer a form post or a sign-in."
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "What you get to see first",
+          "body": "The preview renders the checked pages before any download, so the AI clone website result is on screen, not promised in a changelog."
+        },
+        {
+          "title": "What stays your decision",
+          "body": "The report tells you what was removed; whether to rebuild a form or drop it is a decision about your site, not a setting in the tool."
+        },
+        {
+          "title": "Shared files travel once, not per page",
+          "body": "A folder that uses one assets/style.css across five pages keeps a single copy in the ZIP. The AI website cloner maps each reference — link rel=stylesheet, img src, CSS url() — to the file it resolves to, so the exported folder keeps the same one-file-many-pages shape you started with. Upload costs stay low because nothing is duplicated per page. Confirm the shape in the ZIP listing before you upload, then [run the check again](/#local-files)."
+        },
+        {
+          "title": "Absolute references to the same host are rewritten",
+          "body": "A reference like /assets/logo.png works on one host only: it means \"from the root\". The report flags each absolute path it had to rewrite to the folder-relative form (assets/logo.png) so the extracted ZIP works from any directory on any host. References to a different host are never rewritten — those are reported, and you decide whether that host is yours to keep pointing at."
+        },
+        {
+          "title": "What a folder can never take with it",
+          "body": "Server-side includes, template engines, per-user content and anything assembled at request time do not exist in a static copy. Neither do redirects configured in the origin server, caching rules, or a CDN. The exported pages carry the final HTML the browser would receive; if your source site builds pages from a database, the copy freezes whatever the local snapshot contained."
+        },
+        {
+          "title": "Query strings and fragments in links",
+          "body": "An internal link like pricing.html?src=nav keeps its query string intact: the file name resolves, the parameters survive untouched. Fragment-only links (#top, #section-2) stay as they are and jump within the same exported page. Broken cases — a fragment no element on the target page defines — appear in the report so you can fix the anchor before upload."
+        },
+        {
+          "title": "Nested folders and deep relative paths",
+          "body": "pages/blog/post.html referencing ../../assets/style.css is followed exactly: two levels up, then into assets. Depth is not a limit, but every step must exist inside the folder you chose. A path that climbs above the folder root has nowhere to go and is reported Missing rather than guessed at. Keep the whole site in one folder for the cleanest pass."
+        },
+        {
+          "title": "Case sensitivity bites Windows folders",
+          "body": "On Windows and macOS the file system folds Case.PNG and case.png together; most Linux hosts do not. The check compares every reference against the actual file names character by character, so a mismatch your own machine hides is reported before it becomes a 404 on the host. Rename to lowercase folder-wide once, re-run, and the lines clear."
+        },
+        {
+          "title": "Character encoding and file names",
+          "body": "The exported HTML keeps the meta charset the page declares; the check warns when a page declares one encoding but its bytes are another, which is how umlauts and emoji turn into question marks on the host. File names with spaces or non-ASCII characters work in the ZIP but are flagged, because some hosts and CDNs mangle them — rename before upload if you see the warning."
+        },
+        {
+          "title": "Canonical tags, robots and sitemaps are copied as text",
+          "body": "A canonical link pointing at the old address is copied verbatim and flagged in the report: leave it and search engines may keep crediting the old location. robots.txt and sitemap.xml, if present in the folder, are packaged unchanged. Editing them for the new location is a find-and-replace you do in your editor — the report simply makes sure you know they came along."
+        },
+        {
+          "title": "Fonts and media referenced from CSS",
+          "body": "A @font-face rule or a CSS background-image points at files the HTML never mentions, so an HTML-only scan misses them. The check reads your stylesheets too and follows every url() it finds, one level deep and then further through imported sheets. That is how woff2 files and hero backgrounds end up reported, packaged and previewable instead of silently absent. See the split yourself in [open the working tool](/#local-files)."
+        },
+        [
+          "Case-sensitivity and near-duplicate names",
+          "A folder exported from macOS or Windows often holds both Contact.html and contact.html after earlier edits, or contact.html and contact-1.html from a duplicate save. On your own computer both open fine; on a Linux host only one of each pair survives the upload and the other link breaks. The tool lists every file name it mapped, so you can spot the near-duplicates and delete the stale ones before export."
+        ],
+        [
+          "Fragments and the ids they depend on",
+          "A link such as index.html#faq only works if the target page really contains id=\"faq\" somewhere. The tool reads both ends of that contract: it maps the link, and if the fragment id does not exist in the target page as packaged, the report says so. On a two-hundred-line page this is the check you cannot do by eye, and it is exactly the kind of break that only shows up after upload when a visitor clicks it."
+        ],
+        [
+          "Pages reached only by JavaScript",
+          "If a navigation bar builds its links at runtime from a JSON file or a script, the scanner sees no <a href> in the markup and the report shows fewer pages than you expect. That does not mean the pages are gone — it means the tool cannot vouch for links it cannot see. Static anchors in the HTML are what the report and the preview can verify; runtime-built navigation is the main thing a static copy cannot inherit, and the rebuild-forms section below covers the same boundary for forms."
+        ],
+        [
+          "Folder depth and long relative paths",
+          "Deep folders produce long chains like ../../assets/img/logo.svg, and one extra folder level breaks every such path at once. The report shows each resolved path as it will exist in the ZIP, so you can read a broken chain directly instead of guessing from a 404 later. Keeping your folder structure shallow — one pages folder, one assets folder — is the single easiest way to keep a migration clean, and costs you nothing at upload time."
+        ],
+        [
+          "Duplicate images under different names",
+          "Export tools frequently save the same photograph as image.jpg, image-1.jpg and image-thumb.jpg across pages. Each copy is packaged and each reference rewritten, so nothing breaks — but the ZIP grows and future edits diverge. If the report shows several image entries with the same dimensions, point every page at one shared file before export; the shared-resource section below explains how a deliberately shared file behaves in the report."
+        ],
+        [
+          "Text encoding across the folder",
+          "Pages saved by different tools sometimes disagree about encoding: one page in UTF-8, another in a legacy single-byte encoding, so curly quotes and accented names turn into mojibake on exactly one page of the copy. The tool reads each file as UTF-8 and the preview renders what the ZIP will contain, so a page whose encoding was mislabelled shows garbled characters before you upload rather than after. Resave the offending file as UTF-8 at the source and run the check again."
+        ],
+        {
+          "title": "Deep subfolders and relative climbs",
+          "body": "A folder shaped like docs/guides/old/notes.html climbs three levels with ../../assets/style.css before it reaches the stylesheet. The check resolves each climb against the page’s own depth, so a wrong number of ../ segments is caught as a missing file rather than silently rewriting to the host root, which is the classic failure of naive copier scripts."
+        },
+        {
+          "title": "Case sensitivity mismatches",
+          "body": "macOS and Windows treat Logo.PNG and logo.png as one file; Linux hosts treat them as two. A folder prepared on a desktop can reference Assets/logo.png while the file on disk is assets/logo.png. The check compares the reference against the folder’s real filenames byte by byte and flags the mismatch before your host turns it into a broken image."
+        },
+        {
+          "title": "Query strings and hash-only links",
+          "body": "A link like download.php?v=2 points at a script, not a page in the folder, so it is listed for manual review rather than rewritten. A bare #top or #pricing anchor stays exactly as written: it targets an element on the same copied page, and rewriting it would break the scroll behaviour the original page relied on."
+        },
+        {
+          "title": "What canonical and meta tags carry over",
+          "body": "Canonical tags, hreflang alternates and meta descriptions are copied verbatim inside the HTML, but the tool does not regenerate them for the new host. If the original canonical points at the old address, search engines may keep crediting the original; decide deliberately whether to strip the tag, repoint it, or leave it while the migration is temporary."
+        },
+        {
+          "title": "Server-side includes and template fragments",
+          "body": "Files that were assembled on the server before delivery — a header pulled in by an include, a footer injected by a template engine — exist in the delivered page but not in your folder unless you exported the rendered output. The check can only map what the folder actually contains; a widget that never shipped as its own file is listed as missing so you know to export rendered HTML instead."
+        },
+        {
+          "title": "Back to the working tool",
+          "body": "Judge the split yourself: [open the working tool]( /#local-files), load a folder of yours, and read the same four rows against your own files."
+        },
+        {
+          "title": "Which markup survives untouched",
+          "body": "The cloner keeps the original tag names, attribute order and nesting depth. A <section> stays a section, a <table> stays a table, and inline SVG keeps its viewBox. Only the values inside href, src, srcset and url() move, so a page you cloned reads the same in the DOM inspector as the page you loaded. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "Attribute-level rewrite log",
+          "body": "Every rewritten attribute lands in the report with the file it came from and the value it became. When a stylesheet imports another stylesheet, that chain is followed and both files appear, so a two-level import never leaves a silent broken reference. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "Namespaces a folder actually protects",
+          "body": "Two folders both containing admin/index.html will not overwrite each other, because the cloner keeps each folder inside its own working namespace while both are loaded. The page selector lists them as admin (folder-1) and admin (folder-2), and every report row is stamped with the folder it came from, so you can compare the two copies line by line without reopening anything. That separation is what lets you audit a vendor export against your own mirror of the same site. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "Why the depth of the link graph matters",
+          "body": "A folder whose entry page links only one hop deep will produce a short report, but a folder with a magazine archive five levels deep will produce hundreds of rows, and the cloner does not truncate them. Instead it groups rows by directory, so a deep content tree stays readable: archive/2024 gets one collapsible group, archive/2025 another, and each group shows its own counts of rewritten links, loaded assets and misses. Sorting by directory also surfaces orphan directories that no page links to, which are the first thing to prune before a ZIP export. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "Relative paths decide the whole package",
+          "body": "A multi-page folder works when every reference between files is relative: `styles/main.css`, `images/logo.svg`, `about.html`. Root-absolute references (`/styles/main.css`) only resolve under a server that maps the root, so they break the folder the moment it moves. The scanner lists each root-absolute reference with the file that contains it, so you can rewrite the few offenders by hand instead of guessing which page will show a bare, unstyled layout. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Case sensitivity bites on Linux hosts",
+          "body": "Windows and macOS treat `About.html` and `about.html` as one file; the Linux host that serves your ZIP treats them as two. A folder cloned on a case-insensitive machine can hold links that resolve locally and fail once published. The report compares each link's case letter by letter against the names actually in the folder and flags any pair that only matches loosely, which is the cheapest insurance a static host cannot give you. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Entry pages that only matter on print",
+          "body": "A visitor page with print styles, a coupon sheet and a menu leaf each rewrite differently. Mark each one you keep, then check the printed preview of one of them before the folder goes into the ZIP builder, because print rules rarely survive a href rewrite untouched."
+        },
+        {
+          "title": "What a folder carries that a single page cannot",
+          "body": "Relative links between pages stay usable offline, the shared image or stylesheet is stored once instead of being copied per page, and the ZIP opens as a browsable site rather than one detached file. What it still cannot carry: server routing, sessions and anything the host did with headers."
+        },
+        {
+          "title": "Filenames the folder already uses",
+          "body": "Keep the original casing: index.html, about.html, assets/logo.svg. A cloner that renames files must rewrite every reference in the same pass, and one missed rename shows up in the report as a missing stylesheet or image."
+        },
+        {
+          "title": "Charset and newline differences",
+          "body": "A folder copied from a Windows machine can carry CRLF line endings and a UTF-8 BOM. Both are invisible in the editor but change byte-for-byte comparisons, so verify the exported page in the preview rather than trusting a diff."
+        },
+        {
+          "title": "Favicons and small chrome files",
+          "body": "A favicon link, an apple-touch icon and the tiny SVG that most folders carry in their root are ordinary assets to the cloner: they are copied, their href attributes are rewritten, and the report lists them beside the stylesheet rows instead of hiding them. If one of those files is missing, the folder still works in the browser, so the row is a note, never a failure."
+        },
+        {
+          "title": "Character sets and odd file names",
+          "body": "Folders that come out of a design tool sometimes carry names with spaces, accents or an em dash. The cloner keeps those names byte for byte and rewrites the references to match, so a page that worked locally from the original folder keeps working from the exported ZIP. Renaming by hand is the one thing that reliably breaks a pair, because the reference and the file then disagree."
+        },
+        {
+          "title": "What the folder keeps that a screenshot cannot",
+          "body": "A screenshot freezes one scroll position. The folder keeps the separate files, so the copied site still has its own stylesheet cascade, working anchors, hover states, a favicon, the viewport meta tag and the document title on every tab — the details a picture throws away."
+        },
+        {
+          "title": "Filenames the cloner never silently rewrites",
+          "body": "The duplicator preserves the exact letters of every asset name, including hyphens, dots and uppercase characters. A file named Logo-2024.SVG stays Logo-2024.SVG in the ZIP; the report flags the few characters some target hosts reject instead of renaming anything behind your back."
+        },
+        {
+          "title": "Charset declaration",
+          "body": "Each saved page carries a meta charset tag, usually utf-8. When a folder mixes encodings the report notes which pages declare one and which do not, so a browser never guesses and shows garbled characters."
+        },
+        {
+          "title": "Byte order mark",
+          "body": "A utf-8 file may begin with a byte order mark, three invisible bytes. The check sees them in the raw bytes, reports them as harmless, and keeps them so editors that expect them do not complain."
+        },
+        {
+          "title": "CRLF line endings",
+          "body": "Windows editors save CRLF line endings, Linux tools use LF. The migration keeps each file's endings untouched, so a diff against the original folder shows no whitespace noise."
+        }
+      ]
+    },
+    {
+      "id": "reproducible-example",
+      "title": "A reproducible example: a local folder with two interlinked pages and one shared image",
+      "body": "The built-in sample is deliberately small so you can check every claim the AI website copier makes against files you can hold in your head: two pages that link to each other, one shared stylesheet, and one image the HTML asks for but the folder does not contain. Run it, then read the report against the list below — the same three lines should appear every time, which is what makes the example reproducible.",
+      "steps": [
+        "Press Try a sample. The workspace loads two interlinked pages, type.css and a reference to poster.png that is not there.",
+        "Start the check. The report lists the stylesheet and the pages as mapped, poster.png as Missing, and the form on the contact page as Removed.",
+        "Open the preview and click the link from the first page to the second. It lands on the other sample page — the rewrite worked.",
+        "Rename poster.png out of the sample’s assets folder by hand, reload it, and confirm the report names exactly that file as Missing — then you have seen both the intact and the broken sample before touching your own files.",
+        "Change a line of text in the source editor and run it again: the report and the preview change with the files, nothing else does."
+      ],
+      "items": [
+        {
+          "title": "Why the missing image is on purpose",
+          "body": "A report that always says everything is fine teaches nothing. The sample's Missing line shows exactly how the tool names a file you need to supply."
+        },
+        {
+          "title": "Why the link is on purpose",
+          "body": "Link rewriting is invisible when it works and obvious when it does not. One interlinked pair is enough to prove it either way."
+        },
+        {
+          "title": "Exactly four files, deliberately",
+          "body": "The sample loads four files: index.html, about.html, assets/style.css and assets/logo.png. index.html links to about.html twice — once in the navigation, once in body text — and both pages reference the same stylesheet and the same image. Four files are few enough that you can hold the whole dependency graph in your head and check every line of the report against it by hand."
+        },
+        {
+          "title": "What the expected report says, line by line",
+          "body": "On a clean run the report names style.css as found once, logo.png as found twice (both pages), and both internal links as resolved. It lists nothing as Missing. Then the sample deliberately omits one file: add the omission yourself and the report gains a Missing line naming the exact path and the page that referenced it — that contrast is the fastest way to learn to read the report."
+        },
+        {
+          "title": "Edit the sample like it was yours",
+          "body": "The source editor works on the loaded sample the same way it works on your own folder. Change the heading on index.html, save, re-run: the preview updates and the ZIP you download carries your edit. Nothing about the sample is protected or faked — the same code path runs, which is the point of a reproducible example rather than a screenshot."
+        },
+        {
+          "title": "The stylesheet is shared, so check the cascade",
+          "body": "Because both pages use the same assets/style.css, a change to one rule appears on both preview pages at once. Use that to verify the tool resolves the shared file rather than copying it per page: rename the file in the editor, run, and watch the report name it Missing on both pages simultaneously. That behavior is exactly what a real shared stylesheet does on a real host."
+        },
+        {
+          "title": "Rebuild the sample folder by hand",
+          "body": "To convince yourself the tool adds nothing hidden, build the four files in a plain text editor, zip them, and run the tool on your own copy instead of the sample. The report should match line for line. If your hand-built folder differs, the difference is in your folder — the paths, the case of a file name, or a link with a typo — and the report will name it."
+        },
+        {
+          "title": "Reuse the sample as a regression test",
+          "body": "Once your real site is copied and uploaded, keep the sample folder. After any tool or browser update, run the sample again: the expected report lines are your baseline, and a change in the output shows up against four files instead of four hundred. It takes seconds, and it separates \"the tool changed\" from \"my site changed\". Try it now in [open the working tool](/#local-files)."
+        },
+        [
+          "What the sample folder contains",
+          "Two pages: index.html links to about.html, and about.html links back. One shared stylesheet, type.css, referenced from both pages. One image reference, poster.png, that no file in the folder provides. One small form on the second page with no handler behind it. That is the whole folder — deliberately small enough that you can verify every line of the report by opening the files in a text editor."
+        ],
+        [
+          "What the report should say, line by line",
+          "Expect: both pages mapped; type.css mapped and shared by two pages; poster.png listed as Missing with the page and line that reference it; the form listed as Removed, not rewritten; the three internal links shown with their rewritten targets. If your run of the sample shows anything else, the folder you loaded is not the sample — press the sample button again rather than guessing."
+        ],
+        [
+          "Then break it on purpose",
+          "Rename about.html to about-2.html and run the check again: the link from index.html now lands in the unmapped list with the exact href that broke. Add a second stylesheet and watch the shared-resource section grow to two entries. Every failure mode the report describes is one you can produce in the sample in seconds, which is the fastest way to learn to read it before you load real work."
+        ],
+        {
+          "title": "Reading the sample’s report line by line",
+          "body": "The sample’s report is short enough to memorise: one stylesheet mapped, two pages mapped, one image missing, one form removed. Once those four shapes are familiar, your own folder’s report — which may run to dozens of lines — reads as the same four shapes repeated, and you can triage it without documentation open."
+        },
+        {
+          "title": "Why the sample keeps the missing image",
+          "body": "A perfect sample teaches nothing. Keeping poster.png deliberately absent means the first thing you see is a realistic defect, the exact yellow marker you will meet on your own folder, and the preview’s empty image slot beside it. The gap between the report’s claim and the rendered result is the whole lesson."
+        },
+        {
+          "title": "Back to the working tool",
+          "body": "Reproduce it now: [open the tool above]( /#local-files), press Try a sample, and check the report against these four steps."
+        },
+        {
+          "title": "Case and extension nuances",
+          "body": "Paths such as /Images/Cover.PNG are matched case-sensitively against the files you selected, exactly as a Linux host would. A page that worked on Windows only because the filesystem forgave the case is flagged, which is one of the most common reasons a migrated folder looks right locally and breaks on the server. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "Anchor fragments and query strings",
+          "body": "A link like pricing.html#faq becomes its rewritten path plus the same fragment. Query strings are preserved verbatim; the tool never assumes a query means a dynamic endpoint. If an anchor points to a file you did not select, it is listed as unresolved rather than guessed. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "What the sample intentionally gets wrong",
+          "body": "The print workshop sample ships with three deliberate defects so the report has something honest to say: the shared image is referenced with a wrong casing (Cover.PNG versus images/cover.png), one internal link points at a page that was never included, and the enquiry form has no action address at all. Each defect maps to one row class in the report, so after running the sample once you can predict every row you will see, and when your own folder produces the same classes you already know what each means. Predictability is the point of a sample: it turns an unfamiliar report into a checklist you can read at speed. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "Editing the example without breaking it",
+          "body": "Because the sample is fully editable, you can introduce your own defect and watch the report react: rename the stylesheet on disk, and the two pages immediately show a miss on styles/main.css; delete the closing tag on the second page, and the parser flags the truncation before the preview even renders. This round trip — break, run, read, repair — is the fastest way to learn what each row class means, and it costs nothing because every run stays inside your browser tab. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "The shared image proves the map",
+          "body": "Both sample pages reference one `shared/banner.png`. The asset map records it once, tracks both consumers, and the report shows a single line with two referencing pages — visible proof that deduplication works and that renaming the image would break two pages, not one. Delete the image from the folder and re-run: the map's missing-file row appears with both consumers named, which is exactly the diagnosis you want on a real site with hundreds of images. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Two pages, one stylesheet, no surprises",
+          "body": "The sample carries a single `style.css` consumed by both pages, so the package demonstrates the pattern every real folder uses. Watch the report group both pages under that stylesheet, then add a second page of your own that references it and see the group grow without any configuration. When a page forgets the link tag entirely, the report marks it unstyled rather than silently packaging an inconsistent page. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Folder contents in this example",
+          "body": "two pages, index.html and workshop.html, one shared image at images/poster.png, one shared stylesheet at styles/main.css, and an interlinked pair of anchors so a click in the preview actually crosses a file boundary."
+        },
+        {
+          "title": "Where to change something real",
+          "body": "Edit the headline in workshop.html with the source editor, run the local check again, and compare the resource line counts: the image row should stay at one entry while the stylesheet row shows the edited hash, which is the quickest proof that the run reads your current files."
+        },
+        {
+          "title": "Anchor links inside one page",
+          "body": "The sample also shows a same-page anchor: the footer link jumps to an id further up the page rather than to another file. The report treats it as an internal reference, checks that the id exists in the entry page, and passes it through unchanged — no rewrite is needed when a link never leaves its own document."
+        },
+        {
+          "title": "Query strings on local references",
+          "body": "One image reference in the sample ends with a cache-busting query, the way many templates ship. The cloner reports the path without the query, matches the file on that path, and keeps the query in the rewritten attribute, so the exported page still reads the same file the original did."
+        },
+        {
+          "title": "How the sample proves the rewrite is a rewrite",
+          "body": "The second page cites styles/theme.css and images/diagram.svg. After the run, open the copied page in the editor and inspect that same element: the href now names the sibling file that actually shipped in the ZIP. Reading the delivered bytes, not the report alone, is what makes the example reproducible."
+        },
+        {
+          "title": "Why the sample deliberately includes a dotfile and a draft page",
+          "body": "notes/.editorconfig and notes/draft.html travel with the folder but neither links anywhere. The report lists them under unreferenced files, showing you which files a run keeps that no page needs — useful when you decide what a slimmer export should drop."
+        }
+      ]
+    },
+    {
+      "id": "check-link-rewrites",
+      "title": "After the folder is loaded: checking link rewrites and the resource report item by item",
+      "body": "Once your folder is loaded, the report is the piece of the AI website duplicator worth reading slowly. It has three lists — mapped, missing and removed — and each line is a file or a feature, not a summary. Check it item by item before you trust the ZIP.",
+      "table": {
+        "caption": "Item-by-item check after loading",
+        "columns": [
+          "Report item",
+          "How to verify it",
+          "What a problem looks like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A rewritten link",
+              "Click it in the preview; the target page should open.",
+              "A 404-style dead target: the linked file was not in the folder."
+            ]
+          },
+          {
+            "cells": [
+              "A mapped asset",
+              "Look for it in the preview — image visible, styling applied.",
+              "Unstyled text or a broken image: the asset path did not resolve."
+            ]
+          },
+          {
+            "cells": [
+              "A Missing line",
+              "Add the named file to the folder and run again.",
+              "The line clears only when the file is actually present."
+            ]
+          },
+          {
+            "cells": [
+              "A Removed line",
+              "Decide: rebuild it on your host or leave it out.",
+              "A control that ships dead is never the right answer."
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "Load your folder with Choose folder, then pick the entry page in the page selector.",
+        "Run the check and read all three lists top to bottom before opening the preview.",
+        "Work through the preview's links in the same order as the report, so every line has been seen working once.",
+        "Check the anchors first: a link like services.html#pricing should land with the pricing heading in view. If the id was on a section the folder did not include, the report already flagged the page it points into.",
+        "Compare href forms side by side in the report: ./about.html, ../pages/about.html and about.html resolve through different folders, and each rewritten line shows which file it now points at.",
+        "Confirm the untouched lines are right to leave alone: mailto:, tel:, https:// addresses to other sites and empty hrefs are copied through verbatim, and the report says so instead of rewriting them.",
+        "Watch the near-misses the report catches: About.html with a capital A, about.html with a trailing space, a backslash separator from a Windows export — all look fine to the eye and break on a case-sensitive host.",
+        "When the report lists a page as unmapped, open it in the preview anyway: some unmapped pages are legal, like a 404 page or a legal page your host serves from a template, and only you can tell which.",
+        "Sort the report by path, not by type, when the folder is large: every file inside assets/ should resolve as a group, so a cluster of failures in one directory usually means the folder was uploaded one level too deep.",
+        "Check that mailto: and tel: links appear in neither the rewritten nor the missing list — they are contact actions, not files, and a rewrite engine that touches them has gone too far.",
+        "Work through your own folder the same way: [the tool above]( /#local-files) shows the same three lists for any files you choose.",
+        "The title, description, canonical, Open Graph tags, favicon links and JSON-LD blocks are copied through untouched, including any og:image reference, which is rewritten like any other asset. After migration, search consoles and social preview cards keep working without you editing the head by hand. Re-run any of this on your own folder via [the working tool](/#local-files).",
+        "Both a media=\"print\" and a media=\"screen\" stylesheet are copied and rewritten. A page that prints cleanly from the cloned folder prints the same from the server, because the print sheet follows the same relative-path rewrite as the screen one. Re-run any of this on your own folder via [the working tool](/#local-files).",
+        "Start from the entry page and follow every internal link in order, so you visit each cloned page at least once before you trust the rewrites. A path rewrite is only proven when the browser lands on the target and the address bar shows the local file you expected, not a 404 from the packaged server or a stray absolute URL that escaped the rewrite pass.",
+        "Hover each link before you click it and read the destination in the status corner: a rewritten link names a relative file inside your folder, while an unrewritten one still carries the original domain, a protocol like `https://` at the front, or a root-absolute path that only works when a web server maps it.",
+        "Check anchor fragments separately from page paths. `about.html#team` needs both halves to survive: the file rename on the left of the hash and the element id on the right. Rename a file and forget to update the fragment family, and the browser opens the right page at the top instead of the section the original author pointed at.",
+        "Open the browser console while you click through. A missing rewritten target logs a failed navigation or an `ERR_FILE_NOT_FOUND` entry with the exact path the link tried, which tells you whether the rewrite produced a name the folder does not contain or the folder lost a file the page counts on.",
+        "Test the back and forward buttons after a few hops. A folder that rewrites links but leaves redirect logic in inline script can bounce history entries, so the back button skips a page or replays a scroll jump; the exported ZIP keeps whatever behavior you see here, because the packager copies markup and scripts verbatim.",
+        "Compare link counts before and after with the report: the original page's anchor count should equal the number of rewritten anchors plus the ones the report deliberately left external, such as payment processors, comment widgets or legal documents the plan says stay hosted. Any gap means a link vanished during cloning.",
+        "Repeat the pass after every re-run. Editing a page, renaming a file or dropping an image changes the rewrite table, and yesterday's verified links say nothing about today's package; the report regenerates from the actual bytes each time, so re-read it instead of trusting memory. Open [the working tool](/#local-files) and try the step on your own folder.",
+        "Keep a short checklist beside you while you click: entry page loads, every internal link lands, fragments hold, console stays clean, history behaves, counts reconcile, report re-read. Seven lines cover the failure modes visitors actually meet after a multi-page folder ships to a static host. Open [the working tool](/#local-files) and try the step on your own folder."
+      ],
+      "items": [
+        {
+          "title": "Step 1",
+          "body": "Load your folder with Choose folder, then pick the entry page in the page selector."
+        },
+        {
+          "title": "Step 2",
+          "body": "Run the check and read all three lists top to bottom before opening the preview."
+        },
+        {
+          "title": "Step 3",
+          "body": "Work through the preview's links in the same order as the report, so every line has been seen working once."
+        },
+        {
+          "title": "Check the anchors first",
+          "body": "a link like services.html#pricing should land with the pricing heading in view. If the id was on a section the folder did not include, the report already flagged the page it points into."
+        },
+        {
+          "title": "Compare href forms side by side in the report",
+          "body": "./about.html, ../pages/about.html and about.html resolve through different folders, and each rewritten line shows which file it now points at."
+        },
+        {
+          "title": "Confirm the untouched lines are right to leave alone",
+          "body": "mailto:, tel:, https:// addresses to other sites and empty hrefs are copied through verbatim, and the report says so instead of rewriting them."
+        },
+        {
+          "title": "Watch the near-misses the report catches",
+          "body": "About.html with a capital A, about.html with a trailing space, a backslash separator from a Windows export — all look fine to the eye and break on a case-sensitive host."
+        },
+        {
+          "title": "Step 8",
+          "body": "When the report lists a page as unmapped, open it in the preview anyway: some unmapped pages are legal, like a 404 page or a legal page your host serves from a template, and only you can tell which."
+        },
+        {
+          "title": "Sort the report by path, not by type, when the folder is large",
+          "body": "every file inside assets/ should resolve as a group, so a cluster of failures in one directory usually means the folder was uploaded one level too deep."
+        },
+        {
+          "title": "Check that mailto",
+          "body": "and tel: links appear in neither the rewritten nor the missing list — they are contact actions, not files, and a rewrite engine that touches them has gone too far."
+        },
+        {
+          "title": "Work through your own folder the same way",
+          "body": "[the tool above]( /#local-files) shows the same three lists for any files you choose."
+        },
+        {
+          "title": "Step 12",
+          "body": "The title, description, canonical, Open Graph tags, favicon links and JSON-LD blocks are copied through untouched, including any og:image reference, which is rewritten like any other asset. After migration, search consoles and social preview cards keep working without you editing the head by hand. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "Step 13",
+          "body": "Both a media=\"print\" and a media=\"screen\" stylesheet are copied and rewritten. A page that prints cleanly from the cloned folder prints the same from the server, because the print sheet follows the same relative-path rewrite as the screen one. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "Step 14",
+          "body": "Start from the entry page and follow every internal link in order, so you visit each cloned page at least once before you trust the rewrites. A path rewrite is only proven when the browser lands on the target and the address bar shows the local file you expected, not a 404 from the packaged server or a stray absolute URL that escaped the rewrite pass."
+        },
+        {
+          "title": "Step 15",
+          "body": "Hover each link before you click it and read the destination in the status corner: a rewritten link names a relative file inside your folder, while an unrewritten one still carries the original domain, a protocol like `https://` at the front, or a root-absolute path that only works when a web server maps it."
+        },
+        {
+          "title": "Step 16",
+          "body": "Check anchor fragments separately from page paths. `about.html#team` needs both halves to survive: the file rename on the left of the hash and the element id on the right. Rename a file and forget to update the fragment family, and the browser opens the right page at the top instead of the section the original author pointed at."
+        },
+        {
+          "title": "Step 17",
+          "body": "Open the browser console while you click through. A missing rewritten target logs a failed navigation or an `ERR_FILE_NOT_FOUND` entry with the exact path the link tried, which tells you whether the rewrite produced a name the folder does not contain or the folder lost a file the page counts on."
+        },
+        {
+          "title": "Step 18",
+          "body": "Test the back and forward buttons after a few hops. A folder that rewrites links but leaves redirect logic in inline script can bounce history entries, so the back button skips a page or replays a scroll jump; the exported ZIP keeps whatever behavior you see here, because the packager copies markup and scripts verbatim."
+        },
+        {
+          "title": "Compare link counts before and after with the report",
+          "body": "the original page's anchor count should equal the number of rewritten anchors plus the ones the report deliberately left external, such as payment processors, comment widgets or legal documents the plan says stay hosted. Any gap means a link vanished during cloning."
+        },
+        {
+          "title": "Step 20",
+          "body": "Repeat the pass after every re-run. Editing a page, renaming a file or dropping an image changes the rewrite table, and yesterday's verified links say nothing about today's package; the report regenerates from the actual bytes each time, so re-read it instead of trusting memory. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Keep a short checklist beside you while you click",
+          "body": "entry page loads, every internal link lands, fragments hold, console stays clean, history behaves, counts reconcile, report re-read. Seven lines cover the failure modes visitors actually meet after a multi-page folder ships to a static host. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Read the rows in this order",
+          "body": "First the image and stylesheet rows (counts and paths), then the internal link rows (each rewritten href against its target file), then the form and script notes. The order matters because a wrong asset row usually explains a broken link row beneath it."
+        },
+        {
+          "title": "Verification after every rewrite pass",
+          "body": "Re-run the check after any edit. A pass is only confirmed when the image count is stable, every internal href points at a file the folder actually holds, and the preview navigation lands on both pages without a 404 note."
+        },
+        {
+          "title": "Fragment links and query strings",
+          "body": "A hash-only href such as #top stays as it is; it needs no file. A query string like about.html?lang=de is stripped to the plain file name when rewritten, because a static folder has nothing to answer the query. If a page depended on the query to choose content, that behaviour has to be rebuilt as a script."
+        },
+        {
+          "title": "Absolute URLs that point back at the origin host",
+          "body": "The report lists hrefs like https://old-site.example.com/pricing separately from relative ones. An absolute link to your own new host is fine; an absolute link back at the old host will silently keep visitors on the old server, so every one of them is a rewrite candidate to confirm in the report."
+        },
+        {
+          "title": "External links stay untouched",
+          "body": "Every row whose target begins with https:// or mailto: is listed as external and left exactly as it was. Rewriting those would change where a visitor lands, which is not the job; the report shows them only so you can tell at a glance which links leave your folder and which stay inside it."
+        },
+        {
+          "title": "What a mismatch row looks like",
+          "body": "If a rewritten href points at a name the folder does not hold — a case difference, a renamed image, a file that lived outside the folder you chose — that row is marked as broken and the path of the missing file is printed beside it. Fixing it is always the same move: bring the file into the folder under the exact name the page asks for, then run the check again."
+        },
+        {
+          "title": "Anchor links inside one page",
+          "body": "A link to the pricing section of the same document, written as #pricing, needs no rewrite at all: the target lives inside the entry file. The check still lists it, so you can confirm nobody pasted a full address where a fragment belonged."
+        },
+        {
+          "title": "Query strings and mailto or tel links",
+          "body": "A navigation link carrying ?ref=launch, an email address and a phone number each survive the copy untouched. They point outside the file tree, so the resource report records them as external references rather than pretending they are assets it renamed."
+        },
+        {
+          "title": "Encoding and BOM",
+          "body": "A UTF-8 byte order mark at the very start of a saved file is stripped before parsing, so the first tag never renders as stray characters; files saved in legacy encodings are reported in the result instead of silently mis-parsed."
+        },
+        {
+          "title": "Line endings",
+          "body": "Windows CRLF and Unix LF endings are both accepted; rewritten files keep the endings they arrived with, so a diff on your copy shows only the link changes you asked for."
+        },
+        {
+          "title": "Query strings",
+          "body": "A link with a query string keeps its parameters through the rewrite: the path before the question mark is remapped, everything after it is preserved byte for byte, including sort orders and tracking-free parameters."
+        },
+        {
+          "title": "Query strings",
+          "body": "A link to page.html?utm_source=news still resolves to page.html. The rewrite strips the query from internal links, keeps the path, and reports every link whose query was dropped so nothing is silently lost."
+        },
+        {
+          "title": "Fragment anchors",
+          "body": "An anchor such as page.html#pricing must survive both the rewrite and the moved file. The check confirms every fragment target id exists in the linked page's markup before it counts the link as kept."
+        },
+        {
+          "title": "Formats the rewriter never guesses at",
+          "body": "A data URI needs no rewrite because it embeds the asset bytes inside the document itself; an SVG sprite referenced with a fragment still rewrites, while a srcset list on an img tag rewrites every candidate width it names."
+        },
+        {
+          "title": "Open the tool and confirm each format",
+          "body": "Load the folder, read the rewritten hrefs and srcs for plain links, srcset candidates and sprite fragments, then open the tool's report to see which formats were left untouched on purpose."
+        }
+      ]
+    },
+    {
+      "id": "report-left-out",
+      "title": "How the report changes when a shared stylesheet or image is deliberately left out",
+      "body": "The report is computed from the files you chose, every run, with nothing cached between runs. That makes it a precise instrument: leave one shared stylesheet out of the folder on purpose and exactly one kind of line changes.",
+      "items": [
+        {
+          "title": "Leave out the shared stylesheet",
+          "body": "Every page that references it reports it Missing, and the preview falls back to plain browser styling — same layout, no colours. Nothing else in the report moves."
+        },
+        {
+          "title": "Leave out one image",
+          "body": "Only the page that references it reports it Missing; the preview shows a broken image in that one spot. Pages that never referenced it are untouched."
+        },
+        {
+          "title": "Put the file back",
+          "body": "The Missing lines clear on the next run. Because nothing is cached, the report always describes the folder you have now, not the folder you had last time."
+        },
+        {
+          "title": "Inline styles are immune to the omission",
+          "body": "A style attribute on an element, or a <style> block inside the page, needs no file and never appears in the report. If you remove the shared stylesheet and a button still looks right, its styling came from inline CSS — which means it will also survive on the host with no dependency at all. Knowing which rules live where is what the omission test teaches."
+        },
+        {
+          "title": "A missing stylesheet changes layout, not content",
+          "body": "Every page that referenced the removed file loses its rules: the DOM and the text are untouched, but margins, grid columns, colors and font sizes collapse to browser defaults. In the preview this looks dramatic; on the report it is one Missing line per page. That pairing — one line, many visual effects — is why the report lists the referencing page and not each affected element."
+        },
+        {
+          "title": "Images fail per page, stylesheets fail per site",
+          "body": "One omitted image produces Missing lines only on the pages that reference it; one omitted stylesheet produces them on every page that links it, directly or through an @import chain. Reading the shape of the failure tells you which file to restore: scattered Missing lines mean a per-page asset, wall-to-wall lines mean something shared."
+        },
+        {
+          "title": "Preloads and srcset variants are followed too",
+          "body": "A <link rel=preload as=image> hint and each entry in a srcset list are separate references to separate files. Omit the 2x variant and the page still renders from the 1x file while the report quietly lists the missing variant — a subtler failure than a broken image, and one you would otherwise find only on a retina screen. The check treats every listed size as its own file."
+        },
+        {
+          "title": "Restore and re-run: nothing is cached",
+          "body": "Put the file back and run the check again: the Missing lines are gone, the preview heals, and the ZIP now contains the file. The report is computed from the current file set every run, so there is no stale state to distrust. That is also why the omission experiment is safe — undoing it is just adding the file back and pressing the same button in [open the working tool](/#local-files)."
+        },
+        {
+          "title": "A deliberate omission is a test, not a recommendation",
+          "body": "Leave nothing out on purpose for a real site. The omission experiment exists because a report that only ever says \"found\" teaches you nothing about how the tool behaves when something is wrong. Run it on the sample once, read the shape of the lines, and then trust the same shape when it appears on your own four-hundred-page folder."
+        },
+        [
+          "Which rules survive and which silently change",
+          "When the shared stylesheet is gone, every rule it carried disappears from all pages at once, while the inline style attributes and any per-page <style> blocks keep working unchanged. The preview makes the split visible: a heading that was styled by the shared file loses its styling, the same heading with an inline color keeps it. Reading the preview with this in mind tells you exactly how much of the design lived in the file you left out."
+        ],
+        [
+          "background-image inside the stylesheet",
+          "A stylesheet can reference images the markup never mentions — hero backgrounds, icon sprites, custom cursors. Leave the stylesheet out and those references vanish too, so an image that was only ever named in CSS shows as neither used nor missing: it simply stops existing. The report is honest about this boundary: it can verify what the pages you loaded reference, and a stylesheet you did not load carries references it cannot see."
+        ],
+        [
+          "Fallback stacks after @font-face is lost",
+          "If type.css declared @font-face rules, removing it removes the custom fonts and every page falls back to the next font in each stack. That is a real, previewable consequence — often the fastest way to see how much a shared file contributed. Keep the fallback stack in mind when you decide: a stack ending in a sensible generic family degrades gracefully, a stack ending in an exotic name may render with a default you never chose."
+        ],
+        [
+          "Recovery is one re-run away",
+          "Leaving a resource out is fully reversible. Put the file back into the folder, start the check again and the report returns to its previous state — nothing about the pages was modified in the meantime. Because every run re-reads the folder from disk, there is no cached half-state to clear and no step to undo; the report always describes the folder as it is right now."
+        ],
+        {
+          "title": "Inline style blocks behave differently",
+          "body": "A <style> block inside the HTML travels with the page, so a page whose styles are inline survives a missing stylesheet with most of its look intact — and that is exactly the trap. The report marks the missing file either way; it is your job to notice that the inline page looks fine while its siblings, which depended on the shared file, now render unstyled."
+        },
+        {
+          "title": "Fonts loaded from the stylesheet",
+          "body": "A @font-face rule lives in the CSS, so a deliberately removed stylesheet also removes the custom fonts it declared. Headings fall back to the generic serif or sans stack. If you intended only to drop one background image, seeing font fallbacks tells you the wrong file was removed and which entry to restore."
+        },
+        {
+          "title": "srcset and media variants",
+          "body": "An <img> with a srcset list references several resolutions of one picture. Removing the folder’s poster.png still leaves the smaller variants working on small screens, so the break only appears above a breakpoint. Compare the report’s image lines against the preview at both widths rather than judging from the desktop render alone."
+        },
+        {
+          "title": "Preload and prefetch hints",
+          "body": "A <link rel=preload as=image> that points at the removed file fails quietly in most browsers: the console logs a warning, the page renders, and only the loading sequence changes. The report’s missing-file line is what makes the leftover hint visible, because a hint nobody pruned after deleting the asset is the kind of drift that accumulates across a long migration."
+        },
+        {
+          "title": "Back to the working tool",
+          "body": "Try the omission test yourself in [the tool above]( /#local-files): load your folder once with the file, once without, and compare the two reports."
+        },
+        {
+          "title": "Multiple favicons and icons",
+          "body": "apple-touch-icon, mask-icon and manifest links are all recognised as assets. A manifest.json is copied and any icons inside it are rewritten too, so an installable web app keeps its icons after the move. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "What the ZIP keeps out",
+          "body": "Nothing from your machine is added: no analytics stub, no injected banner, no watermark element. The archive holds exactly the files you selected plus the rewrites, byte for byte otherwise. You can diff an unpacked copy against your originals and see only path and reference changes. Re-run any of this on your own folder via [the working tool](/#local-files)."
+        },
+        {
+          "title": "Telling deliberate from accidental",
+          "body": "A deliberate omission is one you can name in advance: you know you dropped header.css, so the single miss on header.css is expected and ignorable. An accidental omission is the miss you did not predict — a font file the report names that you had forgotten the page used. That is why the recommendation is always to leave one thing out on purpose: it calibrates your eye, so the next unplanned miss stands out immediately instead of hiding among dozens of rows. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "What the report does when two files collide",
+          "body": "If the folder contains both header.css and header.min.css and the pages reference only the minified copy, the report lists the unminified twin under unreferenced files rather than misses, because nothing points at it. That distinction matters when you are trimming a folder for export: unreferenced files are safe deletions, misses are broken references, and confusing the two either bloats your ZIP or breaks your preview. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "What the missing-file row looks like",
+          "body": "When a shared stylesheet or image is deliberately removed, the report gains a row naming the path, the number of pages that reference it and the kind of gap: stylesheet means affected pages render without styling, image means broken picture frames with alt text showing. The row is a diagnosis, not an error you must clear — you choose whether to restore the file, strip the reference or ship as-is. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "The missing-entry row",
+          "body": "A stylesheet or image the folder deliberately omits appears as a missing entry, not as a silent drop. The row names the path the page requested, so you can either supply the file and rerun, or accept the removal knowing the preview will show an unstyled page at that spot."
+        },
+        {
+          "title": "Deliberate removal vs accidental gap",
+          "body": "Remove the shared stylesheet on purpose and the report gains one missing row while the link rows stay clean. An accidental gap looks different: the link rows change too, because a missing file breaks the anchor targets that pointed at it."
+        },
+        {
+          "title": "What the shared stylesheet actually carries",
+          "body": "Open the shared CSS before deciding: it often holds print rules, focus outlines and hover states that no single page references directly. Removing it keeps the exported page looking right in the preview but breaks keyboard focus rings and printed output, which the report calls out as usability-not-copied."
+        },
+        {
+          "title": "SVG, favicons and metadata",
+          "body": "An inline SVG needs nothing; a linked assets/icon.svg is one more resource row. Favicons and meta images are easy to leave out because no visible link uses them — the report lists them under unreferenced-but-present so you can decide deliberately."
+        },
+        {
+          "title": "Print stylesheets left out on purpose",
+          "body": "Try the same folder a second time with print.css deliberately excluded. The on-screen preview looks identical, because a print stylesheet only changes what a printer receives; the report, though, gains a missing-asset row naming print.css, and the notes explain which media the stylesheet served. That is the clearest way to see the difference between a page that looks fine and a page whose packaging is complete."
+        },
+        {
+          "title": "Reading the two reports side by side",
+          "body": "Put the complete run and the deliberately broken run next to each other and the report does the teaching: identical image counts everywhere except the one row you caused, the same rewritten hrefs, and a single new missing-file line. Every difference in the report traces to exactly one deliberate change, which is the discipline you want before you trust a report on a folder you did not build yourself."
+        },
+        {
+          "title": "What the missing-stylesheet row does to specificity",
+          "body": "Drop theme.css on purpose and the pages render with browser defaults: headings shrink, the grid collapses to one column, the button loses its background. The report cannot measure the visual loss, but it names the selector file, its byte size and the two documents that requested it, which is the exact evidence you need."
+        },
+        {
+          "title": "Shared image missing versus shared stylesheet missing",
+          "body": "An absent logo leaves one broken-image marker per page; an absent stylesheet changes hundreds of declarations at once. The report separates the two because the fixes differ — re-copy one binary file versus re-run the whole folder with the stylesheet included this time."
+        },
+        {
+          "title": "Print stylesheet",
+          "body": "A deliberately excluded print stylesheet is listed with the selectors it would have served; the printed preview section tells you which headings lose their page-break rules, so a missing print sheet is a conscious choice, not a surprise at the printer."
+        },
+        {
+          "title": "Favicon paths",
+          "body": "A dropped favicon leaves a manifest entry pointing at a path the folder no longer holds; the report item names the exact link tag and shows the browser console warning you would otherwise meet on the target host."
+        },
+        {
+          "title": "Print stylesheet",
+          "body": "A shared stylesheet may carry a print media block used by no screen. When it is left out on purpose the report still names it under print CSS, so a client who prints the page knows why the layout is not reproduced."
+        },
+        {
+          "title": "Viewport meta",
+          "body": "Each saved page needs its viewport meta tag for phone widths. If it was missing the report flags it before the ZIP download, because without it the mobile preview cannot be judged fairly."
+        },
+        {
+          "title": "Case: a print stylesheet is dropped",
+          "body": "If the source folder carries a print.css that only media=\"print\" links load, the report lists it as Unused on screen. Decide before download: keep it so the target page stays printable, or leave it out and accept that Ctrl+P falls back to the screen rules. The verifier prints the decision next to the file entry so the gap is deliberate, not accidental."
+        },
+        {
+          "title": "Case: a favicon path that 404s",
+          "body": "A link rel=\"icon\" pointing at favicon-v2.ico the folder never shipped stays in the rewritten head. The resource report marks it Requested but missing and the verifier confirms the browser tab falls back to the default glyph. Shipping the real file closes the entry; leaving it is safe but noted."
+        }
+      ]
+    },
+    {
+      "id": "rebuild-forms",
+      "title": "Why forms and login entries must be rebuilt on the target host",
+      "body": "A form does three things a static copy cannot do: it collects input in the browser, sends it somewhere with a POST, and waits for a server to answer. A login goes further — it checks a password against a database and sets a session. When you use an AI website cloner on your own files, none of that behaviour lives in the HTML, so the check removes the dead control instead of shipping one that silently fails, and the report names it under Removed.",
+      "items": [
+        {
+          "title": "Keep the markup, move the wiring",
+          "body": "Rebuild the form on your host with the backend you already use — a form service, your own endpoint, your auth provider. The visual result in the ZIP is your starting layout, not the working feature."
+        },
+        {
+          "title": "Test the rebuilt part against the same files",
+          "body": "Open the extracted ZIP, point the rebuilt form at your endpoint, and submit once. The migrated page and the rebuilt feature should now behave as one page."
+        },
+        {
+          "title": "Logins are never copied",
+          "body": "No account system migrates as files. Wire the sign-in entry to your provider on the target host; the AI clone website result gives you the page it lives on."
+        },
+        {
+          "title": "What the export keeps of a form",
+          "body": "The markup survives: the <form> element, its fields, labels, placeholder text and layout. What is dropped is everything that required a server — the action target, hidden CSRF fields, and any script that submitted the form. The report lists each removed piece under Removed so a rebuilt form can be checked field by field against the original names."
+        },
+        {
+          "title": "Field names are your contract",
+          "body": "Rebuild the form with the same name attributes the original used (email, message, _replyto or whatever your backend expects). The extracted ZIP is the reference: open it in your editor, copy the field names exactly, and point the action at your own endpoint. Mismatched names are the number-one reason a rebuilt form delivers empty submissions."
+        },
+        {
+          "title": "Success and error states are yours to rebuild",
+          "body": "The original page probably showed a thank-you block or inline errors from script that no longer runs. Decide where your rebuilt form sends people on success — a dedicated thanks.html in the same folder works well with a static host — and style the error case at least as clearly. Test both paths by submitting deliberately bad input before you announce the form works."
+        },
+        {
+          "title": "Spam protection has to be re-added",
+          "body": "Honeypot fields, captchas and rate limits all lived on the server or in script that the static copy drops. Whatever protection your original form had, re-create it on your host: most form backends offer a built-in spam filter or a simple honeypot field. Without it, a working rebuilt form becomes a spam magnet within days of upload."
+        },
+        {
+          "title": "Login entries are an interface, not a page",
+          "body": "A sign-in form cannot be copied because the credential check, the session cookie and the account store all live behind the server. What the copy preserves is the entry point — where the form sits, what it looks like, where it links from. Rebuild that entry to point at your real login page, and let the report show you every Removed line that belongs to authentication."
+        },
+        {
+          "title": "Single sign-on buttons are links to re-wire",
+          "body": "A \"Continue with Google\" button on the copied page is decoration until you re-wire it: the flow needs your client id, registered redirect addresses and the new location added to the provider allowlist. Register the new address with the provider first, then point the button at the same authorize address your original site used, with the new redirect."
+        },
+        {
+          "title": "Test the rebuilt wiring against the exported files",
+          "body": "Do not test the rebuilt form on the original site’s markup — test it on the ZIP you actually uploaded. Submit from the hosted copy, confirm the submission arrives with the right field names, and confirm the success redirect lands. The tool’s job ends at the checked ZIP; everything after the upload is verified where it runs. [run the check again](/#local-files) to get a fresh ZIP after any fix."
+        },
+        [
+          "Field names are the contract, labels are not",
+          "A handler reads name=\"email\", not the visible label \"Your email\". When you rebuild a form on the new host, give every input the same name attribute the original handler expected, keep the required and type attributes, and only then restyle the markup around them. The Removed note in the report exists precisely so this step is not forgotten: a form that looks perfect and submits nothing is the classic post-migration failure."
+        ],
+        [
+          "Hidden fields carry more than you think",
+          "Besides the visible inputs, copied forms usually contain hidden fields: a honeypot for spam, a redirect target, a subject line, sometimes a CSRF token that only the original server can issue. Tokens cannot survive a copy — they must be issued fresh by the new backend — while honeypots and redirects are yours to recreate. Decide field by field, because silently carrying a dead token can make the new handler reject every submission."
+        ],
+        [
+          "Where fetch() replaces a form post",
+          "Many modern pages never submit the form at all: JavaScript collects the fields and calls an API address with fetch(). A static copy keeps the button and the fields but the call goes nowhere. Find the endpoint address in the page scripts, confirm it accepts requests from your new address, and either keep calling the same API if it is yours or stand up an equivalent. The report marks the form removed; the fetch behind it needs the same decision."
+        ],
+        [
+          "Success and failure states are part of the form",
+          "A working form has a success message, a failure message and a disabled state while sending. Rebuild all three, not just the happy path: show a spinner while the request is in flight, a confirmation on success, and the field-level error on failure. Test each branch by submitting from the hosted copy with a deliberately bad address — a form that cannot show an error leaves visitors pressing submit again and again."
+        ],
+        {
+          "title": "Where the submission lands now",
+          "body": "The action attribute and the fetch() address in your copied JavaScript decide where form data goes. Neither is rewritten automatically: pointing form mail at the old host’s endpoint sends your visitors’ messages to a server you may be about to switch off. Decide the destination first, edit the action, then confirm with a real submission from the uploaded copy."
+        },
+        {
+          "title": "Field names are a contract",
+          "body": "The name attributes on inputs are what the receiving script reads — message, email, subject. Rename them while tidying and a working endpoint starts saving empty rows. Keep the names identical through the rebuild and the endpoint needs no change at all; the check’s Removed-marker on the form is your cue to plan this by hand."
+        },
+        {
+          "title": "Hidden anti-spam fields",
+          "body": "Honeypot fields and timestamp tokens are invisible in the rendered page but present in the markup. Copy them as-is and they usually keep working; strip them and some endpoints reject every submission. Read the copied markup before deleting anything that looks like dead weight — it is often the guard your endpoint depends on."
+        },
+        {
+          "title": "Back to the working tool",
+          "body": "See which controls on your pages land in Removed: [run the check in the tool above]( /#local-files) before you plan the rebuild."
+        },
+        {
+          "title": "Multi-step forms and client-side validation",
+          "body": "A form that spreads across three steps with client-side validation carries more state than a single POST target: field names, step order, conditional branches and per-field error messages all live in scripts the cloner does not execute. The report can only flag the form as rebuild-required and name its fields; the branching logic itself is yours to re-implement on the target host, usually against the same endpoint the original action named. Budget for it: a three-step form is an afternoon, not a checkbox. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "Server-side handlers you must re-create",
+          "body": "Even a correctly re-wired form is only half the wiring: whatever answered the original action — a mailer, a CRM push, a webhook — lived on the old host and is not inside the folder. The report names the endpoint and its method so you know what contract to re-implement, and a smoke test from the rebuilt form tells you within one submission whether the new handler answers with the same shape the success branch expects. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "What survives the rebuild untouched",
+          "body": "Labels, placeholder text, option lists, required markers and the visual order of fields are plain markup and come across exactly as authored. What the rebuild replaces is the wiring: the action address, the hidden anti-forgery fields that belong to the old host's session, and any inline script that validated against that host's rules. Keeping the visible half and swapping the wiring is why a rebuilt form still looks native to the cloned page. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Checklist for each rebuilt form",
+          "body": "Field names, required marks, the submit address and the success state must all exist on the target host before you swap the cloned markup in. Test one submit with a real value, then confirm the success message the host returns matches the one you placed."
+        },
+        {
+          "title": "Login entries are wiring, not markup",
+          "body": "The cloned page can show the login form fields, but the session endpoint, the redirect after sign-in and the signed-in header all belong to the target host. Verify a full sign-in round trip on the host before declaring the entry rebuilt."
+        },
+        {
+          "title": "Spam protection and hidden fields",
+          "body": "Copy the visible fields first: name, email, message and any select. Hidden honeypot fields, captchas and signed tokens belong to the old host and cannot be carried over; on the new host replace them with the form provider’s own protection instead of pasting the old snippet, which will fail its signature check."
+        },
+        {
+          "title": "Success and error paths",
+          "body": "A real form has three outcomes: sent, validation error and server failure. Build all three on the target host — a success page or inline confirmation, an inline validation message beside the field, and a visible failure note with a retry. The sample shows the third case because that is the one a clipboard copy of the form markup never reproduces."
+        },
+        {
+          "title": "Reaching the form fields",
+          "body": "The exported ZIP keeps the form markup intact — labels, placeholders, field names and the button all survive — so a rebuilt handler on your host can target the same field names the original page used. What never travels is the destination: the action attribute either pointed at a server you do not control or was stripped as an absolute URL, and the notes say which of the two happened."
+        },
+        {
+          "title": "Keeping the sign-in honest",
+          "body": "A login button that still points at the original site is a link, and the report lists it as an absolute reference. Rebuilding it means pointing it at your own sign-in flow once you have one; until then the honest state is a visible button wired to a page you control, not a button that silently sends a visitor to someone else’s account screen."
+        },
+        {
+          "title": "Password fields and autocomplete attributes",
+          "body": "The rebuilt login entry keeps input type=password and the autocomplete=current-password hint so password managers still recognise it. The cloner copies the markup; the wiring — validation, the submit handler, the session endpoint that answers it — is what you rebuild on the host that receives the POST."
+        },
+        {
+          "title": "Success, error and loading states you must re-create",
+          "body": "The original form flips a spinner while the request runs, prints a red summary when validation fails and swaps the panel for a confirmation line on success. None of that state machine survives a static copy, so the target implementation owns all three states from scratch."
+        },
+        {
+          "title": "Viewport meta",
+          "body": "The viewport meta tag travels with the entry page, so a rebuilt form inherits the original mobile scaling rather than snapping to desktop width on a phone; a missing viewport on any secondary page is listed as a rebuild step."
+        },
+        {
+          "title": "Hidden fields",
+          "body": "Hidden inputs, CSRF-style tokens and honeypot fields found in the original markup are enumerated in the report; a token a target host cannot honour is marked for replacement, since replaying a stale token fails the first real submission."
+        }
+      ]
+    },
+    {
+      "id": "zip-widths",
+      "title": "After downloading the ZIP, click through links at desktop and phone widths",
+      "body": "The preview inside the tool has desktop and phone switches, but the real test is the ZIP on your own machine. Extract it, open index.html in a browser, and click through the links twice: once in a full desktop window, once in a narrow one.",
+      "steps": [
+        "Extract the ZIP into an empty folder and open index.html directly — no server needed.",
+        "Click every internal link at desktop width. Each should land on its page with styles and images in place.",
+        "Narrow the window to phone width (or open the folder's pages on a phone) and click through again.",
+        "Watch for navigation that wraps badly, images that overflow, and text that becomes unreadable — those are stylesheet questions to fix before you upload.",
+        "Finally upload to your host and click through once more there; some hosts rewrite paths, and it is cheaper to catch that now than from a complaint.",
+        "Test the two widths for different failures: desktop catches broken paths and missing images, phone width catches layout problems — a fixed 960px wrapper, a wide table, a menu that pushes content off screen.",
+        "Check landscape phone too, not just portrait: a page that survives 390px portrait can still break at 844px landscape if the stylesheet assumed only two widths.",
+        "Look at tap targets while you are on the phone view: menu items and buttons closer together than about 44px are hard to hit, and this is the moment to add spacing rather than after upload.",
+        "If a page looks right at both widths but images are soft on the phone, the folder may only contain the large srcset variant; the report notes which image files were actually packaged, so you can compare.",
+        "Rotate a phone to landscape once during the click-through: a fixed-width table or a wide code block that fits portrait can overflow landscape, and the two media query ranges are not the same.",
+        "Compare the ZIP against the in-tool preview at the end; if they differ, you are looking at an older extraction, and the fix is to re-extract rather than to hunt a phantom difference.",
+        "Before you extract anything, click through the same links in the in-tool preview: [the tool above]( /#local-files) renders your checked pages at both widths.",
+        "Set the browser window to a true 320-pixel width rather than shrinking a wide window with zoom, because zoom keeps the layout engine's viewport wide and hides the exact overflow a phone meets. The tool's own preview switches between desktop and phone widths without touching zoom, so what you see there is what the packaged files render.",
+        "Watch three signals when you flip to phone width: does any element extend past the right edge and force sideways scrolling, does the navigation collapse to something a thumb can operate, and does the primary text keep a comfortable measure instead of stretching full width or squeezing under a fixed column.",
+        "Fixed pixel widths are the usual culprit. A cloned stylesheet with `width: 960px` on a container, a table that never wraps, or an image with hard dimensions in the markup will break the phone view even when the rest of the CSS adapts; the report flags inline dimensions so you can move them into a responsive rule.",
+        "Tap targets need size as well as position. Links packed into a paragraph, menu items under 44 pixels square and buttons that only respond to hover behave differently under a thumb than under a mouse; click through the phone-width preview and note every control you have to aim at twice.",
+        "Check the two widths against different content, not just the entry page. A long article page, a form-heavy contact page and a gallery grid stress different parts of the stylesheet; a template that survives the home page can still split apart on a data table three links deep in the same folder.",
+        "After the ZIP is on your desktop, open it from a second browser or a private window so cached stylesheets and service workers from the original site cannot flatter the result. The package should render identically cold, because a visitor's first load has none of your cache either. Open [the working tool](/#local-files) and try the step on your own folder.",
+        "Keep the desktop and phone checks in one habit: load, click through, resize, click through again. Two passes per package take about a minute and catch the layout regressions that file-level checks never see. Open [the working tool](/#local-files) and try the step on your own folder."
+      ],
+      "items": [
+        {
+          "title": "Step 1",
+          "body": "Extract the ZIP into an empty folder and open index.html directly — no server needed."
+        },
+        {
+          "title": "Step 2",
+          "body": "Click every internal link at desktop width. Each should land on its page with styles and images in place."
+        },
+        {
+          "title": "Step 3",
+          "body": "Narrow the window to phone width (or open the folder's pages on a phone) and click through again."
+        },
+        {
+          "title": "Step 4",
+          "body": "Watch for navigation that wraps badly, images that overflow, and text that becomes unreadable — those are stylesheet questions to fix before you upload."
+        },
+        {
+          "title": "Step 5",
+          "body": "Finally upload to your host and click through once more there; some hosts rewrite paths, and it is cheaper to catch that now than from a complaint."
+        },
+        {
+          "title": "Test the two widths for different failures",
+          "body": "desktop catches broken paths and missing images, phone width catches layout problems — a fixed 960px wrapper, a wide table, a menu that pushes content off screen."
+        },
+        {
+          "title": "Check landscape phone too, not just portrait",
+          "body": "a page that survives 390px portrait can still break at 844px landscape if the stylesheet assumed only two widths."
+        },
+        {
+          "title": "Look at tap targets while you are on the phone view",
+          "body": "menu items and buttons closer together than about 44px are hard to hit, and this is the moment to add spacing rather than after upload."
+        },
+        {
+          "title": "Step 9",
+          "body": "If a page looks right at both widths but images are soft on the phone, the folder may only contain the large srcset variant; the report notes which image files were actually packaged, so you can compare."
+        },
+        {
+          "title": "Rotate a phone to landscape once during the click-through",
+          "body": "a fixed-width table or a wide code block that fits portrait can overflow landscape, and the two media query ranges are not the same."
+        },
+        {
+          "title": "Step 11",
+          "body": "Compare the ZIP against the in-tool preview at the end; if they differ, you are looking at an older extraction, and the fix is to re-extract rather than to hunt a phantom difference."
+        },
+        {
+          "title": "Step 12",
+          "body": "Before you extract anything, click through the same links in the in-tool preview: [the tool above]( /#local-files) renders your checked pages at both widths."
+        },
+        {
+          "title": "Step 13",
+          "body": "Set the browser window to a true 320-pixel width rather than shrinking a wide window with zoom, because zoom keeps the layout engine's viewport wide and hides the exact overflow a phone meets. The tool's own preview switches between desktop and phone widths without touching zoom, so what you see there is what the packaged files render."
+        },
+        {
+          "title": "Watch three signals when you flip to phone width",
+          "body": "does any element extend past the right edge and force sideways scrolling, does the navigation collapse to something a thumb can operate, and does the primary text keep a comfortable measure instead of stretching full width or squeezing under a fixed column."
+        },
+        {
+          "title": "Step 15",
+          "body": "Fixed pixel widths are the usual culprit. A cloned stylesheet with `width: 960px` on a container, a table that never wraps, or an image with hard dimensions in the markup will break the phone view even when the rest of the CSS adapts; the report flags inline dimensions so you can move them into a responsive rule."
+        },
+        {
+          "title": "Step 16",
+          "body": "Tap targets need size as well as position. Links packed into a paragraph, menu items under 44 pixels square and buttons that only respond to hover behave differently under a thumb than under a mouse; click through the phone-width preview and note every control you have to aim at twice."
+        },
+        {
+          "title": "Step 17",
+          "body": "Check the two widths against different content, not just the entry page. A long article page, a form-heavy contact page and a gallery grid stress different parts of the stylesheet; a template that survives the home page can still split apart on a data table three links deep in the same folder."
+        },
+        {
+          "title": "Step 18",
+          "body": "After the ZIP is on your desktop, open it from a second browser or a private window so cached stylesheets and service workers from the original site cannot flatter the result. The package should render identically cold, because a visitor's first load has none of your cache either. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Keep the desktop and phone checks in one habit",
+          "body": "load, click through, resize, click through again. Two passes per package take about a minute and catch the layout regressions that file-level checks never see. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "Desktop pass, then phone pass",
+          "body": "After the ZIP is unpacked, open the entry page at a desktop width and click through every internal link once; then shrink to a phone width and repeat. Failures differ: desktop failures are usually missing files, phone failures are usually layout rules the folder never carried."
+        },
+        {
+          "title": "What the widths cannot tell you",
+          "body": "Clicking at both widths proves the folder is internally complete, not that it is online-correct. Sessions, redirects and host headers still need a check on the machine the files are going to be served from."
+        },
+        {
+          "title": "Zoom and condensed widths",
+          "body": "Besides 1440 and 390, try a mid width like 768 and browser zoom at 150%. Fluid layouts survive zoom; fixed-width layouts overflow horizontally, and the horizontal scrollbar is the visible symptom to fix in the stylesheet before you upload."
+        },
+        {
+          "title": "Landscape phones",
+          "body": "A 390-wide phone in landscape is 844 wide but short. Re-run the preview once in that orientation: elements positioned with viewport-height units often overlap, and the overlap only appears when the height collapses."
+        },
+        {
+          "title": "Landscape phones and tablets",
+          "body": "Between the two preview widths the layout also runs at tablet and landscape-phone sizes, where grids reflow again. Click through the sample at those widths before you export: a column that wraps badly at 768 pixels is a change you make in the stylesheet now, not a surprise after the ZIP is already unpacked on your host."
+        },
+        {
+          "title": "What the ZIP contains",
+          "body": "The download is a plain ZIP of the rewritten pages and their assets, in the same relative layout as the folder you selected — no build step, no manifest to learn, no wrapper files. Unpack it anywhere a static file server can reach and the two sample pages open with their stylesheet, their shared image and their working anchor link."
+        },
+        {
+          "title": "Tablet width between the two breakpoints",
+          "body": "At 768px the sample shows the condensed header, the two-column feature row collapsing to one, and the sticky footer stacking. The shared stylesheet carries that breakpoint, so if it survived the copy the tablet view needs no extra work; verify it anyway before you trust the ZIP."
+        },
+        {
+          "title": "Zoom, contrast and text size after the copy",
+          "body": "Zoom the copied page to 200%, force a larger default font and check that nothing overlaps. Because the ZIP ships the original stylesheet, whatever accessibility behaviour the source had — focus outlines, readable line lengths — arrives with it, and the preview is where you confirm nothing was stripped."
+        },
+        {
+          "title": "Non-ASCII filenames",
+          "body": "Page and image names with accented or CJK characters are packed with UTF-8 filename entries, which every modern unzip tool reads; a name that a target host cannot represent is flagged in the report so you can rename before upload."
+        },
+        {
+          "title": "Anchor links",
+          "body": "Same-page anchors are distinguished from page links: a hash-only href is left alone, while a page href with a hash keeps its fragment after the path is rewritten, so an in-page jump still lands on the right heading."
+        },
+        {
+          "title": "Non-ASCII filenames",
+          "body": "A folder may hold files with accented or non-Latin names. The ZIP keeps the original names byte for byte, and the check lists any name that a particular unzip tool might mangle, so you can rename before distribution."
+        },
+        {
+          "title": "Favicon path",
+          "body": "Browsers ask for favicon.ico at the site root even when no page links it. The check reports whether the folder provided one at that path, so the ZIP does not answer the request with a 404 on your host."
+        },
+        {
+          "title": "Case: viewport meta absent on the source page",
+          "body": "Older hand-written pages sometimes omit the viewport meta tag. The report flags Phone width untested because the layout cannot reflow without it, and the phone preview renders the desktop column scaled down. Adding <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> in the editor and re-verifying is the listed remedy."
+        },
+        {
+          "title": "Transfer details that affect the click-through",
+          "body": "Serve or unpack the ZIP where gzip is available so the shared stylesheet compresses, check that each file keeps a plain MIME type rather than an octet-stream fallback, and keep filenames ASCII-only to avoid phone download quirks."
+        },
+        {
+          "title": "Open the tool and download again",
+          "body": "Re-run the job, download the ZIP and click through both widths once more to confirm the transfer details above change nothing in the pages themselves."
+        }
+      ]
+    },
+    {
+      "id": "which-job",
+      "title": "What each job suits: multi-page migration vs single-page offline editing vs the no-upload self-check",
+      "body": "Three jobs look similar and are not. Pick by what you hold in your hands and what must be true when you finish — the same local-first engine serves all three, but the working tool is the one to judge each against.",
+      "table": {
+        "caption": "Which job suits which workflow",
+        "columns": [
+          "The job",
+          "What suits it",
+          "Where it runs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Multi-page migration",
+              "A folder of interlinked pages moving to a new host: link rewrites, shared assets and a per-page report matter most.",
+              "The tool above — load the folder, check each page, download the ZIP. Larger saved batches arrive with Batch."
+            ]
+          },
+          {
+            "cells": [
+              "Single-page offline editing",
+              "One page and its assets you keep editing by hand after the copy: precise control over the source matters most.",
+              "The offline HTML editor, which stays open on your files without a server."
+            ]
+          },
+          {
+            "cells": [
+              "The no-upload self-check",
+              "Proving before anything ships that your files never left the device: the run itself is the evidence.",
+              "The tool above plus the verify-no-upload page, which shows what the run does and does not send."
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Still not sure?",
+          "body": "Run the sample for the job you have in mind: the AI website copier's sample proves the multi-page path, and the editor's own example proves the offline path. Both come back to this page's tool."
+        },
+        {
+          "title": "One rule across all three",
+          "body": "Local files in, checked ZIP out, nothing uploaded — so the fastest way to compare the jobs is to run each once on files you own."
+        },
+        {
+          "title": "Multi-page migration in practice",
+          "body": "You hold a folder of pages from a host you are leaving, and the target host serves plain files. Run the copy, read the report, fix every Missing line, rebuild the two or three forms, upload, then click through every link once on the real host. The AI website copier does the mechanical part — paths, missing files, packaging — while you keep the decisions."
+        },
+        {
+          "title": "Single-page offline editing in practice",
+          "body": "You were sent one HTML file and need to change a paragraph without a server. Load the file plus its CSS and images, edit in the source editor, preview, and export a ZIP that carries your edit with everything still resolving. Nothing is uploaded anywhere, so you can hand the result to a colleague as files, not as an account or a link that expires."
+        },
+        {
+          "title": "The no-upload self-check in practice",
+          "body": "You already have a folder and suspect it is broken before anyone sees it. Run the check, read the Missing and Removed lines, click the preview at both widths, and fix what it names. Ten minutes of checking catches the 404s and blank previews that otherwise surface as messages from visitors days later."
+        },
+        {
+          "title": "The three jobs share one pipeline",
+          "body": "All three run the same path: local files in, report out, checked ZIP out. That means you can combine them — self-check a folder, edit a page offline, then migrate the whole thing — without re-learning anything. The AI website duplicator is one pipeline with three stopping points, and you choose how far to take each run."
+        },
+        {
+          "title": "When none of the three fits",
+          "body": "A site behind a login you cannot export, a web app that renders everything client-side from an API, or a store with per-user state: a static copy is the wrong tool, and forcing one produces pages that look right and do nothing. Use the copy for the pages that are genuinely static and rebuild the rest on the target host with its own stack. The [open the working tool](/#local-files) makes that boundary visible instead of hiding it."
+        },
+        [
+          "Doing the self-check before the migration",
+          "The strongest order is check first, migrate second, edit third. Run the no-upload check on the folder while it is still on your machine, fix what the report lists, and only then upload — every problem caught at this stage costs seconds, not a redeploy. Because the check and the migration read the same folder, the ZIP you eventually download is built from exactly the files the report already verified."
+        ],
+        [
+          "Using the offline editor after migration",
+          "The jobs do not exclude each other; they chain. After the ZIP is on your new host, open its files in the offline editor to make copy changes — a price, a date, a corrected phone number — repackage, and re-upload only the changed pages. Editing the checked files rather than the live host keeps your source of truth in one folder and makes the next migration a re-run rather than a rebuild."
+        ],
+        [
+          "When none of the three fits",
+          "A site whose pages are generated per visitor, behind a login, or assembled from a database cannot be captured as files, and no local tool changes that. What the tool can still do is check the parts that are genuinely static — a marketing landing page, a help article set, a template page — so you migrate the static shell now and plan the dynamic parts deliberately. Knowing this boundary before you start saves an evening of trying to zip the wrong thing."
+        ],
+        [
+          "Choosing by what you will do next week",
+          "If the answer is \"host these pages somewhere else forever\", it is the migration. If it is \"keep them on a laptop and annotate\", it is the editor. If it is \"find out whether this folder is even sane before I touch it\", it is the self-check. All three read the same folder and share one report format, so switching between them costs nothing and you can answer \"I am not sure yet\" by simply running the check first."
+        ],
+        {
+          "title": "Combining the jobs in one afternoon",
+          "body": "A common shape: run the self-check on the current live page, fix the missing assets it names, then run the migration job on the corrected folder and upload the ZIP. The offline editor then handles the small text fix your reviewer asks for, without a fourth trip back to the source site. Each job hands its output to the next as a folder of checked files."
+        },
+        {
+          "title": "When no job fits",
+          "body": "A page whose content arrives by JavaScript after load, a members-only screen behind a session cookie, or a canvas-drawn visualization cannot be captured by copying the delivered files. Name the real goal — a rebuild is a coding task, not a copying task — and use the check on whatever static shell does exist rather than expecting the tool to invent the dynamic part."
+        },
+        {
+          "title": "Back to the working tool",
+          "body": "Whatever the job, start from the same place: [the working tool]( /#local-files) handles the copy, the check and the ZIP for all three."
+        },
+        {
+          "title": "Mixing the jobs is normal",
+          "body": "The three jobs are not exclusive: a migration project usually starts with the no-upload self-check to size the work, moves to the multi-page job for the bulk of the pages, and finishes odd single pages in the offline editor where hand-tuning is quicker than a rule. Because every job reads the same folder format, you can switch mid-project without re-preparing anything; only the ZIP export is job-specific. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "A decision table you can apply in one minute",
+          "body": "Ask three questions: does the work span more than three interlinked pages (migration), does it concern exactly one page you will keep editing by hand (offline editing), or do you first need to know what is broken before committing to either (self-check). If two answers pull in different directions, start with the self-check — it is free, local and finishes in seconds, and its report is the evidence that settles the argument. Open [the cloner](/#local-files) and confirm the same behaviour on your own folder."
+        },
+        {
+          "title": "One decision table beats three feature lists",
+          "body": "Read the comparison by the column you care about: how many pages the job covers, whether the result must reach a live host, and whether the visitor needs an account first. Migration spans a folder and publishes; offline editing covers one page and never uploads; the self-check needs nothing but a folder and answers \"is this safe to clone\" in a minute. A job that mixes columns — a folder edited offline — is two jobs run in sequence, not one tool stretched. Open [the working tool](/#local-files) and try the step on your own folder."
+        },
+        {
+          "title": "One decision rule",
+          "body": "Multi-page migration when visitors must cross links on the target host; single-page offline editing when one file is all you need to open and edit without a network; the no-upload self-check when you only want the report before committing to either."
+        },
+        {
+          "title": "Deciding by what must change afterwards",
+          "body": "If you will keep editing the page in a visual tool, the single-page offline editing job fits. If the pages must stay reachable under one address on a real host, the multi-page migration fits and produces the ZIP. If you only want to confirm the folder is sound before showing it to anyone, the no-upload self-check is enough and produces no files at all."
+        },
+        {
+          "title": "Mixing jobs without redoing work",
+          "body": "Run the self-check first on any folder, whatever you plan later: the report you get is the same one migration produces, so problems surface before you have chosen a host. Then pick the editing or migration job with a folder you already know is clean."
+        },
+        {
+          "title": "Matching the job to the folder you have",
+          "body": "A folder of interlinked pages wants the migration job; a single saved page you want to read on a train wants offline editing; a folder whose report you want before anything else wants the no-upload check. When a folder sits between those — three pages, one shared stylesheet — the check first is still the cheap answer: read the report, see how many rewrites it needed, and only then pick the job the size of the result."
+        },
+        {
+          "title": "Free work and paid work",
+          "body": "Everything described on this page — the sample, the check, the report, the preview at both widths and the anonymous ZIP export — runs without an account. The paid plans add batch folders, kept asset maps and the studio workspace; the free path on this page is where you prove the folder is sound before any of that matters."
+        },
+        {
+          "title": "Choosing by how often the pages change",
+          "body": "A site you edit weekly suits the multi-page migration: each run re-copies the whole folder and the report diffs the counts. A single page you hand-tune for print suits the offline editor, where the source pane and the preview sit side by side. A one-off contract check suits the local self-check, which needs no export at all."
+        },
+        {
+          "title": "Choosing by who receives the output",
+          "body": "Hand a ZIP to a developer who owns a real host and the migration job fits. Hand an editable project folder to a designer and the offline editor fits. Hand nothing — just a verdict — to a client who only needs to know the pages hold together, and the self-check answers that."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "The complete single-page workflow is free, in this browser, with no account. Larger batches and saved settings are coming later; the pricing page says what each will include.",
+      "table": {
+        "caption": "What is included",
+        "columns": [
+          "Plan",
+          "Status",
+          "What it covers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "Available now",
+              "The complete single-page workflow: choose files, check, preview, download the ZIP. No account, no quota."
+            ]
+          },
+          {
+            "cells": [
+              "Batch",
+              "Paid plan",
+              "Multiple pages in one run and saved settings. $8 a month; see the pricing page for what is included."
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "Paid plan",
+              "Larger batches and more saved settings. $16 a month; see the pricing page for what is included."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "next-step",
+      "title": "What happens next",
+      "body": "Work through the example, read the report, and download the ZIP. When you are ready, point the tool at your own files.",
+      "items": [
+        {
+          "title": "Try the example",
+          "body": "Run the sample and read the report."
+        },
+        {
+          "title": "Read the report",
+          "body": "Note what is missing and what was removed."
+        },
+        {
+          "title": "Bring your own files",
+          "body": "Choose your folder and run it again."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this upload my files?",
+      "answer": "No. The check, the preview and the ZIP are all built in this tab. Your files never leave the device."
+    },
+    {
+      "question": "What does “removed” mean?",
+      "answer": "The check takes out what cannot run without a server — usually a script or a form — instead of shipping a control that does nothing."
+    },
+    {
+      "question": "Can I clone a site I do not own?",
+      "answer": "No. Use files you own or are authorized to use. The tool works with local files only, so it never fetches a site for you."
+    },
+    {
+      "question": "Why is a form reported as missing?",
+      "answer": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+    },
+    {
+      "question": "Can I keep editing after I download the files?",
+      "answer": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this upload my files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything runs in this browser tab, so files never leave the device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does “removed” mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The check takes out what cannot run without a server — usually a script or a form — instead of shipping a control that does nothing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I clone a site I do not own?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Use files you own or are authorized to use. The tool works with local files only, so it never fetches a site for you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is a form reported as missing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I keep editing after I download the files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
+        }
+      }
+    ]
   }
- ],
- "sections": [
-  {
-   "id": "how-it-works",
-   "title": "From files to ZIP",
-   "body": "Try the print workshop sample first. It has a missing image and a form, so you can see how the report distinguishes a file you can supply from a feature you need to rebuild.",
-   "table": {
-    "caption": "What each step checks",
-    "columns": ["Step", "What you do", "What the tool checks"],
-    "rows": [
-     {"cells": ["1. Select files", "Choose local HTML, CSS and images or one folder in the picker.", "Paths, types and sizes of authorized files."]},
-     {"cells": ["2. Start", "Press one button in this tab.", "Nothing is uploaded; the work runs in this browser."]},
-     {"cells": ["3. Preview and download", "Compare the result, then export a checked ZIP.", "Links, assets, scripts and the files the ZIP contains."]}
-    ]
-   }
-  },
-  {
-   "id": "what-stays-static",
-   "title": "What stays static",
-   "body": "A cloned page is static: HTML, CSS and images. Forms, logins and any server work do not come across. Decide what the page must still do, then rebuild only that part on your host.",
-   "items": [
-    {"title": "What comes across", "body": "Markup, stylesheets, images, fonts referenced by the page and the links between them."},
-    {"title": "What does not", "body": "Forms, logins, sign-ups, checkout, database reads and anything that needs a server."},
-    {"title": "What you rebuild", "body": "Keep the content and the look; rebuild only the parts that must run, on the host you already use."}
-   ]
-  },
-  {
-   "id": "missing-poster",
-   "title": "Before you hand it over: what the check already caught",
-   "body": "The sample has a form and a missing image on purpose. The report names both, so you know what to supply or rebuild before you hand the page to a client.",
-   "table": {
-    "caption": "What the sample report catches",
-    "columns": ["Report line", "What it means", "What to do"],
-    "rows": [
-     {"cells": ["Missing: images/cover.png", "The HTML references a file that was not in the folder you chose.", "Add the file to the folder, or accept that the image is gone."]},
-     {"cells": ["Removed: form", "The form cannot run without a server, so the check flags it instead of shipping a dead control.", "Rebuild the form on your host, or drop it."]},
-     {"cells": ["Links: kept, rewritten", "Relative links between your files are kept and rewritten for the ZIP layout.", "Open the preview and click through the pages you care about."]}
-    ]
-   }
-  },
-  {
-   "id": "fixed-poster",
-   "title": "After the fix: run it again",
-   "body": "Drop the missing image back into the folder, change the sample's one line of text, and run it again. The report changes with the files, so you can show a client exactly what was fixed.",
-   "table": {
-    "caption": "The same check after a fix",
-    "columns": ["Before", "After you fix it", "How to verify"],
-    "rows": [
-     {"cells": ["Missing: images/cover.png", "No missing file; the report lists the image under assets.", "The preview shows the image in place."]},
-     {"cells": ["Removed: form", "The form is either rebuilt on your host or absent by choice.", "The page no longer shows a control that cannot run."]},
-     {"cells": ["Report needs a second look", "The report matches the files you just chose.", "Download the ZIP and open it locally."]}
-    ]
-   }
-  },
-  {
-   "id": "why-static",
-   "title": "Why static, and what that means for your host",
-   "body": "Static files need no build step and no server-side runtime: any host that serves files will run them.",
-   "items": [
-    {"title": "Any file host works", "body": "The ZIP extracts to plain HTML, CSS and images. Upload it to the host you already use."},
-    {"title": "No build step", "body": "There is nothing to compile, install or keep updated on the server."},
-    {"title": "Server features are yours to rebuild", "body": "Keep the content and the design; rebuild only what must run, on the host you already use."}
-   ]
-  },
-  {
-   "id": "your-local-files",
-   "title": "Your local files",
-   "body": "Everything in this section runs in your browser.",
-   "items": [
-    {"title": "Choose local files", "body": "Pick HTML, CSS and images, or a folder."},
-    {"title": "Check what is missing", "body": "The tool lists what the page needs."},
-    {"title": "Download the ZIP", "body": "Get the fixed files, ready to upload."}
-   ]
-  },
-  {
-   "id": "missing",
-   "title": "Missing and removed",
-   "body": "Two words in the report mean two different things. Read them before you hand the page over.",
-   "table": {
-    "caption": "Reading the report",
-    "columns": ["Word", "What it means", "What to do"],
-    "rows": [
-     {"cells": ["Missing", "The HTML points at a file that was not in the folder you chose.", "Supply the file, or accept that the reference stays broken."]},
-     {"cells": ["Removed", "The check took something out on purpose — usually a script or a form that cannot run without a server.", "Rebuild that part on your host, or drop it."]},
-     {"cells": ["Kept", "The file was found and carried into the ZIP.", "Nothing to do; open the preview and look."]}
-    ]
-   }
-  },
-  {
-   "id": "troubleshooting",
-   "title": "Troubleshooting",
-   "body": "Blank preview, scripts that will not run, a report you cannot read: the usual causes and the shortest path through them.",
-   "items": [
-    {"title": "The preview is blank", "body": "Either the folder you chose had no HTML file in it, or the page paints itself with JavaScript. Check the report for a Missing index.html."},
-    {"title": "The page needs a server", "body": "Anything that needs a server — forms, logins, payments — has to be rebuilt on your host, not migrated. The report names exactly which parts the check removed."},
-    {"title": "The report says Removed", "body": "That is the check doing its job: a script or form that cannot run without a server is taken out rather than shipped dead."}
-   ]
-  },
-  {
-   "id": "blank-causes",
-   "title": "The most common causes of a blank body",
-   "body": "When the preview or the exported page shows an empty body, one of these three causes explains it almost every time. Work through them in order before you suspect the tool.",
-   "items": [
-    {"title": "No HTML file was in the folder", "body": "The tool reads the files you give it. If the folder held only CSS, images or a subfolder, there is no document to render. The report names the file it could not find."},
-    {"title": "The page paints itself with JavaScript", "body": "Some sites keep no text in the HTML: a script fetches the content and writes it into the page after load. A static copy of that HTML is legitimately empty until the script runs, and a static host will not run it."},
-    {"title": "The body is nested behind a script", "body": "Content that exists but sits inside an element a script creates or moves can look blank in the saved file. Open the source to see whether the words are there at all."}
-   ]
-  },
-  {
-   "id": "view-source",
-   "title": "Confirm with the browser's “View source” whether the content is in the HTML",
-   "body": "Before you change anything, check whether the words you expect are actually in the HTML you saved. This one step tells you whether you are fixing a missing file or a page that never contained the text.",
-   "steps": [
-    "Open the saved page in your browser and choose View Source (Chrome and Edge: Ctrl+U or ⌘U; Firefox: Ctrl+U).",
-    "Search the source for a phrase you know should be on the page (Ctrl+F or ⌘F).",
-    "If the phrase is there, the content is in the HTML and the blank view is a rendering or asset problem. If it is not there, the page loads its content with JavaScript and you need the next step."
-   ]
-  },
-  {
-   "id": "scripted-local-copy",
-   "title": "Script-rendered pages: get a local copy that already contains the content",
-   "body": "A page that fills itself with JavaScript will always look empty as plain HTML. The fix is to capture it after it has rendered, so the text is in the file you hand to the tool.",
-   "items": [
-    {"title": "Save after the page has painted", "body": "Let the page finish loading in your browser, then use Save Page As and choose “Webpage, complete”. The saved HTML now contains the rendered text."},
-    {"title": "Or copy the rendered HTML", "body": "With the page open, use your browser's developer tools to copy the outer HTML of the document and paste it into a new .html file. What you see is what gets saved."},
-    {"title": "Then run the tool on that copy", "body": "Point the tool at the saved files. The check, the preview and the ZIP all work on this local copy, exactly as they do on any other folder you own."}
-   ]
-  },
-  {
-   "id": "rerun-after-fix",
-   "title": "After the fix, rerun the check and preview in the tool",
-   "body": "Nothing about the report is cached between runs. Once you have added the missing file or saved a rendered copy, run the tool again so the report and the preview describe the files you now have.",
-   "steps": [
-    "Choose the corrected folder in the file picker — the previous selection is replaced, not added to.",
-    "Start the check again and read the new report: lines that were Missing should clear once the file is present.",
-    "Open the preview and confirm the body is no longer blank, then download the ZIP when the report matches what you expect."
-   ]
-  },
-  {
-   "id": "missing-removed-reading",
-   "title": "How to read Missing and Removed in the asset report",
-   "body": "The report uses two words for two different situations. Reading them correctly saves you from chasing a problem that is not there.",
-   "table": {
-    "caption": "Reading Missing and Removed",
-    "columns": ["Report line", "What it means", "What to do"],
-    "rows": [
-     {"cells": ["Missing", "The HTML references a file that was not among the files you chose — a real gap between the page and your folder.", "Add the file to the folder and rerun, or accept that the reference stays broken."]},
-     {"cells": ["Removed", "The check deliberately dropped something that cannot run without a server — usually a script or a form.", "Rebuild that part on your host, or leave it out on purpose."]},
-     {"cells": ["Neither line appears", "Every referenced file was found and nothing needed to be dropped.", "Open the preview and look it over; the ZIP is ready to download."]}
-    ]
-   }
-  },
-  {
-   "id": "limits",
-   "title": "Limits",
-   "body": "The tool runs in this browser and works only on the local files you choose — no URL crawling and no server upload. Every page is copied one at a time.",
-   "items": [
-    {"title": "Local files only", "body": "It reads the HTML, CSS and images you already hold; it never visits a web address or crawls a site for you."},
-    {"title": "One page at a time", "body": "The complete single-page workflow runs on one page per run. Larger batches are coming later, as Batch and Studio."},
-    {"title": "Nothing leaves your device", "body": "The whole run happens in one pass over the files you chose: nothing is queued on a server, and closing the tab leaves no copy behind."}
-   ]
-  },
-  {
-   "id": "handoff",
-   "title": "Before you hand it over",
-   "body": "Open the preview, click the links, look at the images. The check is a starting point; your eyes are the last one.",
-   "items": [
-    {"title": "Click through the preview", "body": "Every internal link should land on a page in the ZIP."},
-    {"title": "Look at every image", "body": "Missing files show up as broken images in the preview."},
-    {"title": "Read the report once more", "body": "Anything still listed as Missing or Removed is a decision you have not made yet."}
-   ]
-  },
-  {
-   "id": "plans",
-   "title": "Plans",
-   "body": "The complete single-page workflow is free, in this browser, with no account. Larger batches and saved settings are coming later; the pricing page says what each will include.",
-   "table": {
-    "caption": "What is included",
-    "columns": ["Plan", "Status", "What it covers"],
-    "rows": [
-     {"cells": ["Free", "Available now", "The complete single-page workflow: choose files, check, preview, download the ZIP. No account, no quota."]},
-     {"cells": ["Batch", "Paid plan", "Multiple pages in one run and saved settings. $8 a month; see the pricing page for what is included."]},
-     {"cells": ["Studio", "Paid plan", "Larger batches and more saved settings. $16 a month; see the pricing page for what is included."]}
-    ]
-   }
-  },
-  {
-   "id": "next-step",
-   "title": "What happens next",
-   "body": "Work through the example, read the report, and download the ZIP. When you are ready, point the tool at your own files.",
-   "items": [
-    {"title": "Try the example", "body": "Run the sample and read the report."},
-    {"title": "Read the report", "body": "Note what is missing and what was removed."},
-    {"title": "Bring your own files", "body": "Choose your folder and run it again."}
-   ]
-  }
- ],
- "faq": [
-  {
-   "question": "Does this upload my files?",
-   "answer": "No. The check, the preview and the ZIP are all built in this tab. Your files never leave the device."
-  },
-  {
-   "question": "What does “removed” mean?",
-   "answer": "The check takes out what cannot run without a server — usually a script or a form — instead of shipping a control that does nothing."
-  },
-  {
-   "question": "Can I clone a site I do not own?",
-   "answer": "No. Use files you own or are authorized to use. The tool works with local files only, so it never fetches a site for you."
-  },
-  {
-   "question": "Why is a form reported as missing?",
-   "answer": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
-  },
-  {
-   "question": "Can I keep editing after I download the files?",
-   "answer": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
-  }
- ],
- "schema": {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Does this upload my files?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "No. Everything runs in this browser tab, so files never leave the device."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "What does “removed” mean?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "The check takes out what cannot run without a server — usually a script or a form — instead of shipping a control that does nothing."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Can I clone a site I do not own?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "No. Use files you own or are authorized to use. The tool works with local files only, so it never fetches a site for you."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Why is a form reported as missing?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Use the source paths to tell them apart. For example, two folders can each have a file named cover.png. Compare the displayed result with the original before handing over a page that uses either image."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Can I keep editing after I download the files?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Yes. After extracting the ZIP, the HTML and CSS can be opened in a text editor. Changes you make outside the workspace are not covered by the original export checks."
-    }
-   }
-  ]
- }
 }
