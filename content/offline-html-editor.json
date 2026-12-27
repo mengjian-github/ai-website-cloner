@@ -107,7 +107,7 @@
         },
         {
           "title": "Download check",
-          "body": "The ZIP's actual files are checked before download is allowed. Re-run after every new edit, then unpack and open the exported HTML independently."
+          "body": "A failed check usually traces to a reference the newest edit introduced or a packaged file that no longer matches the report; read the newest report entries before retrying rather than pressing download again. Re-run after every new edit, then unpack and open the exported HTML independently."
         }
       ]
     },
