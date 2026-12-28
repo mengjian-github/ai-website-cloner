@@ -15,14 +15,33 @@
    radius utilities after the site's CSS variables (bg-accent → var(--accent),
    rounded-control → var(--radius-control), …); a variable the site does not
    define paints nothing. Rename, extend or delete it as the design needs. */
+/* One reading measure site-wide: the platform kit sizes reading text with
+   --ss-measure (80ch) and headings/leads with --ss-lead (880px), which gives
+   blocks different right edges at 1440px. One measure (48rem, matching the
+   kit's own 48rem cap in the narrow sections) for both. */
+:root {
+  --ss-measure: 48rem;
+  --ss-lead: 48rem;
+}
 /* One short hint after the H1, directly under the tool: a single muted line,
    never a second heading or body copy, so the tool stays the first screen's
-   focus. Kept one line at 320px (the H1's own measure) and under 880px wide. */
+   focus. Kept one line at 320px (the H1's own measure) and at the shared
+   reading measure on desktop. */
 .ss-hero-intro:has(> .ss-hero-hint) {
   margin-top: var(--ss-related);
 }
+/* Same shared rule at the site layer for the narrow reading sections the kit
+   sizes with a hard 64rem container: its own rules set the section head's h2
+   to max-inline-size 100% of that container, giving headings a wider right
+   edge than the 48rem text below them. Cap the h2 to the same measure. The
+   repeated :has() keeps this rule above the kit's own `& > .ss-head > h2`
+   override, whose long :not()/:has() chain totals (0,11,5) — with only one
+   :has() here the cascade would fall to CSS chunk order. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:has(> .ss-head > h2 + .ss-lead):has(> .ss-head > h2):has(> .ss-head > h2):has(> .ss-head > h2) > .ss-head > h2 {
+  max-inline-size: 48rem;
+}
 .ss-hero-hint {
-  max-width: 880px;
+  max-width: 48rem;
   text-align: center;
   font-size: var(--step--1);
   color: var(--text-muted);
