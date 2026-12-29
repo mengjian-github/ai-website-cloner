@@ -369,7 +369,7 @@
     {
       "id": "limits",
       "title": "Limits",
-      "body": "The tool runs in this browser and works only on the local files you choose — no URL crawling and no server upload. Every page is copied one at a time.",
+      "body": "The tool runs in this browser and works only on the local files you choose — no URL crawling and no server upload. Every page is copied one at a time. Plan limits for larger migrations are listed under [pricing](/pricing/).",
       "items": [
         {
           "title": "Local files only",

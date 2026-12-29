@@ -84,7 +84,7 @@
     {
       "id": "migration-limits",
       "title": "Why zero upload still doesn't mean a static migration preserves everything",
-      "body": "Zero upload is about where your files go; it says nothing about what survives the trip into a static copy. A migration can be perfectly private and still lose things — scripts, server behavior, remote resources — and those losses are a separate check with its own report. This section draws the line so a clean network log is never mistaken for a complete migration.",
+      "body": "Zero upload is about where your files go; it says nothing about what survives the trip into a static copy. A migration can be perfectly private and still lose things — scripts, server behavior, remote resources — and those losses are a separate check with its own report. This section draws the line so a clean network log is never mistaken for a complete migration. Plan limits for larger migrations are listed under [pricing](/pricing/).",
       "items": [
         { "title": "What transfers cleanly", "body": "The HTML, matched local CSS, local images and local fonts — every relative reference the report marks as matched resolves to a real file in your set and travels into the ZIP." },
         { "title": "What is dropped by design", "body": "Scripts, event handlers and analytics are stripped, so JavaScript behavior, forms and tracking do not carry into the output. That is what makes the export safe to open anywhere — and it is also a real loss if the page depended on its scripts." },
