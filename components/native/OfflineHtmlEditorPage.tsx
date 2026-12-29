@@ -8,8 +8,10 @@ import {rich} from './rich';
 export default function OfflineHtmlEditorPage({content,route,config}:NativeRouteProps){
  const t=uiStringsFor(config.language);
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inner">
- <div className="pageTitle"><h1>{content.h1}</h1><p>{rich(content.heroText)}</p></div>
+ <div className="pageTitle"><h1>{content.h1}</h1></div>
  <div id="workspace"><Migration t={t}/></div>
+ {/* The lede sits under the tool: the first screen is the H1 and the workspace itself. */}
+ <p className="pageLead">{rich(content.heroText)}</p>
  <Section title={content.sections[0].title} lead={rich(content.sections[0].body)}>
   {content.sections[0].items&&content.sections[0].items.length>0&&<Cards>
    {content.sections[0].items.map(item=><div key={item.title} className="ss-card"><h3>{item.title}</h3><p>{rich(item.body)}</p></div>)}
