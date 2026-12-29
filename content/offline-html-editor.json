@@ -131,7 +131,7 @@
           "body": "Use your own documents or files you have permission to adapt. A screenshot contains pixels, so it cannot supply the heading text, styles and image references expected by this offline HTML editor. If a colleague sends only a picture or a web address, request the original local files or a static export from the project."
         },
         {
-          "title": "Check what still depends on a server",
+          "title": "Runs in this browser — your files are never uploaded",
           "body": "A page that fills itself from a database may open with very little content. Ask for a static version containing the approved text. Keep registration, payments and account actions in the maintained service. Remove any instruction that asks a reader to use a control missing from the exported proof."
         },
         {
