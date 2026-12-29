@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-29 · Payment events (checkout_started, purchase, refund) must be written only by the Worker's server path with evs_ ids; the public events route rejects those names. — why: check_backend failed the build when checkout and the page shared one evt_ writer, which let a page spoof payment analytics. (from run_965e0005-20f)
