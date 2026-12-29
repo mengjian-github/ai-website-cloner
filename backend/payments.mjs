@@ -1,5 +1,8 @@
 import site from '../lib/site-config.json' with {type:'json'};
-import {go,record,fail} from './api.mjs';
+import {go,recordServer,fail} from './api.mjs';
+// The order reference both sides of a payment share: an unpadded base64url SHA-256
+// digest of the provider's opaque checkout id (owner-accounts.md, selling funnel).
+const orderRef=async id=>{const d=await crypto.subtle.digest('SHA-256',enc.encode(id));return btoa(String.fromCharCode(...new Uint8Array(d))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')};
 const prices={batch:800,'batch-year':8000,studio:1600,'studio-year':16000};
 const enc=new TextEncoder();
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
@@ -75,7 +78,8 @@ export async function fulfillStripeEvent(event,env){
  if((refund||event.type==='invoice.paid')&&amount>0){
  const digest=await crypto.subtle.digest('SHA-256',enc.encode(event.id));
  const unique=Array.from(new Uint8Array(digest).slice(0,8),n=>n.toString(16).padStart(2,'0')).join('');
- await record({sql},refund?'refund':'purchase','/pricing/',{tier:order.tier+(order.period==='year'?'-year':''),amount_usd:amount/100},unique);
+ // purchase and refund carry the plan, the amount and the same order reference as checkout_started.
+ await recordServer({sql,env},refund?'refund':'purchase','/pricing/',{plan:order.tier+(order.period==='year'?'-year':''),amount_usd:amount/100,provider:'stripe',order_id:order.checkout_id?await orderRef(order.checkout_id):'',...(!live?{test:true}:{})},unique);
  }
  await sql("INSERT OR IGNORE INTO orders(id,user_id,kind,parent_id,event_id,status,created_at) VALUES(?,?,'event',?,?,?,?)",crypto.randomUUID(),order.user_id,order.id,event.id,event.type,stamp()).run();
  return true;
@@ -150,7 +154,8 @@ export async function payments(c,policy=site){
  if(!session)session=await stripe('checkout/sessions',form,order.id);
  if(!matches(session,order)||!session.url)return go('/pricing/');
  const result=await sql('UPDATE orders SET checkout_id=? WHERE id=? AND checkout_id IS NULL',session.id,order.id).run();
- if(result.meta.changes)await record(c,'checkout_started','/pricing/',{tier:id,product:id});
+ // The provider has created the session: only now is checkout_started written, by the server path alone.
+ if(result.meta.changes)await recordServer(c,'checkout_started','/pricing/',{plan_id:id,offer_id:id,order_id:await orderRef(session.id),provider:'stripe',...(!live?{test:true}:{})});
  return go(session.url);
  }
  // GET /api/pay/portal: the site's own way to manage or cancel a subscription.

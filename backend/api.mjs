@@ -27,6 +27,20 @@ export async function record(ctx,name,path,props={},id=random().slice(0,16),sid=
  if(ctx.probe)safe.probe=1;
  await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)",'evt_'+id,name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString(),/^[0-9a-f]{16}$/.test(sid)?sid:'').run();
 }
+// Trusted server events (owner-accounts.md, Events): written by the Worker's own
+// server code alone, never from a browser, straight into shipsite_events with an
+// evs_ id of 16 lowercase hex digits. The public events route below refuses every
+// one of these names with 400 and stores nothing, so a page cannot forge them.
+export const SERVER_EVENTS=['checkout_started','checkout_completed','checkout_expired','checkout_error','payment_failed','purchase','refund','paid_task'];
+const serverProps=/^(plan|plan_id|offer_id|variant|moment|ref|order_id|provider|task_id|debit_id|delivery|amount_usd|test|reason|state|probe|site_version_id)$/;
+export async function recordServer(ctx,name,path,props={},id=random().slice(0,16)){
+ if(!SERVER_EVENTS.includes(name))throw Error('event_name');
+ const safe={};
+ for(const [k,v] of Object.entries(props||{}))if(serverProps.test(k)&&((typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean'||(typeof v==='string'&&/^[\w .:/+-]{1,80}$/.test(v))))safe[k]=v;
+ if(ctx.probe)safe.probe=1;
+ const version=ctx.env?.SHIPSITE_EVENT_VERSION;if(typeof version==='string'&&isVersion(version))safe.site_version_id=version;
+ await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)",'evs_'+(/^[0-9a-f]{16}$/.test(id)?id:random().slice(0,16)),name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString(),'').run();
+}
 export async function newSession(c,uid,returnTo){
  const token=random(),age=86400*30;
  await c.sql("INSERT INTO sessions VALUES(?, 'session',?,NULL,?)",await hash(token),uid,now()+age).run();
@@ -133,7 +147,7 @@ async function handle(c){
  // A deployment without its database keeps the sender healthy: the event is
 // acknowledged and counted nowhere, rather than answered 503 on every page.
  if(!c.env?.DB)return json({ok:true});
- if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||['checkout_started','purchase','refund'].includes(b.name))return fail('invalid_event');
+ if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||SERVER_EVENTS.includes(b.name))return fail('invalid_event');
  await record(c,b.name,String(b.path||'/').split(/[?#]/)[0],b.props,undefined,typeof b.sid==='string'?b.sid:'');
  return json({ok:true});
  }
