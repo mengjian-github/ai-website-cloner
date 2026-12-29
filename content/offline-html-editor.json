@@ -2,142 +2,157 @@
   "title": "Offline HTML Editor — No Upload | AI Website Cloner",
   "description": "Edit local HTML offline in your browser, no upload: change text, map assets, spot missing files, preview desktop and mobile, export sanitized static HTML/CSS.",
   "h1": "Offline HTML editor: edit local files without uploading them",
-  "heroText": "This offline HTML editor is a browser workspace that loads once, then edits your own or authorized local HTML, CSS and image files entirely on your device. There is no upload, no install and no URL input: select files, change static content, check local asset references, preview the sanitized result at desktop and mobile widths, and export static HTML and CSS. Load the working print workshop sample below to see a real report before choosing your own files.",
+  "heroText": "Open a local HTML file, change a few words or a style and see the result at two widths. This offline HTML editor runs in your browser once loaded. Try the workshop sample to learn how an edit affects the preview and what actually goes into the download.",
   "ctas": [],
   "sections": [
     {
       "id": "workspace",
-      "title": "The offline editor workspace",
-      "body": "Use the workspace on this page with an HTML document and its accompanying CSS and image files. Select the files together so their local relative paths can be compared with the references inside the HTML. The tool reports what matched, what is missing, what conflicts and what it removed; you can then edit the remaining static content, run the pass again, inspect both preview widths and request the checked export. It is deliberately narrower than a general code editor. Scripts, forms and navigation are removed rather than edited, and a URL cannot be entered as a substitute for local files. For the cleanest first run, load the print workshop sample provided beside the empty file picker. Its files are original sample material, so you can inspect the report and repeat each change freely. When you are ready for a project of your own, choose only files you own or are authorized to use.",
+      "title": "A small edit you can check from start to finish",
+      "body": "Suppose you have an old workshop flyer as an HTML file. Doors now open at noon, but the page still says ten. You need to correct one line without losing the poster or handing someone a folder full of drafts. Use the offline HTML editor to check the page as it stands, make the change and open the downloaded result in a new tab. Keep the original file in its own folder until the new copy passes that last check.",
       "items": [
         {
-          "title": "Input",
-          "body": "One local HTML page, with CSS and image files selected from your device. References are resolved from local relative paths, not fetched from the web."
+          "title": "Open the source you mean to change",
+          "body": "Use Choose local files to select the HTML and any stylesheets or pictures it needs. If the folder contains several HTML files, pick the one for the workshop. Read the first heading to confirm you have this season’s flyer. A file named index.html can be a landing page, an old invitation or a nearly empty shell."
         },
         {
-          "title": "Working area",
-          "body": "Editable static text and the retained layout stay available between runs. Each run rebuilds the report and sanitized preview from the current input and edits."
+          "title": "Find the editable text",
+          "body": "Choose More options and look for the HTML source field. Find the line about opening hours. Keep the tags around it and change just the words a reader will see. A phrase inside the document title affects the browser tab. A phrase in a paragraph changes the page itself. If both mention ten, decide whether both need correction."
         },
         {
-          "title": "Output",
-          "body": "A desktop and mobile preview plus a static HTML/CSS ZIP download that is checked on the actual files being packaged before download is allowed."
+          "title": "Check the result before saving",
+          "body": "Select Check and preview. Compare the heading, the corrected time and the shape of the poster with the original. The offline HTML editor prepares a new static copy. It leaves your source file alone. When you return to the source and type again, the previous download option clears until you check the new version."
         }
       ]
     },
     {
       "id": "approaches",
-      "title": "Three honest ways to edit HTML offline",
-      "body": "“Offline HTML editing” can mean several different jobs, and the right approach depends on whether you mainly need to write code, visually compose a page, or hand over one cleaned static page with evidence about what happened to its files. A desktop code editor such as the editor you already use is the broadest choice. It suits developers who are comfortable reading markup and CSS, managing a project folder and starting a local preview themselves. It also suits people making extensive structural changes or working across many files. Its strength is direct control: every source file remains visible and almost nothing is imposed on your workflow. The trade-off is that path checking, removal review and delivery verification remain your responsibility unless you add separate tools or write your own checks. An installable visual editor is a better fit when page construction is visual and you want a desktop application for ongoing design work. Tools of this kind suit designers and maintainers who repeatedly lay out pages, manipulate components and prefer panels and inspectors to raw source. Installation is part of that choice, as is learning the application's model for projects and assets. Export behavior depends on the application and settings, so it is still worth opening the exported result independently. This no-install browser workspace is for a narrower handoff: you already hold authorized local files for one page and want to make a focused content or layout edit, understand which local resources resolved, see what was removed, preview at two widths and take away a sanitized static package. It claims no capability that is inherently unique to it. A desktop editor can check paths, and other tools can package files. The particular fit here is that asset checking and the check on the files in the download sit in the same local workflow, with no installation and no uploading step. Choose a desktop code editor for unrestricted source work, an installable visual editor for repeated visual design, or this workspace when the delivery report and checked static download matter as much as the text edit. None of these approaches turns a local page into a working server application, and none is the right answer if all you possess is a web address or screenshot.",
+      "title": "When to edit a copy, a source file or a template",
+      "body": "Two changes that look identical in the browser can belong in different places. A printer needs one dated proof. Your website team may need a change that appears on every event page next month. Before using an offline HTML editor, ask who will open the result and whether a future rebuild should retain your changes.",
       "items": [
         {
-          "title": "Desktop code editor",
-          "body": "Best for unrestricted source editing, complex changes and maintainers who already have a preferred local workflow. You bring your own preview and verification process."
+          "title": "A one-off proof for a colleague",
+          "body": "A static download works well when a colleague needs to review wording and layout away from your authoring system. Include the day, time and venue in visible text so the proof makes sense without a working calendar. Send the checked archive and the date of the revision together. Keep the editable original separately for the next round."
         },
         {
-          "title": "Installable visual editor",
-          "body": "Best for ongoing visual construction and component-based design. It suits people willing to install and learn a fuller application."
+          "title": "A source file you will maintain",
+          "body": "Work in your usual text editor if you need to preserve every script, comment or custom attribute. Open a separate copy in this offline HTML editor to see how much of the design survives as static HTML. The result can be useful for a printable reference even when the full web application needs to stay in its original project."
         },
         {
-          "title": "No-install browser workspace",
-          "body": "Best for one authorized page when missing-asset reporting, explicit removal lists, two-width preview and a checked static download belong in one pass."
+          "title": "One change across many pages",
+          "body": "If the hours come from a shared template or content system, update that source through your normal publishing process. Otherwise the next export may put the old time back. Use the standalone copy as a visual proof and include a note naming the source that will need the permanent correction."
         }
       ]
     },
     {
       "id": "workshop-sample",
-      "title": "Start with the print workshop sample",
-      "body": "Open the worked print workshop example in or directly below the workspace and run it unchanged. It contains a missing image and a form on purpose. That is not a broken demo: it lets you see a real report before touching your own files. Read the missing-resource entry first, then look at the removal list for the form. The preview shows the sanitized page rather than pretending those features still work. This gives you two different kinds of result in one run. One is a resource diagnosis: something referenced by the page is not available among the selected local files. The other is a processing decision: interactive markup is intentionally absent from the static output. Keep those categories distinct while you work. A missing image is something you may be able to supply from the authorized source folder. A removed form is not a missing file, and adding another HTML file will not bring form submission back.",
+      "title": "Read the sample report before editing your own files",
+      "body": "Press Try a sample, then Check and preview. You should see Print workshop on a dark green background. The sample has a small HTML document and a stylesheet. It deliberately leaves out the poster and includes a signup form. These choices let you see a successful style mapping, a missing file and a removed feature in one run of the offline HTML editor.",
       "items": [
         {
-          "title": "Run before editing",
-          "body": "Leave the sample text unchanged for the first pass. Note the missing image entry, the form in the removal list, the matched assets and the current preview."
+          "title": "Why the heading is styled",
+          "body": "The document points to type.css. The report maps it to styles.css, which is the name used in the exported package. The dark background and pale heading give you a quick visual check. If you change a color later and the old color persists, make sure you edited the stylesheet associated with the selected page, then run the preview again."
         },
         {
-          "title": "Read the report as actions",
-          "body": "Treat a missing relative path as a prompt to find or correct a local file. Treat a removal entry as documentation of what the static export deliberately excludes."
+          "title": "Why the poster and signup box are absent",
+          "body": "The sample references poster.png without supplying its pixels. That file belongs under Missing. The form and input appear under Removed because the export is a static document. Providing the picture can restore the artwork. Adding a different form field will still leave you without a working signup. For a flyer proof, keep the event details readable without either element."
         }
       ]
     },
     {
       "id": "verified-edit",
-      "title": "Make one edit and run it again",
-      "body": "In the worked example, change the sample's one line of editable text and run the workspace again. Do not judge the change from memory or from the previous preview. The new report and preview are generated with the current files and edit, so the revised wording appears in the rendered page and the downloadable content is rebuilt from that state. Keep structural expectations to the documented behavior: static content and the retained layout stay editable. Scripts, forms and navigation are removed rather than edited. If you were hoping to rename a navigation link, wire up a button, or repair a form's fields, this is the wrong step for that job. You can change eligible text in the static content, but you cannot use the editor to preserve interactive behavior that the sanitizer removes. This boundary is why a second run is more informative than simply editing HTML by hand and assuming the preview kept everything. Your edit is one part of the input; sanitizing, asset resolution, preview generation and packaging are the rest. Running again verifies their combined result. If your change did not appear, confirm that you edited the active sample line and ran the pass again, rather than looking at a stale browser view.",
+      "title": "Make two revisions and catch a stale download",
+      "body": "Return to More options and change Print workshop to Print workshop at noon in the heading. Keep the familiar colors for this first edit. The offline HTML editor builds a fresh result when you run Check and preview. Compare both sizes, then download the archive. Extract it into a folder named for the first revision. Open index.html from there and look for the new words.",
       "items": [
         {
-          "title": "What you can verify",
-          "body": "The changed line appears in the updated preview and belongs to the content from which the next export is built. Retained static layout remains available for editing."
+          "title": "Change one detail at a time",
+          "body": "Go back to the HTML field. Replace noon with two in the afternoon. The extra words may push the last part of the heading onto another line at the smaller width. Check whether the first paragraph and any illustration still have room. If the heading feels crowded, put the time in a separate paragraph and restore the short title."
         },
         {
-          "title": "What not to expect",
-          "body": "Do not expect an edited script, a working form or retained navigation. Their absence from the output is intentional, and the removal report documents that boundary."
+          "title": "Compare the two extracted copies",
+          "body": "Save the second ZIP in a fresh folder. Open the two index files side by side and compare their headings. This catches an easy mistake when the browser appends a number to a repeated download name. The time in the actual file is stronger evidence than a timestamp in the Downloads list."
         }
       ]
     },
     {
+      "id": "edit-new-file",
+      "title": "Start a clean page when the original is unavailable",
+      "body": "Open a fresh workspace and expand More options. In the source field, type a short heading inside an h1 element, followed by a paragraph in a p element. For the workshop, a useful first draft gives the event name, opening time and venue on separate lines. Run the preview before adding images. The offline HTML editor can create a small document from those words alone. Compare that simple version with the busier flyer. Any essential detail a reader cannot find as easily in the full design deserves another look."
+    },
+    {
       "id": "asset-mapping",
-      "title": "Map assets by local relative path",
-      "body": "The asset report resolves references using local relative paths. Matched, missing, conflicting and removed resources are listed separately so that different problems do not blur together. A matched resource resolved to a selected local file. A missing resource points to a path for which the selected input supplied no match. A conflict means the path information does not identify one unambiguous resource. A removed resource belongs to content excluded by the sanitizing rules. Same-named files are never guessed: if two files share a name, the tool does not pick one because it looks convenient. Now perform the recovery step in the sample. Supply the missing image from the sample materials, making sure its local relative location corresponds to the reference, then drop it back into the folder with the rest of the sample and select the folder again or re-run with the corrected file set. Watch the report change. The former missing entry should be resolved into the appropriate result category, while unrelated entries do not need to move. If the report instead shows a conflict, check which files you selected and where each sits relative to the HTML document. If it remains missing, compare the spelling and relative path in the reference with the actual location of the image. Do not respond by downloading a lookalike from the web or choosing a same-named file from another folder; the report is useful precisely because it refuses that guess. This is also the recovery procedure to use on an authorized project: change the file set or path layout, reselect, and run again rather than editing the report's conclusion by hand.",
+      "title": "Find the missing picture without breaking the folder",
+      "body": "A file path is a set of directions from one document to another. The offline HTML editor uses the paths it receives with the selected files. Start with a small folder containing a page called workshop.html, a file named type.css and a pictures folder containing poster.png. Walk the path from the document that mentions the poster.",
       "items": [
         {
-          "title": "Matched",
-          "body": "The relative reference resolved to a selected local resource. It is eligible to be carried into the static result under the tool's processing rules."
+          "title": "A picture next to the HTML",
+          "body": "If the image and page sit side by side, poster.png is a plausible reference. If the picture lives below the page in the pictures folder, use pictures/poster.png. Check the spelling and the file extension, including capitals. Selecting a folder can preserve those relationships when choosing individual files would lose them."
         },
         {
-          "title": "Missing",
-          "body": "The page refers to a local relative path that your selected files did not provide. Supply the authorized original at the referenced location or correct the local reference, then run again."
+          "title": "An image named inside CSS",
+          "body": "A background picture referenced in a stylesheet starts from that stylesheet’s folder. Move the stylesheet below a styles folder and its relative path to the picture can change. Write down the original locations before rearranging the files. Compare the background in the preview with the copy you intend to deliver."
         },
         {
-          "title": "Conflicting",
-          "body": "The selection does not provide an unambiguous resolution. Check duplicate names, folder placement and the exact relative reference instead of choosing arbitrarily."
+          "title": "Two images with the same filename",
+          "body": "A speaker portrait and the venue logo might both be called cover.png in different folders. Open the expected picture and note an unmistakable feature. Check that same feature in the preview. A correct-looking filename alone cannot tell you which artwork the offline HTML editor found. Prefer clear folder paths for these cases."
         },
         {
-          "title": "Removed",
-          "body": "A resource associated with excluded content is documented separately from ordinary missing files. Adding files will not restore removed behavior."
+          "title": "A link to another page",
+          "body": "An address for directions.html points outside the selected document. The link text can remain even though its destination is removed from the static copy. A simple jump to a section within the same page can survive when the section has the matching ID. Open the extracted file and try the jump yourself."
         }
       ]
     },
     {
       "id": "preview-export",
-      "title": "Preview both widths and check the actual download",
-      "body": "After the report looks right, inspect the sanitized result at desktop and mobile widths. Use the desktop view to check the retained composition, image placement and line lengths, and the mobile view to see whether the same static content remains readable and ordered sensibly in a narrow layout. These previews are views of the sanitized result, not proof by themselves that the files on your disk match what you saw. The export is a static HTML/CSS ZIP, including the local image resources that belong to the result. Before download, the actual files being packaged are checked. That distinction matters: a preview can look acceptable while a packaging problem or a newly introduced reference still needs attention. If the check does not pass, download is not released; return to the report, correct the input or edit, and run the process again. Any new edit invalidates the previous check. Changing text after a pass therefore requires another run and another check before you export. Once downloaded, unzip the package into a fresh folder and open the HTML independently to confirm that it works as a static page with its packaged relative resources. This final habit checks the artifact you will hand to a colleague, not merely the state of the workspace.",
+      "title": "Read the page at two widths, then test the ZIP",
+      "body": "Use Desktop at 1024 pixels for the overall layout and Mobile at 375 pixels for a narrow reading check. Neither view is a promise about a particular phone or printer. The offline HTML editor helps you notice what shifts between those two sizes. The receiving device can still have a different font or text size.",
       "items": [
         {
-          "title": "Preview check",
-          "body": "Compare desktop and mobile widths for retained content and layout, while remembering that scripts, forms, navigation and external behavior are not part of the result."
+          "title": "Look at the line after the change",
+          "body": "A wider heading can move the venue below the first screen. A longer street address can push a column wider than the display. Read the new sentence, the one above and the one below it. If a small edit makes the essential detail hard to find, shorten the heading or move that detail earlier in the document."
         },
         {
-          "title": "Download check",
-          "body": "A failed check usually traces to a reference the newest edit introduced or a packaged file that no longer matches the report; read the newest report entries before retrying rather than pressing download again. Re-run after every new edit, then unpack and open the exported HTML independently."
+          "title": "Try a clean extraction",
+          "body": "Open the ZIP in a new location away from the original assets. Keep index.html, styles.css and any exported images together. Open the page from that folder and inspect the color, heading and poster. Sending only index.html can produce a plain document even after a successful preview in the offline HTML editor."
         }
       ]
+    },
+    {
+      "id": "confirm-fonts",
+      "title": "Why the same sentence wraps differently",
+      "body": "Compare the words at the end of each line. If a venue name wraps in the archive but fits in the preview, check whether the design depends on a font your recipient lacks. Try a familiar system font in the editable stylesheet and repeat the check at the narrower width. Leave breathing room beside the longest word. Long unbroken strings and fixed column widths often cause more trouble than an extra sentence in a paragraph."
     },
     {
       "id": "limits",
-      "title": "Limits of the offline editor",
-      "body": "The preview runs in a no-script sandbox under a restrictive content security policy. Scripts, external requests, navigation and remote URL fetching are blocked. Nothing is uploaded: the files you select are processed on your device, and the workspace does not fetch missing resources from remote hosts to make the preview look complete. Server features such as forms and logins do not come across. Their submission targets, sessions, databases and server-side validation are not present in a static export, so retaining their appearance would be misleading. The same boundary applies to checkout controls, tracking code, dynamic embeds and behavior that depends on a remote service. This is also not a general source-code editor, a whole-site migration tool, or a way to rebuild a page from a URL or screenshot. Complex layouts may need attention after sanitizing, and a mobile preview does not replace testing with the recipient's browser. Plan limits for larger migrations are listed under [pricing](/pricing/). Use the workspace for one authorized static page when a clear resource report and a clean downloadable result are more valuable than preserving interactive behavior. If the job depends on those features, keep them in their proper server environment rather than trying to force them through a static export.",
+      "title": "What an offline copy can prove",
+      "body": "A checked archive confirms that the package could be written and read back. It cannot tell you whether noon is the correct opening time or the right sponsor logo is on display. Ask someone familiar with the event to review those details before the file replaces a previous proof.",
       "items": [
         {
-          "title": "Troubleshooting: the report does not change",
-          "body": "Confirm that you reselected the corrected folder or file set and ran the pass again. Editing a disk file outside the browser does not automatically replace the files already selected in the workspace."
+          "title": "Work with authorized local material",
+          "body": "Use your own documents or files you have permission to adapt. A screenshot contains pixels, so it cannot supply the heading text, styles and image references expected by this offline HTML editor. If a colleague sends only a picture or a web address, request the original local files or a static export from the project."
         },
         {
-          "title": "Troubleshooting: the export is unavailable",
-          "body": "Treat it as a blocked delivery check, not a browser download fault. Read the current report, resolve the cause, and run again after your changes so fresh actual files can be checked."
+          "title": "Check what still depends on a server",
+          "body": "A page that fills itself from a database may open with very little content. Ask for a static version containing the approved text. Keep registration, payments and account actions in the maintained service. Remove any instruction that asks a reader to use a control missing from the exported proof."
         },
         {
-          "title": "Troubleshooting: an image is missing in the independent open",
-          "body": "Keep the exported folder structure intact. Check that you opened the HTML inside the unpacked package and that the referenced image was present and matched in the run you exported."
+          "title": "Save before closing",
+          "body": "Download both the proof and any revision you intend to keep before leaving the tab. Keep an editable source copy elsewhere. The offline HTML editor handles one selected page per check. For the current distinction between that workflow and planned workspace options, see [pricing](/pricing/)."
         }
       ]
     },
     {
+      "id": "recovery-note",
+      "title": "Recover from selecting the wrong folder",
+      "body": "If the preview suddenly opens a different flyer, pause before editing. Look for the entry selector when several HTML files were loaded. Choose the intended file, run the check again and compare its heading and time with the source. If it is still missing, keep the last good download, choose the correct files and repeat only the unverified edit. The original on disk is still the reference for a fresh start."
+    },
+    {
       "id": "next-step",
-      "title": "Run the tool with the result you want to verify",
-      "body": "Use the same sequence on a real page only after the sample makes sense: select the authorized local files, read the asset and removal report, make one static edit, supply or correct missing resources by local relative path, run again, inspect desktop and mobile, and export only after the current files pass the download check. For the steps that let you confirm locally in the browser's own network tools and offline mode, use the [self-verification steps](/verify-no-upload/). The main file-based workspace also remains available on the [home page](/), but you do not need to leave this page to run the editor described above.",
+      "title": "Verify your own document",
+      "body": "Choose a page with a short heading and one picture for your first run. Write down the old text and the intended replacement. After one successful edit, open the archive away from your source folder and ask a colleague to find the changed line. To check local behavior while the offline HTML editor is already loaded, follow the [self-verification steps](/verify-no-upload/). For a broader look at moving an authorized local page into a static package, visit the [home page](/).",
       "items": [
         {
-          "title": "Run the editor",
-          "body": "[Choose local files in the workspace above](#workspace)"
+          "title": "Ready for another page?",
+          "body": "Save the current archive before you choose another source. [Choose local files in the workspace above](#workspace) and check the filename before you begin the next revision."
         }
       ]
     }
