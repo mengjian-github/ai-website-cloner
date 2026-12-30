@@ -1410,7 +1410,7 @@
         },
         {
           "title": "Single-page offline editing in practice",
-          "body": "You were sent one HTML file and need to change a paragraph without a server. Load the file plus its CSS and images, edit in the source editor, preview, and export a ZIP that carries your edit with everything still resolving. Nothing is uploaded anywhere, so you can hand the result to a colleague as files, not as an account or a link that expires."
+          "body": "You were sent one HTML file and need to change a paragraph without a server. Load the file plus its CSS and images in the [offline html editor](/offline-html-editor/), edit in the source editor, preview, and export a ZIP that carries your edit with everything still resolving. Nothing is uploaded anywhere, so you can hand the result to a colleague as files, not as an account or a link that expires."
         },
         {
           "title": "The no-upload self-check in practice",
