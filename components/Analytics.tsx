@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import siteConfig from "../lib/site-config.json";
+import { mayReport } from "../lib/shipsite-events";
 
 type Tags = {
   ga4?: string;
@@ -15,6 +16,8 @@ type Queue = ((...args: unknown[]) => void) & { q?: IArguments[] };
 export default function Analytics() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    // GPC/DNT and the site's measurement mode decide whether measurement runs at all.
+    if (!mayReport()) return;
     const tags = (siteConfig as { analyticsTags?: Tags }).analyticsTags;
     if (!tags) return;
     const { ga4, clarity, gtm, cloudflare, plausible } = tags;

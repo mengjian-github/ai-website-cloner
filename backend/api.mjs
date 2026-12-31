@@ -32,11 +32,11 @@ export async function record(ctx,name,path,props={},id=random().slice(0,16),sid=
 // evs_ id of 16 lowercase hex digits. The public events route below refuses every
 // one of these names with 400 and stores nothing, so a page cannot forge them.
 export const SERVER_EVENTS=['checkout_started','checkout_completed','checkout_expired','checkout_error','payment_failed','purchase','refund','paid_task'];
-const serverProps=/^(plan|plan_id|offer_id|variant|moment|ref|order_id|provider|task_id|debit_id|delivery|amount_usd|test|reason|state|probe|site_version_id)$/;
+const serverProps=/^(plan|plan_id|offer_id|variant|moment|ref|order_id|provider|task_id|debit_id|delivery|amount_usd|test|reason|state)$/;
 export async function recordServer(ctx,name,path,props={},id=random().slice(0,16)){
  if(!SERVER_EVENTS.includes(name))throw Error('event_name');
  const safe={};
- for(const [k,v] of Object.entries(props||{}))if(serverProps.test(k)&&((typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean'||(typeof v==='string'&&/^[\w .:/+-]{1,80}$/.test(v))))safe[k]=v;
+ for(const [k,v] of Object.entries(props||{}))if(k!=='site_version_id'&&k!=='probe'&&serverProps.test(k)&&((typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean'||(typeof v==='string'&&/^[\w .:/+-]{1,80}$/.test(v))))safe[k]=v;
  if(ctx.probe)safe.probe=1;
  const version=ctx.env?.SHIPSITE_EVENT_VERSION;if(typeof version==='string'&&isVersion(version))safe.site_version_id=version;
  await ctx.sql("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)",'evs_'+(/^[0-9a-f]{16}$/.test(id)?id:random().slice(0,16)),name,/^\/[a-z0-9_/-]{0,100}$/.test(path)?path:'/',JSON.stringify(safe),new Date().toISOString(),'').run();
