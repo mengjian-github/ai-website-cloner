@@ -259,6 +259,16 @@
       "navLabel": "Offline HTML editor",
       "lastModified": "2026-12-25",
       "canonical": "/offline-html-editor/"
+    },
+    {
+      "path": "/privacy-policy-for-a-local/",
+      "contentKey": "privacy-policy-for-a-local",
+      "title": "Privacy Policy for a Local HTML Tool | AI Website Cloner",
+      "description": "What a no-upload HTML tool's privacy policy must say about files staying in the browser, how to verify the claim in the Network panel, and how job summaries stay anonymous.",
+      "index": true,
+      "navLabel": "Local tool privacy policy",
+      "lastModified": "2026-12-30",
+      "canonical": "/privacy-policy-for-a-local/"
     }
   ],
   "nav": [
@@ -989,6 +999,10 @@
         {
           "label": "Privacy",
           "href": "/privacy/"
+        },
+        {
+          "label": "Local tool privacy policy",
+          "href": "/privacy-policy-for-a-local/"
         },
         {
           "label": "Terms",

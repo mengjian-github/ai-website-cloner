@@ -26,7 +26,7 @@ export default function VerifyNoUploadPage({content,route,config}:NativeRoutePro
  ))}
  {!!content.faq?.length&&<Section title="FAQ and run it again with the tool" lead={rich("Read all the way through? Run the check again on the workspace itself: [open the tool](/), clear the log and process one of your own pages.")}>
   <Faq items={content.faq.map(f=>({...f,answer:rich(f.answer)}))}/>
-  <p>If the question left is legal — whether you also need a privacy policy local html tool visitors can rely on — that document is written and maintained separately; this experiment is evidence about behavior, not legal advice.</p>
+  <p>If the question left is legal — whether you also need a [privacy policy for a local HTML tool](/privacy-policy-for-a-local/) — that document is written and maintained separately; this experiment is evidence about behavior, not legal advice.</p>
  </Section>}
  <Closing title="Where to go next" line="Try the check on the workspace itself: open the tool, run one of your own pages and watch the network panel stay quiet." action={<>
   <a className="download" href="/">Open the workspace</a>

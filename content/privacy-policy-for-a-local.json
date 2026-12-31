@@ -1,0 +1,136 @@
+{
+  "title": "Privacy Policy for a Local HTML Tool | AI Website Cloner",
+  "description": "What a no-upload local HTML tool's privacy policy must state about files staying in the browser, how to verify the claim in the Network panel, and a section-by-section reading of the AI Website Cloner privacy policy.",
+  "h1": "Privacy Policy for a Local HTML Tool",
+  "heroText": "If your HTML tool runs in the browser, your privacy policy has to say so in plain words — and let a visitor check it. Here is what the document should state, how to test the no-upload claim yourself, and a worked example that reads the AI Website Cloner policy section by section.",
+  "ctas": [
+    { "label": "Check the no-upload claim yourself", "href": "/verify-no-upload/", "primary": true },
+    { "label": "Read the live privacy policy", "href": "/privacy/" }
+  ],
+  "sections": [
+    {
+      "id": "policy-must-say",
+      "title": "What a local tool's privacy policy must say about files staying in the browser",
+      "body": "A no-upload claim is only useful when the policy names what happens to the file at each stage. Start with the file itself, then the small things the browser still sends, then the work that does cross the network. A policy that only says \"we respect your privacy\" tells a visitor nothing they can hold the tool to.",
+      "items": [
+        {
+          "title": "The file is read in the browser, not sent",
+          "body": "Say plainly that the file you choose is opened and processed by your own browser, that its contents and file name are never transmitted to the owner's server, and that the result is produced on your device. Name the action that does this — import, migrate, edit, export — so the sentence is about the tool, not about the website in general."
+        },
+        {
+          "title": "What is kept, and for how long",
+          "body": "State whether the tool stores anything after the tab closes. If it keeps a saved project in browser storage, say so and say where it lives. If nothing is retained unless you save it, say that too, and note that a downloaded ZIP is a copy you control."
+        },
+        {
+          "title": "What does leave the device",
+          "body": "List the traffic that does cross the network: page assets, anonymous usage events, the account email when you sign in, payment data at the payment provider, and any message you send through the contact form. Each one gets a line of its own so a visitor can tell file content from account data."
+        },
+        {
+          "title": "An accountability sentence",
+          "body": "Finish with who owns the site, how a visitor asks for access or deletion, and where the rest of the policy lives — the cookie notice, the refund terms and the contact page. A policy that promises local processing should also link to a way to verify it."
+        }
+      ]
+    },
+    {
+      "id": "network-panel-check",
+      "title": "How to verify the no-upload claim yourself with the browser Network panel",
+      "body": "You do not have to take the claim on trust. A browser's Network panel shows every request the page makes, and a local tool that truly keeps your file on the device leaves the log looking a particular way while it works. Open the tool on a test page you are allowed to use and follow these steps.",
+      "items": [
+        {
+          "title": "Open the Network panel and clear it",
+          "body": "Open developer tools, choose the Network tab, and press the clear button so the log starts empty. Leave the filter on All and keep the request list visible while you work."
+        },
+        {
+          "title": "Load the tool, then clear once more",
+          "body": "Loading the page makes its normal asset requests. Clearing after the page is ready separates what the site needs to render from what your file triggers."
+        },
+        {
+          "title": "Pick or drop your test file and run the tool",
+          "body": "Watch the request list while the progress state moves. A local run adds no request carrying your file: no upload, no fetch with the file body, no form post."
+        },
+        {
+          "title": "Search the log for the file name and its content",
+          "body": "Type the file's name into the filter, then search the request list for a string that only exists inside the file. Neither appears in any request to the site's own host."
+        },
+        {
+          "title": "Let the result finish and compare it offline",
+          "body": "When the tool reports done, download the result and open it from your own disk. The extracted output matching the page you supplied, with an empty network log for the run, is the evidence the policy is describing."
+        }
+      ]
+    },
+    {
+      "id": "device-vs-server",
+      "title": "Where processing happens on the device versus on the server",
+      "body": "A local tool is rarely a hundred percent offline. The boundary is the thing a privacy policy should draw, and the tool's own interface can show it: everything done to your file happens in the tab, while the site's server handles the account, the purchase and the anonymous counts."
+    },
+    {
+      "id": "why-account-payment-cookies",
+      "title": "Why an accepted local-only tool still needs an account, payment and a cookie notice",
+      "body": "A visitor who has just checked an empty Network log can reasonably ask why the site still wants an email or shows a cookie banner. The answer is that these belong to the site around the tool, not to the file processing, and the policy should keep the two apart.",
+      "items": [
+        {
+          "title": "The account carries the plan, not the files",
+          "body": "Signing in with Google gives the site an email address so a paid plan's allowance and receipts follow you across browsers. The file you pick never travels with that sign-in; the account record holds the email and plan state, not project content or file names."
+        },
+        {
+          "title": "Payment details stay with the payment provider",
+          "body": "Checkout opens the payment provider's own hosted page, so card details go straight to the provider and never reach this site. The site keeps the order result — which plan was bought and that payment succeeded — tied to the account email so the allowance can be granted."
+        },
+        {
+          "title": "A cookie notice covers the site shell",
+          "body": "Cookies and local storage are used for sign-in session, preferences and basic usage counting. A notice is required because those are stored in the browser, even when the tool's own file processing never writes a cookie."
+        },
+        {
+          "title": "The free local tool does not ask for any of it",
+          "body": "The core migrate-and-export flow runs without an account, so the account, payment and cookie lines can be read as what the paid plans add, not as a condition of using the tool locally."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: reading the AI Website Cloner privacy policy section by section",
+      "body": "The live policy on this site is short and can be read in about two minutes. Going through it in order shows how each section answers one of the questions above — and where the policy points to another page for detail."
+    },
+    {
+      "id": "job-summaries",
+      "title": "How job summaries stay anonymous",
+      "body": "A local tool still needs to know whether a job finished, and the site's owner likes to know whether a format works. A job summary is the smallest record that answers that: what kind of job ran, how large it was, and whether it succeeded. It never includes the file's content, its name, its path or a screenshot of the page.",
+      "items": [
+        {
+          "title": "What is recorded",
+          "body": "Job type (for example, a migrate run or a static export), rough size, the input format and a success or error state. These are the fields needed to spot a broken format or a crash."
+        },
+        {
+          "title": "What is never recorded",
+          "body": "File contents, file names, folder paths, extracted text, images from the page and anything typed into the tool's editor. There is no field for them in the record."
+        },
+        {
+          "title": "What it is used for",
+          "body": "Counting how often the tool is used and spotting failures so the owner can fix them. It is not joined to an account, so a summary cannot be traced back to a person or to the page they migrated."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a local-only HTML tool legally need a privacy policy?",
+      "answer": "In most places a site that has an account, a payment, a contact form or analytics needs to state what it handles, and a policy is the usual place to do it. The point of writing one for a local tool is to keep the file-handling sentence specific and separate from the account and payment sentences."
+    },
+    {
+      "question": "If the file never leaves my browser, why does the policy mention a server at all?",
+      "answer": "Because the site still serves the page, runs sign-in, takes payment through a host and keeps anonymous job summaries. Naming those pieces is what makes the local-processing claim believable instead of leaving the reader to guess."
+    },
+    {
+      "question": "What should I look for in the Network panel to be sure nothing was uploaded?",
+      "answer": "Clear the log after the page loads, run the tool on a test file, and search the remaining requests for the file's name and for text that only appears inside the file. No request to the site's host should contain either."
+    },
+    {
+      "question": "Are job summaries personal data?",
+      "answer": "They are designed not to be. A summary holds job type, size, format and outcome with no file name, content or account link. The policy should list those fields explicitly so the design can be checked."
+    },
+    {
+      "question": "Where is the rest of the legal text?",
+      "answer": "The live policy is on the privacy page, the cookie usage is on the cookie policy page, refund terms are on the refund page, and general terms are on the terms page."
+    }
+  ]
+}

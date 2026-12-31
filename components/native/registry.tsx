@@ -14,6 +14,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import VerifyNoUploadPage from "./VerifyNoUploadPage";
 import OfflineHtmlEditorPage from "./OfflineHtmlEditorPage";
+import PrivacyPolicyForLocalPage from "./PrivacyPolicyForLocalPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/verify-no-upload/": VerifyNoUploadPage,
   "/offline-html-editor/": OfflineHtmlEditorPage,
+  "/privacy-policy-for-a-local/": PrivacyPolicyForLocalPage,
 };
 
