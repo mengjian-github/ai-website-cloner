@@ -42,7 +42,7 @@
       "copyContractRef": "copy:5fe6004a03ddcaa598d24315c20b39ab808fb28e91acd3c685ec46fbe8e0fa75",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-18"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/about/",
@@ -242,11 +242,11 @@
       "path": "/verify-no-upload/",
       "contentKey": "verify-no-upload",
       "role": "guide",
-      "title": "Local HTML privacy: verify your files are never uploaded",
-      "description": "Want to clone a page without your HTML leaving your device? Open the browser network panel and watch this local tool process files with zero uploads.",
+      "title": "Verify No Upload for Local HTML Files | AI Website Cloner",
+      "description": "Inspect browser requests while processing a test HTML file. Check for file contents in requests, identify activity events and compare the extracted files offline.",
       "index": true,
       "navLabel": "No-upload check",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-30",
       "canonical": "/verify-no-upload/"
     },
     {

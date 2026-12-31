@@ -1,102 +1,158 @@
 {
-  "title": "Verify No Upload — prove a local HTML tool sends nothing",
-  "description": "Check in your own browser's Network panel that this local HTML tool uploads nothing: no file, font, image or tracking request leaves your device while pages are processed.",
+  "title": "Verify No Upload for Local HTML Files | AI Website Cloner",
+  "description": "Inspect browser requests while processing a test HTML file. Check for file contents in requests, identify activity events and compare the extracted files offline.",
   "h1": "Verify no upload before you trust a local HTML tool",
-  "heroText": "One short check settles it: clear the Network panel, run your files, watch the log stay empty. The sections below show what a pass and a fail look like.",
+  "heroText": "To verify no upload of your documents, inspect the requests made while choosing files, previewing a page and downloading the ZIP. This workspace can run offline. When connected, the site also tries to report activity.",
   "ctas": [
-    { "href": "/", "label": "Open the workspace" }
+    {
+      "href": "/",
+      "label": "Open the workspace"
+    }
   ],
   "sections": [
     {
       "id": "bottom-line",
-      "title": "Bottom line: which files stay on your device",
-      "body": "The short answer first: every file you give this workspace stays on your device. Your browser reads each HTML, CSS, image and font file from your disk with the File API, processes it in the tab's memory, and writes the finished ZIP back to your disk. Nothing is uploaded, no account is asked for, and no server receives a byte. The rest of this page is the evidence for that sentence — plus the honest limits of what the check proves and what a static migration keeps.",
+      "title": "Read the file claim before opening your folder",
+      "body": "A local editor can process a picture inside a browser tab while the site records that someone pressed Download. To verify no upload of your files, look at what the browser tries to send during each step. For this workspace, the difference matters. Our browser attempted to send activity events even though we could produce the same exported documents with the connection turned off.",
       "items": [
-        { "title": "Files you select", "body": "Stay on your disk. Reading happens through the browser's File API; there is no address to send them to." },
-        { "title": "The preview", "body": "Renders inside the tab, self-contained, with scripts stripped and no external requests." },
-        { "title": "The ZIP you download", "body": "Assembled in memory and saved by your browser's own download mechanism, never fetched from anywhere." }
+        {
+          "title": "Decide what would stop the job",
+          "body": "If your rules prohibit any outgoing activity, treat a request attempt as a reason to pause. Run a disconnected test using throwaway files and check what happens when the connection returns. If your rules concern the contents of a document, examine the request address and body as well. A filename alone can disclose a client or project. Leave real names out of the test."
+        },
+        {
+          "title": "Use an example you can recognize",
+          "body": "Make a folder containing two simple HTML pages and a small picture you own. Give the picture an ordinary name like ring.png. Put a distinctive invented phrase in a paragraph, for example Zircon audit-49. Keep that phrase out of the address bar and out of the name of your browser profile. You want to know where it came from if you find it in a request."
+        },
+        {
+          "title": "Write down what you expect",
+          "body": "List the two page titles, the path to the image and the invented phrase. Note which text belongs to which page. To verify no upload of a particular input, you need to know that the workspace read it. A blank preview and an empty log could both result from picking the wrong folder."
+        }
       ]
     },
     {
       "id": "scope",
-      "title": "What this page can verify — and what it cannot promise legally",
-      "body": "This page verifies a technical fact, and only that: after you clear the Network log, processing your files produces no outbound requests, and the same flow still works with your connection cut. That is reproducible — anyone can run the experiment in the next section and get the same empty log. What this page cannot do is make legal promises. If you came here searching for a privacy policy local html tool owners can publish, that is a different document: written and kept current by whoever operates a site, stating what data is collected, why and on what basis. A network-panel experiment is evidence about behavior; it is not legal advice, it does not make a site compliant, and it cannot substitute for that document. When you want to act on what the check shows rather than only prove it, the [offline html editor](/offline-html-editor/) gives you a browser workspace that edits those same local files directly.",
+      "title": "Separate the page load from the file check",
+      "body": "Open the [workspace](/) in a fresh tab. Let it finish drawing the controls before you choose anything. Open your browser's developer tools, select Network, and make sure recording is on. Use the full request list. A narrow filter for images or documents can hide a small activity report. Leave the tools open while you work through the example.",
       "items": [
-        { "title": "Verifiable here", "body": "Zero upload during processing, preview and download — measurable in your own browser, repeatable any day." },
-        { "title": "A legal question, not a technical one", "body": "Whether a site's privacy policy is accurate and adequate depends on everything the site does, not on one tool." },
-        { "title": "What you can tell a client", "body": "That the files were processed on your machine — you watched the log. Not that they are 'legally protected'; that is a different conversation." }
+        {
+          "title": "Record the idle traffic",
+          "body": "Wait a few seconds without touching the file picker. Note the site address, any page view and the time it appeared. Our session showed a page_view event before we chose a folder. Save a brief note about that first interval, then clear the display. Clearing the display gives you a new starting point. The browser remains connected and can still make requests."
+        },
+        {
+          "title": "Keep the destination in view",
+          "body": "When you verify no upload during a local edit, include requests back to the same site. A relative address beginning with /api/ can send information to the host that delivered the editor. Click a row and read the full request URL and method. Check the query string, then look for the payload or request body. A method alone tells you very little about the contents."
+        },
+        {
+          "title": "Set aside unrelated activity",
+          "body": "Extensions and other open pages can introduce noise. Repeat the same steps in a clean profile with the same throwaway folder if a request is unfamiliar. Compare the initiator and timing. A page view can arrive late, and an event generated by choosing a file can appear after the next button press. Avoid assigning every row to the last thing you clicked."
+        }
       ]
     },
     {
       "id": "network-check",
-      "title": "Run a zero-upload experiment in your browser's Network panel",
-      "body": "Any browser tool that claims to be local can be checked in about a minute. Browsers record every request a page makes, and you can read that log yourself. The steps below run one zero-upload experiment end to end, then repeat it offline so the result does not depend on trusting the tool's own messages.",
+      "title": "Run the folder check while connected",
+      "body": "To verify no upload during selection, begin with a folder that has index.html at its top level, pages/about.html one level down and img/ring.png alongside the pages folder. Give the first document the title Home and the second the title About. In the first document point the image at img/ring.png. From the second document use ../img/ring.png to reach the same file.",
       "items": [
-        { "title": "Open the Network panel", "body": "In Chrome, Edge or Firefox press F12 and click the Network tab; in Safari enable the Develop menu, then Show Web Inspector → Network. Keep the panel visible the whole time." },
-        { "title": "Clear the log", "body": "Click the circle-slash icon (or press Ctrl/Cmd-E). A clean log means every row you see later belongs to the run you are about to do, not to the page load." },
-        { "title": "Select your files and process a page", "body": "Pick an HTML file with its CSS and images from your disk and start the run. Watch: zero new rows appear while processing. A local read through the File API is not a network request — the panel records fetches, not disk reads." },
-        { "title": "Download the ZIP", "body": "Save the packaged result. The Network panel stays exactly as it was: no request for the download itself, because the archive never travels through a server." },
-        { "title": "How to go offline", "body": "In the Network panel set the throttling dropdown to Offline, or switch off Wi-Fi, or use a private window with the network disconnected. Then run the whole flow again from a fresh page load." },
-        { "title": "What an offline pass looks like", "body": "The tool loads (from cache), your files are selected, processing finishes and the ZIP downloads. If a tool genuinely needs a server, this is where it fails — an error, an empty preview or no download. A full run offline is the strongest single proof that the work happens on your machine." },
-        { "title": "Pass", "body": "The log stays empty from clear to finished ZIP. The claim 'no upload' is demonstrated, for this run, in your browser." },
-        { "title": "Suspect", "body": "New rows appear during processing: any POST, or a request to a host you did not initiate. Check the Method and Origin columns; a POST is a send, and a third-party host is a dependency worth questioning." },
-        { "title": "Not applicable", "body": "Rows that fire before you clear the log (page assets), or that your own clicks cause elsewhere. They are not uploads of your files; do not count them against the run." },
-        { "title": "Troubleshooting: the log refills while you read it", "body": "The page itself may poll or prefetch. Clear the log immediately before you press Start, then judge only the rows that appear between Start and the finished ZIP." },
-        { "title": "Troubleshooting: you cannot tell which request did what", "body": "Sort by Initiator to see which script caused each request. Requests caused by the tool's own page frame are page traffic; requests caused while your files are being processed are what the experiment judges." },
-        { "title": "Troubleshooting: the offline run behaves oddly", "body": "A cached page can look dead before it truly is. Hard-reload once while still online so all assets are fresh, clear the log, then cut the connection and run. If the tool still processes and downloads, the pass stands." }
+        {
+          "title": "Choose the folder",
+          "body": "Select Choose a folder and pick the parent containing both documents. Find Page to check and read the two filenames. If only one appears, return to the picker and check that you chose the parent. Select index.html and look at the Network list before continuing. We saw a file_selected activity event during the folder run."
+        },
+        {
+          "title": "Inspect the first preview",
+          "body": "Press Check and preview. Read the Mapped list and look for the ring. The example maps it to images/1-ring.png. Switch between the desktop and mobile preview buttons and look at the position of the image relative to the text. The same picture should be recognizable at both widths. Record any new requests and keep the view open through download."
+        },
+        {
+          "title": "Keep the first archive separate",
+          "body": "Choose Download checked ZIP. Save the result in a folder called Home export and extract it there. Check whether the browser recorded an export event. The ZIP file in your downloads folder is an output. To verify no upload of the original picture, inspect the outgoing data independently of the fact that you received a download."
+        },
+        {
+          "title": "Select the other page",
+          "body": "Switch Page to check to pages/about.html. The previous download link clears. Run Check and preview again and look for the About title. Download into a different folder. Each archive calls its document index.html, so the same name on disk can refer to two different pages. Compare the titles inside those files before judging the second result."
+        }
       ]
     },
     {
       "id": "worked-sample",
-      "title": "Worked sample: what to check line by line with a print-workshop file set",
-      "body": "Here is a complete pass with a concrete set, so you know what a clean run looks like before you try your own. The sample is a print-workshop handoff: workshop-poster.html (a single saved proof page, about 18 KB), its stylesheet workshop.css in the same folder, a fonts/ directory holding brandon-regular.woff2 and brandon-bold.woff2 referenced by two @font-face rules, and logo.svg used in the header. Copy the structure, substitute your own files, and read the report line by line as below.",
+      "title": "Read a real activity report",
+      "body": "We repeated this exercise with the site loaded in desktop and phone layouts. The browser attempted POST requests to /api/_site/events on the same host. Our test intercepted these attempts before transmission. The visible names included file_selected, task_start, task_complete and export. We could inspect the proposed request bodies. We cannot tell from that exercise what a server would retain after receiving them.",
       "items": [
-        { "title": "0:00 — load the tool and the sample set", "body": "Open the workspace. Nothing is selected yet, no sample is preloaded, and the Network log is empty — those empty input places are themselves a signal: the tool is waiting for your files, not offering you someone else's." },
-        { "title": "0:20 — clear, then load the workshop files", "body": "Clear the Network log, then drop the folder holding workshop-poster.html, workshop.css, fonts/ and logo.svg in one drop. The log stays at zero requests: the File API reads each file straight from your disk. Read back what was selected — every workshop file listed once, nothing extra, no request row for any of them." },
-        { "title": "0:40 — read the report line by line", "body": "Matched: workshop.css resolves from the <link href=\"workshop.css\"> in the poster; logo.svg resolves from <img src=\"logo.svg\">; both brandon-regular.woff2 and brandon-bold.woff2 resolve from their @font-face src urls. Missing: images/cover.png, referenced once in the poster body but not inside the folder you dropped — listed as missing, never fetched. Stripped: the poster's single inline script tag." },
-        { "title": "1:10 — preview and download", "body": "The desktop and mobile previews render the poster with the local stylesheet, both fonts and the logo, cover.png showing as a listed gap. Download the ZIP; the panel still shows no new rows, because the archive is assembled in memory and saved locally." },
-        { "title": "How this sample differs from a plain article page", "body": "An article.html with one style block and one chart.png exercises only matched-or-missing. The workshop set adds a fonts/ folder, so you can see each @font-face resolve on its own line, and a deliberate gap — cover.png — so you can see exactly how a missing file is reported: named, referenced, never fetched, never silently substituted." },
-        { "title": "Limitations of the sample check", "body": "The check verifies structure, not rendering fidelity: it proves which references resolve to your files, not that the poster looks identical in print. If workshop.css pointed at Google Fonts instead of fonts/, that remote reference would stay a reference — nothing is fetched from the other host, and the exported page would request the font at view time from Google. Scripts are stripped, so JavaScript behavior is out of scope by design." },
-        { "title": "Troubleshooting the sample", "body": "A file missing from the report: check it was inside the dropped folder and that the filename case matches the reference exactly. Fonts not applying in preview: the font-family name in the @font-face rule must match the one workshop.css uses. A file missing from the ZIP: re-select the whole folder in one drop rather than picking files one by one." }
+        {
+          "title": "Identify the fields",
+          "body": "For the task events we inspected, the top-level fields were name, path, props and sid. The props object contained site_version_id and probe. A session identifier can matter to a privacy review even if it contains no part of the selected document. Keep identifiers out of any screenshot or note that you plan to share."
+        },
+        {
+          "title": "Compare the marker",
+          "body": "In More options add the invented phrase to a paragraph in the About page. Run the check again and open the new export to find it. Then search the request details for that phrase and the original filenames. In our example the phrase appeared in the downloaded page. The inspected event bodies contained no match for the phrase or the tested file paths."
+        },
+        {
+          "title": "Understand the limit of a text search",
+          "body": "A missing string alone cannot verify no upload of an image. Binary content, a transformed value or a different encoding may leave no readable match. Look at the body type and size and expand any nested fields. If you cannot inspect a request well enough to describe it, leave that part of the check open and keep private files out of the workspace."
+        },
+        {
+          "title": "Record a precise result",
+          "body": "A useful note lists the action, destination, observed field names, whether the request was allowed to leave and whether your marker was present. Someone repeating your test can compare their own results without needing your original files. An entry saying only that the tool passed would lose the important fact that event requests were attempted."
+        }
       ]
     },
     {
       "id": "reading-requests",
-      "title": "How to read network requests for external fonts, images and analytics scripts",
-      "body": "External fonts, images and analytics scripts behave differently from your local files, and the Network panel shows the difference. Reading a local file produces no request at all; loading a remote resource produces a GET to another host. So an empty log during processing means your files stayed put, while requests to other hosts mean the page or its output still depends on someone else's server.",
+      "title": "Repeat the work with the connection off",
+      "body": "Load the workspace before disconnecting. In the Network panel select Offline or disconnect the test device. Confirm the browser reports that it is offline. Keep the original tab open. Refreshing at this point tests whether the site can start from a saved copy, a separate question from whether the loaded tool can process your files.",
       "items": [
-        { "title": "Why this differs from URL-based cloning", "body": "A URL-based cloner fetches a remote page from its server and copies it; its network log is busy by construction, and your content travels to and from that server. This tool inverts the flow: you provide the page, the tool never fetches the address, and every file you give this workspace stays on your device — nothing is uploaded, and no server receives a byte. Same Network panel, opposite direction of traffic." },
-        { "title": "Reading files: the File API", "body": "When you select files, the browser hands the page File objects pointing at your disk. Reading them is a local operation — it cannot appear as a network request because no network is involved." },
-        { "title": "Processing: ordinary JavaScript in your tab", "body": "Parsing the HTML, matching asset references and packaging the result run in the page's own JavaScript. If that work needed a server, the panel would show requests during processing; it shows none." },
-        { "title": "The ZIP: built in memory, saved by the browser", "body": "The archive is constructed with a local ZIP library and handed to your browser's download mechanism. That is why the download itself creates no request — there is nothing to fetch." },
-        { "title": "Method: GET versus POST", "body": "A GET asks a server to send something to the page. A POST sends data from the page to a server — the shape an upload takes, and the opposite of this workspace's own fact: nothing is uploaded, and no server receives a byte. A pass shows no POST at any point of the run." },
-        { "title": "Initiator column: trace who triggered a request", "body": "Every request lists what started it. Initiator lets you separate the tool's own page traffic from anything tied to your files — the difference between 'the page loaded some fonts' and 'the tool sent something'." },
-        { "title": "Size versus Transferred", "body": "Size is the resource's uncompressed weight; Transferred is what actually moved over the network. A local file read never enters either column — another quiet confirmation that the File API path bypasses the network." },
-        { "title": "Origin column: confirm zero third-party hosts", "body": "During processing, every row should belong to the page's own origin — and in a pass there are no rows at all. A third-party host (fonts provider, CDN, analytics endpoint) appearing mid-run means the page depends on someone else's server while it works." },
-        { "title": "What the log shows for a server-backed tool", "body": "Point the same experiment at any tool that processes files on a server: uploading produces a POST, progress polls appear, and taking the connection away breaks the run. The contrast makes an empty log meaningful rather than lucky." },
-        { "title": "A quick side-by-side you can run today", "body": "Open the local workspace in one tab and any converter-style web tool in another, clear both logs, give each the same file and compare: one log stays empty end to end; the other shows the upload, the polling and a download request. Two minutes, no special equipment, and you never have to take either tool's word for it." },
-        { "title": "Checking a client's confidential dashboard mockup", "body": "Before a review you would rather not leak: run the mockup's files through the workspace with the log cleared and the throttling set to Offline. The full flow completing offline demonstrates the dashboard never left your machine — and you can show the empty panel in the review itself." },
-        { "title": "Verifying a downloaded template bundle", "body": "Drop the unzipped bundle folder and read the report: which references matched, which are missing, which point at other hosts. You learn what the template actually needs before you rely on it — without uploading the whole bundle anywhere to find out." },
-        { "title": "Confirming a static export contains no tracking beacons", "body": "Strip scripts, then scan the exported HTML for external references in the report: a beacon URL, an analytics snippet's host, a font CDN. A page that lists zero third-party references cannot quietly phone home when a visitor opens it." },
-        { "title": "Comparing behavior in a normal window versus an offline private window", "body": "Run the same flow twice: once online, once in an offline private window. Identical results (minus network-dependent side features) confirm that nothing in the pipeline needs a connection — the strongest form the zero-upload claim can take." }
+        {
+          "title": "Repeat a meaningful change",
+          "body": "Pick the same folder again. Change the marker to a second invented phrase, then run the check. Inspect the preview and extract the new archive. Find the new phrase inside the exported HTML. If the page still contains the first phrase, check Page to check, confirm the edit in More options and save to an empty directory before trying again."
+        },
+        {
+          "title": "Compare the files inside the ZIP",
+          "body": "In our disconnected run the Home export contained index.html, styles.css and images/1-ring.png. The About export used the same filenames and its own title. Compare each document with its connected counterpart and check the image contents. ZIP containers can differ in dates or packaging, so compare the extracted files when trying to locate a difference."
+        },
+        {
+          "title": "Watch for delayed activity",
+          "body": "A disconnected browser can still show attempts that failed. Keep the Network panel recording as you reconnect with only the invented files present. Check for later attempts and examine their contents. If you need to verify no upload after a browser restart or over a longer interval, document that as a separate check. Our disconnected download alone cannot settle what may happen in a later session."
+        },
+        {
+          "title": "When a preview looks different",
+          "body": "Look first at local references. A typeface installed on your computer may hide a missing font. An image path from a nested page may need an extra step back to the parent directory. Compare with a simple paragraph and a single local picture before drawing conclusions about why a complex page changed."
+        }
       ]
     },
     {
       "id": "migration-limits",
-      "title": "Why zero upload still doesn't mean a static migration preserves everything",
-      "body": "Zero upload is about where your files go; it says nothing about what survives the trip into a static copy. A migration can be perfectly private and still lose things — scripts, server behavior, remote resources — and those losses are a separate check with its own report. This section draws the line so a clean network log is never mistaken for a complete migration. Plan limits for larger migrations are listed under [pricing](/pricing/).",
+      "title": "Check the exported page on its own",
+      "body": "Once you verify no upload of the test material to the extent your project requires, inspect the copy you intend to distribute. A document can be processed locally and still lose important navigation. The two checks answer different questions, and each needs an observable result.",
       "items": [
-        { "title": "What transfers cleanly", "body": "The HTML, matched local CSS, local images and local fonts — every relative reference the report marks as matched resolves to a real file in your set and travels into the ZIP." },
-        { "title": "What is dropped by design", "body": "Scripts, event handlers and analytics are stripped, so JavaScript behavior, forms and tracking do not carry into the output. That is what makes the export safe to open anywhere — and it is also a real loss if the page depended on its scripts." },
-        { "title": "What was never local", "body": "Remote-hosted resources are not fetched: a reference to another host stays a reference in the output. Save a permitted local copy of the resource and correct the reference instead of expecting the tool to download it for you." },
-        { "title": "What the report cannot know", "body": "Whether the rendered result still looks right, whether a font's license allows this use, or whether the content itself is yours to republish. Those judgments stay with you; the report only states what matched." },
-        { "title": "Test what survived", "body": "Give it an HTML document together with its CSS and local images, selected as a folder or dropped together in one go; the report maps local relative paths to what they resolve to and lists missing assets separately. When you are ready to change the files rather than only check them, the [offline HTML editor](/offline-html-editor/) runs the same local workflow with editing and preview added." }
+        {
+          "title": "Follow the two directions",
+          "body": "Our Home document linked to pages/about.html. The About document linked back to ../index.html and also to missing.html, which we left out. Both real destinations and the deliberately absent destination lost their links in the corresponding exports. The labels stayed visible. The report listed the addresses under Removed, and Missing said None. Open the exported source to look for an href on each label."
+        },
+        {
+          "title": "Try a link within one page",
+          "body": "Add a paragraph with an id of local and point a link named Jump at #local in that document. In our test both the fragment and the paragraph identifier survived export. The difference helps isolate what happened. The workspace could keep a destination inside the chosen document while dropping paths to other documents in the folder."
+        },
+        {
+          "title": "Keep the two copies apart",
+          "body": "If you rebuild navigation manually, place the two exports in separate subfolders. Update each link relative to the folder where its page now lives. Open both files from the finished directory, test the return path and confirm the ring still appears. Keep the original test folder closed during this check so it cannot hide a missing asset."
+        },
+        {
+          "title": "Make a decision you can explain",
+          "body": "If your requirement is zero outgoing requests, the observed event attempts are enough to pause. If your requirement is to verify no upload of document contents, record which actions you exercised, what you could inspect and what remains unknown. Ask the person responsible for the files to review any unresolved destination before moving from the invented example to a real project."
+        }
       ]
     }
   ],
   "faq": [
-    { "question": "Does the tool work without an internet connection?", "answer": "Yes. After the page has loaded, the whole flow — selecting files, processing, previewing and downloading the ZIP — completes with the connection cut. The offline run in the experiment section is exactly this test, and it is the reason an empty network log is trustworthy rather than convenient." },
-    { "question": "What exactly counts as an upload here?", "answer": "A request that sends your file's content to a server — in practice a POST, or any request whose payload leaves your device. Local reads through the File API, in-tab processing and the local ZIP download are not uploads, and the experiment section shows how each looks in the Network panel so you can tell them apart yourself." },
-    { "question": "How is this different from cloning a page from a URL?", "answer": "You never hand over an address for the tool to fetch. A URL-based cloner pulls the page from its server, so the content crosses the network twice; here you provide the files and nothing crosses the network at all. The comparison items in the reading-requests section show both logs side by side." }
+    {
+      "question": "Do I need to send my own confidential document to test this?",
+      "answer": "Use a small folder you created for this exercise. It should contain a recognizable picture, a made-up name and a line of text you can change. Keep real client material out of the test."
+    },
+    {
+      "question": "Can a file selection event tell me which document was selected?",
+      "answer": "Inspect the payload in your own browser. Our observed selection event named the action. We found no matching test filename in its body. A different build or workflow may report different fields."
+    },
+    {
+      "question": "Why is a login missing from my exported page?",
+      "answer": "The exported page is a static copy. A sign-in form needs an account service to check credentials. Use a public information page as your test input and leave sign-in flows out of your local example."
+    }
   ]
 }
